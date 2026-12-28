@@ -2,6 +2,9 @@
 
 ## A seguir
 
+- Pasta `opcionais/`, com uma lista de jogos pronta para baixar e importar.
+- Um pacote de regras pode dizer quais jogos têm versus, trazer botões por emulador e valer para qualquer console.
+
 ## 2.0.0
 
 Primeira versão no repositório.

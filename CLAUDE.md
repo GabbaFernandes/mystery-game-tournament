@@ -8,7 +8,7 @@ Leia antes de mexer: `docs/arquitetura.md` (código e estado), `docs/desenvolvim
 
 ## Decisões do dono do projeto
 
-- **O app é uma casca.** Nada de jogos, capas, ROMs ou textos por jogo no repositório. Tudo vem da Steam do PC e da base baixada na primeira execução. Se a leitura erra um jogo, melhore a leitura; não crie lista nem exceção para ele.
+- **O app é uma casca.** Nada de jogos, capas, ROMs ou textos por jogo no código. A única exceção é `opcionais/`: arquivos que a pessoa baixa e importa se quiser. O app nunca os carrega, instala nem baixa sozinho. Tudo vem da Steam do PC e da base baixada na primeira execução. Se a leitura erra um jogo, melhore a leitura; não crie lista nem exceção para ele.
 - **Nada sai do PC por padrão.** Internet só quando a pessoa aperta um botão que diz o que envia. A busca de atalhos na loja da Steam vem desligada.
 - **Nunca escrever na pasta da Steam.** O app só lê, e só abre ids que a leitura encontrou.
 - **Tudo alcançável pelo controle**, sem mouse nem teclado. Quem cuida dos controles e dos jogos é a Steam.
@@ -32,7 +32,7 @@ Leia antes de mexer: `docs/arquitetura.md` (código e estado), `docs/desenvolvim
 5. Anote em `CHANGELOG.md`, em "A seguir". Mudou o comportamento? Atualize `docs/`.
 6. Faça `git push` ao terminar, senão o outro PC não vê.
 
-Não coloque nomes de pessoas, e-mails, caminhos de um PC nem nomes de jogos da biblioteca de alguém em código, testes ou documentos.
+Não coloque nomes de pessoas, e-mails, caminhos de um PC nem nomes de jogos da biblioteca de alguém em código, testes ou documentos. Nomes de jogos só em `opcionais/`.
 
 ## Comandos
 

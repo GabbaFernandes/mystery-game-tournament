@@ -39,13 +39,19 @@ function regrasDe(g, opts = {}) {
 }
 
 /* ---------- pacotes de regras ----------
-   Formato do arquivo: {formato:"mgt-regras", versao:1, nome, jogos:[{chaves, nome, genero, regras, dica, ctl}]}.
+   Formato do arquivo: {formato:"mgt-regras", versao:1, nome, jogos:[{chaves, nome, genero, regras, dica, ctl, botoes, local, motivo}]}.
    Jogo físico vem com fisico:true, emoji e cor. "chaves" diz qual é o jogo sem depender do PC: sistema + nome, ou a ROM. */
 const TEXTOS = ["nome", "genero", "regras", "dica", "ctl"];
 const mesmoJogo = (a, b) => {
   const id = l => l.find(k => k.startsWith("id:"));
   if (id(a) && id(b)) return id(a) === id(b); // dois modos do mesmo jogo têm nomes iguais, mas ids diferentes
   return a.some(k => b.includes(k));
+};
+// As chaves do jogo e as de "qualquer console" ("*:nome"), que um pacote pode usar quando a versão não importa.
+const chavesTodas = g => {
+  const l = g.chaves || [];
+  if (g.local === "portatil") return l;
+  return [...l, ...l.filter(k => !/^id:|:#/.test(k)).map(k => "*" + k.slice(k.indexOf(":")))];
 };
 // Índice dos pacotes importados, para não comparar cada jogo com milhares de entradas. Refeito em indexa().
 let porChave = new Map();
@@ -61,10 +67,15 @@ function indexaPacotes() {
 }
 // Textos que os pacotes importados dão a este jogo. O último importado vale mais.
 function dosPacotes(g) {
-  const achou = new Set((g.chaves || []).flatMap(k => porChave.get(k) || [])),
+  const chaves = chavesTodas(g),
+    achou = new Set(chaves.flatMap(k => porChave.get(k) || [])),
     o = {};
   for (const { j } of [...achou].sort((a, b) => a.ordem - b.ordem))
-    if (mesmoJogo(j.chaves, g.chaves)) for (const k of TEXTOS) if (j[k]) o[k] = j[k];
+    if (mesmoJogo(j.chaves, chaves)) {
+      for (const k of TEXTOS) if (j[k]) o[k] = j[k];
+      if (j.local) Object.assign(o, { local: j.local, motivo: j.motivo });
+      if (g.nucleo && j.botoes?.[g.nucleo]) o.botoesPacote = j.botoes[g.nucleo]; // os botões mudam com o emulador
+    }
   return o;
 }
 // Jogos físicos que vieram nos pacotes.
@@ -95,8 +106,8 @@ const textos = g => Object.fromEntries(TEXTOS.filter(k => g[k]?.length).map(k =>
 function jogosQueTenho(p) {
   const meus = new Map();
   for (const g of Object.values(ORIG))
-    for (const k of g.chaves || []) meus.set(k, [...(meus.get(k) || []), g]);
-  const tenho = j => j.chaves.some(k => meus.get(k)?.some(g => mesmoJogo(j.chaves, g.chaves)));
+    for (const k of chavesTodas(g)) meus.set(k, [...(meus.get(k) || []), g]);
+  const tenho = j => j.chaves.some(k => meus.get(k)?.some(g => mesmoJogo(j.chaves, chavesTodas(g))));
   return p.jogos.filter(j => j.fisico || tenho(j)).length;
 }
 const resumo = p => `${pl(p.jogos.length, "jogo", "jogos")}, ${jogosQueTenho(p)} na sua lista`;

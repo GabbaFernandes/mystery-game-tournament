@@ -1,0 +1,1238 @@
+{
+  "formato": "mgt-regras",
+  "versao": 1,
+  "id": "7f9abcea-2a39-4126-967c-37e6f1714528",
+  "nome": "Lista da casa",
+  "jogos": [
+    {
+      "chaves": [
+        "arcade:#sfa3",
+        "arcade:streetfighteralpha3",
+        "dreamcast:streetfighteralpha3"
+      ],
+      "jogo": "Street Fighter Alpha 3",
+      "nome": "Street Fighter Alpha 3",
+      "genero": "luta",
+      "local": "versus",
+      "regras": [
+        "Escolham personagem e estilo (A, X ou V-ism).",
+        "Uma luta no padrão do jogo: quem ganhar 2 rounds vence."
+      ],
+      "dica": "A seleção tem cronômetro: decidam rápido!",
+      "botoes": {
+        "fbneo": "Socos: X □, Y △ e L1. Chutes: A ✕, B ○ e R1. Do fraco ao forte."
+      }
+    },
+    {
+      "chaves": [
+        "arcade:#kof98",
+        "arcade:kingoffighters98",
+        "dreamcast:kingoffighters98"
+      ],
+      "jogo": "The King of Fighters '98",
+      "nome": "The King of Fighters '98",
+      "genero": "luta",
+      "local": "versus",
+      "regras": [
+        "Times de 3 lutadores para cada um.",
+        "Vence quem derrotar o time inteiro do adversário."
+      ],
+      "dica": "A seleção de times tem 30 segundos.",
+      "botoes": {
+        "fbneo": "A ✕ soco fraco, B ○ chute fraco, X □ soco forte, Y △ chute forte."
+      }
+    },
+    {
+      "chaves": [
+        "arcade:#pbobble2",
+        "arcade:bustamoveagain",
+        "arcade:bustamove2",
+        "arcade:puzzlebobble2",
+        "dreamcast:bustamoveagain",
+        "dreamcast:bustamove2",
+        "dreamcast:puzzlebobble2"
+      ],
+      "jogo": "Bust-A-Move Again",
+      "nome": "Bust-A-Move Again",
+      "genero": "puzzle",
+      "local": "versus",
+      "regras": [
+        "Player vs Player: escolham NORMAL.",
+        "Estoure as bolhas e mande lixo pro outro lado; perde quem deixar as bolhas passarem da linha.",
+        "Quem vencer 2 rodadas leva."
+      ],
+      "dica": "Só ~12 segundos para escolher o modo!",
+      "botoes": {
+        "fbneo": "A ✕ atira a bolha."
+      }
+    },
+    {
+      "chaves": [
+        "arcade:#turfmast",
+        "arcade:neoturfmasters",
+        "arcade:bigtournamentgolf",
+        "dreamcast:neoturfmasters",
+        "dreamcast:bigtournamentgolf"
+      ],
+      "jogo": "Neo Turf Masters",
+      "nome": "Neo Turf Masters",
+      "genero": "esporte",
+      "local": "versus",
+      "regras": [
+        "Escolham MATCH PLAY.",
+        "Joguem 3 buracos: quem vencer mais buracos leva.",
+        "Empatou? Mais um buraco (morte súbita)."
+      ],
+      "dica": "Só ~10 segundos para escolher o modo!",
+      "botoes": {
+        "fbneo": "A ✕ confirma e dá a tacada."
+      }
+    },
+    {
+      "chaves": [
+        "arcade:#wjammers",
+        "arcade:windjammers",
+        "arcade:flyingpowerdisc",
+        "dreamcast:windjammers",
+        "dreamcast:flyingpowerdisc"
+      ],
+      "jogo": "Windjammers",
+      "nome": "Windjammers",
+      "genero": "esporte",
+      "local": "versus",
+      "regras": [
+        "Escolham o personagem (rápido!).",
+        "Partida no padrão do jogo: quem vencer 2 sets leva."
+      ],
+      "dica": "Só ~9 segundos na seleção de personagem.",
+      "botoes": {
+        "fbneo": "Com o disco: A ✕ arremessa, B ○ joga por cima. Sem o disco: A ✕ desliza."
+      }
+    },
+    {
+      "chaves": [
+        "megadrive:showdomilhaovol2",
+        "megadrive:showdomilhaovolume2",
+        "megadrive:showdomilhaovolume2ba1"
+      ],
+      "jogo": "Show do Milhão Vol. 2",
+      "nome": "Show do Milhão Vol. 2",
+      "genero": "festa",
+      "local": "versus",
+      "regras": [
+        "Não tem modo 2 jogadores: cada um joga uma vez, no jokenpô pra ver quem começa.",
+        "Vale parar quando quiser. Vence quem sair com mais dinheiro.",
+        "Ajudas do jogo valem; ajuda da plateia não!"
+      ],
+      "dica": "Abre na tela de título: registrem o nome e joguem."
+    },
+    {
+      "chaves": [
+        "snes:superbomberman5",
+        "snes:superbomberman5goldcartridge"
+      ],
+      "jogo": "Super Bomberman 5",
+      "nome": "Super Bomberman 5",
+      "genero": "acao",
+      "local": "versus",
+      "regras": [
+        "Battle Royale com 1P e 2P humanos.",
+        "Quer 1x1? Tirem os COM. Quer caos? Deixem os COM.",
+        "Quem vencer 2 batalhas leva."
+      ]
+    },
+    {
+      "chaves": [
+        "snes:internationalsuperstarsoccerdeluxe",
+        "snes:ronaldinhocampeonatobrasileiro97",
+        "snes:ronaldinho97"
+      ],
+      "jogo": "International Superstar Soccer Deluxe",
+      "nome": "International Superstar Soccer Deluxe",
+      "genero": "esporte",
+      "local": "versus",
+      "regras": [
+        "Modo PÊNALTIS: cada um escolhe um time.",
+        "5 cobranças para cada lado; empatou, vai para as alternadas."
+      ]
+    },
+    {
+      "chaves": [
+        "arcade:#mvsc2",
+        "arcade:marvelvscapcom2",
+        "arcade:marvelvscapcom2newageofheroes",
+        "dreamcast:marvelvscapcom2",
+        "dreamcast:marvelvscapcom2newageofheroes"
+      ],
+      "jogo": "Marvel vs. Capcom 2",
+      "nome": "Marvel vs. Capcom 2",
+      "genero": "luta",
+      "local": "versus",
+      "regras": [
+        "Cada um monta seu trio.",
+        "Uma luta: vence quem nocautear os 3 do outro."
+      ]
+    },
+    {
+      "chaves": [
+        "arcade:#cvs2",
+        "arcade:capcomvssnk2",
+        "arcade:capcomvssnk2markofthemillennium2001",
+        "dreamcast:capcomvssnk2",
+        "dreamcast:capcomvssnk2markofthemillennium2001"
+      ],
+      "jogo": "Capcom vs. SNK 2",
+      "nome": "Capcom vs. SNK 2",
+      "genero": "luta",
+      "local": "versus",
+      "regras": [
+        "Escolham o Groove e o time.",
+        "Vence quem derrotar o time inteiro do adversário."
+      ]
+    },
+    {
+      "chaves": [
+        "arcade:#garou",
+        "arcade:garoumarkofthewolves",
+        "arcade:fatalfurymarkofthewolves",
+        "dreamcast:garoumarkofthewolves",
+        "dreamcast:fatalfurymarkofthewolves"
+      ],
+      "jogo": "Garou: Mark of the Wolves",
+      "nome": "Garou: Mark of the Wolves",
+      "genero": "luta",
+      "local": "versus",
+      "regras": [
+        "Cada um escolhe um lutador e a posição da barra T.O.P.",
+        "Uma luta no padrão do jogo: quem ganhar 2 rounds vence."
+      ],
+      "botoes": {
+        "fbneo": "A ✕ soco fraco, B ○ chute fraco, X □ soco forte, Y △ chute forte."
+      }
+    },
+    {
+      "chaves": [
+        "arcade:#neobombe",
+        "arcade:neobomberman",
+        "dreamcast:neobomberman"
+      ],
+      "jogo": "Neo Bomberman",
+      "nome": "Neo Bomberman",
+      "genero": "acao",
+      "local": "versus",
+      "regras": [
+        "Escolham o modo de batalha.",
+        "Quem vencer 2 batalhas leva."
+      ],
+      "botoes": {
+        "fbneo": "A ✕ põe a bomba."
+      }
+    },
+    {
+      "chaves": [
+        "arcade:#spf2t",
+        "arcade:superpuzzlefighteriiturbo",
+        "dreamcast:superpuzzlefighteriiturbo"
+      ],
+      "jogo": "Super Puzzle Fighter II Turbo",
+      "nome": "Super Puzzle Fighter II Turbo",
+      "genero": "puzzle",
+      "local": "versus",
+      "regras": [
+        "Escolham os personagens no modo de 2 jogadores.",
+        "Quem vencer 2 rodadas leva."
+      ]
+    },
+    {
+      "chaves": [
+        "arcade:#twinspri",
+        "arcade:twinklestarsprites",
+        "dreamcast:twinklestarsprites"
+      ],
+      "jogo": "Twinkle Star Sprites",
+      "nome": "Twinkle Star Sprites",
+      "genero": "tiro",
+      "local": "versus",
+      "regras": [
+        "Tela dividida: seus combos mandam ataques pro outro lado.",
+        "Quem vencer 2 rodadas leva."
+      ],
+      "dica": "Destruam os inimigos em cadeia: é assim que se ataca.",
+      "botoes": {
+        "fbneo": "A ✕ atira (segure para carregar), B ○ solta a bomba."
+      }
+    },
+    {
+      "chaves": [
+        "arcade:#sdodgeb",
+        "arcade:superdodgeball",
+        "dreamcast:superdodgeball"
+      ],
+      "jogo": "Super Dodge Ball",
+      "nome": "Super Dodge Ball",
+      "genero": "esporte",
+      "local": "versus",
+      "regras": [
+        "Queimada: cada um escolhe um time.",
+        "Vence quem derrubar o time inteiro do outro."
+      ]
+    },
+    {
+      "chaves": [
+        "arcade:#strhoop",
+        "arcade:streethoop",
+        "arcade:streetslam",
+        "arcade:dunkdream",
+        "dreamcast:streethoop",
+        "dreamcast:streetslam",
+        "dreamcast:dunkdream"
+      ],
+      "jogo": "Street Hoop",
+      "nome": "Street Hoop",
+      "genero": "esporte",
+      "local": "versus",
+      "regras": [
+        "Cada um escolhe um time.",
+        "Uma partida: vence quem fizer mais pontos."
+      ]
+    },
+    {
+      "chaves": [
+        "arcade:#trackfld",
+        "arcade:trackandfield",
+        "dreamcast:trackandfield"
+      ],
+      "jogo": "Track & Field",
+      "nome": "Track & Field",
+      "genero": "esporte",
+      "local": "versus",
+      "regras": [
+        "Esmaguem os botões de correr e usem o outro para pular ou lançar.",
+        "Joguem 3 provas: quem vencer mais provas leva."
+      ],
+      "dica": "Testem os botões antes de valer."
+    },
+    {
+      "chaves": [
+        "arcade:#pstone2",
+        "arcade:powerstone2",
+        "dreamcast:powerstone2"
+      ],
+      "jogo": "Power Stone 2",
+      "nome": "Power Stone 2",
+      "genero": "luta",
+      "local": "versus",
+      "regras": [
+        "Joguem um contra o outro numa arena.",
+        "Itens e transformações valem.",
+        "Quem vencer 2 lutas leva."
+      ]
+    },
+    {
+      "chaves": [
+        "arcade:#outfxies",
+        "arcade:outfoxies",
+        "dreamcast:outfoxies"
+      ],
+      "jogo": "The Outfoxies",
+      "nome": "The Outfoxies",
+      "genero": "luta",
+      "local": "versus",
+      "regras": [
+        "Dois assassinos, uma fase maluca: valem todas as armas do cenário.",
+        "Uma luta: vence quem sobrar."
+      ]
+    },
+    {
+      "chaves": [
+        "arcade:#crazy taxi (usa)",
+        "arcade:crazytaxi",
+        "dreamcast:crazytaxi"
+      ],
+      "jogo": "Crazy Taxi",
+      "nome": "Crazy Taxi",
+      "genero": "corrida",
+      "local": "versus",
+      "regras": [
+        "Uma corrida para cada, nas mesmas regras. Jokenpô decide quem começa.",
+        "Quem terminar com mais dinheiro leva."
+      ],
+      "dica": "Não tem modo 2 jogadores: passem o controle."
+    },
+    {
+      "chaves": [
+        "n64:mariokart64"
+      ],
+      "jogo": "Mario Kart 64",
+      "nome": "Mario Kart 64",
+      "genero": "corrida",
+      "local": "versus",
+      "regras": [
+        "Escolham BATTLE (estourar balões).",
+        "Quem vencer 2 batalhas leva."
+      ],
+      "dica": "Prefere corrida? VS em 3 pistas, quem ganhar mais corridas leva."
+    },
+    {
+      "chaves": [
+        "n64:marioparty2"
+      ],
+      "jogo": "Mario Party 2",
+      "nome": "Mario Party 2",
+      "genero": "festa",
+      "local": "versus",
+      "regras": [
+        "Escolham os personagens (2 humanos + 2 CPU).",
+        "Festa relâmpago: joguem 5 turnos.",
+        "Depois dos 5 turnos, vence quem tiver mais estrelas (desempate: moedas)."
+      ]
+    },
+    {
+      "chaves": [
+        "n64:mariotennis"
+      ],
+      "jogo": "Mario Tennis",
+      "nome": "Mario Tennis",
+      "genero": "esporte",
+      "local": "versus",
+      "regras": [
+        "Singles: cada um escolhe seu tenista.",
+        "Configurem 1 set de 2 games."
+      ]
+    },
+    {
+      "chaves": [
+        "n64:supersmashbros"
+      ],
+      "jogo": "Super Smash Bros.",
+      "nome": "Super Smash Bros.",
+      "genero": "luta",
+      "local": "versus",
+      "regras": [
+        "No topo da tela, mudem para STOCK, 3 vidas.",
+        "Itens a gosto da plateia. Quem sobrar vence."
+      ]
+    },
+    {
+      "chaves": [
+        "n64:pokemonstadium2"
+      ],
+      "jogo": "Pokémon Stadium 2",
+      "nome": "Pokémon Stadium 2",
+      "genero": "rpg",
+      "local": "versus",
+      "regras": [
+        "Aperte A em 2P Battle.",
+        "Usem times de aluguel (Rental), 3 Pokémon cada.",
+        "Vence quem nocautear todos os Pokémon do outro."
+      ],
+      "dica": "Querem algo leve? No Mini-Game Park, entrem 1P e 2P: quem vencer 2 de 3 minigames leva."
+    },
+    {
+      "chaves": [
+        "n64:pokemonpuzzleleague"
+      ],
+      "jogo": "Pokémon Puzzle League",
+      "nome": "Pokémon Puzzle League",
+      "genero": "puzzle",
+      "local": "versus",
+      "regras": [
+        "Abre do começo: entrem em 2P e escolham VS.",
+        "Quem vencer 2 partidas leva."
+      ],
+      "dica": "Às vezes trava na abertura. Se travar, usem Sortear outro."
+    },
+    {
+      "fisico": true,
+      "nome": "Batalha de Jenga",
+      "genero": "festa",
+      "emoji": "🧱",
+      "cor": "#b5651d",
+      "regras": [
+        "Revezem: tire um bloco com UMA mão e coloque no topo.",
+        "Quem derrubar a torre perde."
+      ]
+    },
+    {
+      "fisico": true,
+      "nome": "Tiro ao Alvo com Nerf",
+      "genero": "festa",
+      "emoji": "🎯",
+      "cor": "#e8590c",
+      "regras": [
+        "Montem os copos e marquem a linha de tiro.",
+        "Cada um tem 5 tiros, com os copos remontados para o segundo jogador.",
+        "Quem derrubar mais copos ganha. Empatou? 1 tiro para cada até desempatar."
+      ]
+    },
+    {
+      "fisico": true,
+      "nome": "Jogo do Sério",
+      "genero": "festa",
+      "emoji": "😐",
+      "cor": "#6c5ce7",
+      "regras": [
+        "Cara a cara, olho no olho.",
+        "Quem rir ou sorrir primeiro perde.",
+        "A plateia pode tentar fazer rir, mas sem encostar."
+      ]
+    },
+    {
+      "fisico": true,
+      "nome": "Piscou-Perdeu",
+      "genero": "festa",
+      "emoji": "👁️",
+      "cor": "#00a8a8",
+      "regras": [
+        "Encarada: o juiz conta 3, 2, 1…",
+        "Quem piscar primeiro perde."
+      ]
+    },
+    {
+      "fisico": true,
+      "nome": "Tapão",
+      "genero": "festa",
+      "emoji": "✋",
+      "cor": "#e17055",
+      "regras": [
+        "Um estende as mãos com as palmas para cima; o outro apoia as palmas por cima.",
+        "Quem está embaixo tenta dar um tapa nas costas das mãos do outro.",
+        "Acertou: segue atacando. Errou (ou o outro desviou): inverte.",
+        "Primeiro a acertar 3 tapas vence."
+      ]
+    },
+    {
+      "fisico": true,
+      "nome": "Jokenpô",
+      "genero": "festa",
+      "emoji": "✊",
+      "cor": "#d63031",
+      "regras": [
+        "Pedra, papel e tesoura.",
+        "Melhor de 5: quem ganhar 3 primeiro vence."
+      ]
+    },
+    {
+      "chaves": [
+        "arcade:#sfiii3",
+        "arcade:#sfiii3n",
+        "*:streetfighteriii3rdstrike",
+        "*:streetfighteriii3rdstrikefightforthefuture"
+      ],
+      "jogo": "Street Fighter III: 3rd Strike",
+      "nome": "Street Fighter III: 3rd Strike",
+      "genero": "luta",
+      "local": "versus",
+      "regras": [
+        "Escolham personagem e Super Art.",
+        "Uma luta: quem ganhar 2 rounds vence."
+      ],
+      "dica": "Um toque para a frente na hora do golpe defende sem perder vida (parry).",
+      "botoes": {
+        "fbneo": "Socos: X □, Y △ e L1. Chutes: A ✕, B ○ e R1. Do fraco ao forte."
+      }
+    },
+    {
+      "chaves": [
+        "arcade:#ssf2t",
+        "*:superstreetfighteriiturbo"
+      ],
+      "jogo": "Super Street Fighter II Turbo",
+      "nome": "Super Street Fighter II Turbo",
+      "genero": "luta",
+      "local": "versus",
+      "botoes": {
+        "fbneo": "Socos: X □, Y △ e L1. Chutes: A ✕, B ○ e R1. Do fraco ao forte."
+      }
+    },
+    {
+      "chaves": [
+        "arcade:#xmvsf",
+        "*:xmenvsstreetfighter"
+      ],
+      "jogo": "X-Men vs. Street Fighter",
+      "nome": "X-Men vs. Street Fighter",
+      "genero": "luta",
+      "local": "versus",
+      "regras": [
+        "Montem os times no modo versus de 2 jogadores.",
+        "Vence quem derrotar o time inteiro do adversário."
+      ],
+      "dica": "São duplas: dá para trocar de lutador no meio da luta.",
+      "botoes": {
+        "fbneo": "Socos: X □, Y △ e L1. Chutes: A ✕, B ○ e R1. Do fraco ao forte."
+      }
+    },
+    {
+      "chaves": [
+        "arcade:#vsav",
+        "*:vampiresavior",
+        "*:darkstalkers3",
+        "*:vampiresaviorthelordofvampire"
+      ],
+      "jogo": "Vampire Savior",
+      "nome": "Vampire Savior",
+      "genero": "luta",
+      "local": "versus",
+      "regras": [
+        "Escolham os personagens no versus.",
+        "Vence quem zerar as barras de vida do adversário."
+      ],
+      "dica": "Aqui não tem round: a luta continua de onde parou.",
+      "botoes": {
+        "fbneo": "Socos: X □, Y △ e L1. Chutes: A ✕, B ○ e R1. Do fraco ao forte."
+      }
+    },
+    {
+      "chaves": [
+        "arcade:#jojoba",
+        "arcade:#jojo",
+        "*:jojosbizarreadventure",
+        "*:jojosbizarreadventureheritageforthefuture"
+      ],
+      "jogo": "JoJo's Bizarre Adventure",
+      "nome": "JoJo's Bizarre Adventure",
+      "genero": "luta",
+      "local": "versus",
+      "dica": "Um dos botões chama ou guarda o Stand."
+    },
+    {
+      "chaves": [
+        "arcade:#kofxi",
+        "*:kingoffightersxi"
+      ],
+      "jogo": "The King of Fighters XI",
+      "nome": "The King of Fighters XI",
+      "genero": "luta",
+      "local": "versus",
+      "regras": [
+        "Montem os times no modo versus de 2 jogadores.",
+        "Vence quem derrotar o time inteiro do adversário."
+      ]
+    },
+    {
+      "chaves": [
+        "arcade:#ngbc",
+        "*:neogeobattlecoliseum"
+      ],
+      "jogo": "NeoGeo Battle Coliseum",
+      "nome": "NeoGeo Battle Coliseum",
+      "genero": "luta",
+      "local": "versus",
+      "regras": [
+        "Montem os times no modo versus de 2 jogadores.",
+        "Vence quem derrotar o time inteiro do adversário."
+      ],
+      "dica": "São duplas, e quem está fora recupera vida."
+    },
+    {
+      "chaves": [
+        "arcade:#fotns",
+        "*:fistofthenorthstar",
+        "*:hokutonoken"
+      ],
+      "jogo": "Fist of the North Star",
+      "nome": "Fist of the North Star",
+      "genero": "luta",
+      "local": "versus",
+      "dica": "Gastar todas as estrelas do rival libera o golpe que acaba com o round."
+    },
+    {
+      "chaves": [
+        "arcade:#lastbrnx",
+        "*:lastbronx"
+      ],
+      "jogo": "Last Bronx",
+      "nome": "Last Bronx",
+      "genero": "luta",
+      "local": "versus"
+    },
+    {
+      "chaves": [
+        "arcade:#schamp",
+        "arcade:#sfight",
+        "*:sonicthefighters",
+        "*:sonicchampionship"
+      ],
+      "jogo": "Sonic the Fighters",
+      "nome": "Sonic the Fighters",
+      "genero": "luta",
+      "local": "versus"
+    },
+    {
+      "chaves": [
+        "arcade:#vf2",
+        "*:virtuafighter2"
+      ],
+      "jogo": "Virtua Fighter 2",
+      "nome": "Virtua Fighter 2",
+      "genero": "luta",
+      "local": "versus",
+      "dica": "Cair do ringue perde o round."
+    },
+    {
+      "chaves": [
+        "arcade:#vf3",
+        "*:virtuafighter3",
+        "*:virtuafighter3tb"
+      ],
+      "jogo": "Virtua Fighter 3",
+      "nome": "Virtua Fighter 3",
+      "genero": "luta",
+      "local": "versus",
+      "dica": "Cair do ringue perde o round."
+    },
+    {
+      "chaves": [
+        "arcade:#vf4",
+        "arcade:#vf4cart",
+        "arcade:#vf4evo",
+        "arcade:#vf4tuned",
+        "*:virtuafighter4",
+        "*:virtuafighter4evolution",
+        "*:virtuafighter4finaltuned"
+      ],
+      "jogo": "Virtua Fighter 4",
+      "nome": "Virtua Fighter 4",
+      "genero": "luta",
+      "local": "versus",
+      "dica": "Cair do ringue perde o round."
+    },
+    {
+      "chaves": [
+        "arcade:#vtennis2",
+        "*:virtuatennis2",
+        "*:tennis2k2"
+      ],
+      "jogo": "Virtua Tennis 2",
+      "nome": "Virtua Tennis 2",
+      "genero": "esporte",
+      "local": "versus",
+      "regras": [
+        "Partida de simples, um contra o outro.",
+        "Vence quem ganhar o jogo no placar padrão."
+      ]
+    },
+    {
+      "chaves": [
+        "arcade:#beachspi",
+        "*:beachspikers",
+        "*:beachspikersvirtuabeachvolleyball"
+      ],
+      "jogo": "Beach Spikers",
+      "nome": "Beach Spikers",
+      "genero": "esporte",
+      "local": "versus",
+      "regras": [
+        "Um time para cada, no modo versus.",
+        "Vence quem ganhar o set."
+      ]
+    },
+    {
+      "chaves": [
+        "arcade:#pjustic",
+        "*:projectjustice",
+        "*:rivalschools2",
+        "*:projectjusticerivalschools2"
+      ],
+      "jogo": "Project Justice",
+      "nome": "Project Justice",
+      "genero": "luta",
+      "local": "versus",
+      "regras": [
+        "Montem os times no modo versus de 2 jogadores.",
+        "Vence quem derrotar o time inteiro do adversário."
+      ]
+    },
+    {
+      "chaves": [
+        "dreamcast:segarallychampionship2",
+        "dreamcast:segarally2"
+      ],
+      "jogo": "Sega Rally Championship 2",
+      "nome": "Sega Rally Championship 2",
+      "genero": "corrida",
+      "local": "versus"
+    },
+    {
+      "chaves": [
+        "dreamcast:sonicadventure2"
+      ],
+      "jogo": "Sonic Adventure 2",
+      "nome": "Sonic Adventure 2",
+      "genero": "acao",
+      "local": "versus",
+      "regras": [
+        "Entrem em 2P BATTLE.",
+        "Joguem 3 fases, uma de cada tipo: vence quem ganhar 2."
+      ]
+    },
+    {
+      "chaves": [
+        "gc:supersmashbrosmelee"
+      ],
+      "jogo": "Super Smash Bros. Melee",
+      "nome": "Super Smash Bros. Melee",
+      "genero": "luta",
+      "local": "versus",
+      "regras": [
+        "VS. Mode, só vocês dois, sem CPU.",
+        "3 vidas (stock) cada, sem itens. Quem sobrar vence."
+      ],
+      "dica": "Se estiver por tempo, troquem para Stock nas regras."
+    },
+    {
+      "chaves": [
+        "arcade:#soulclb2",
+        "*:soulcaliburii"
+      ],
+      "jogo": "SoulCalibur II",
+      "nome": "SoulCalibur II",
+      "genero": "luta",
+      "local": "versus",
+      "dica": "Cair do ringue perde o round."
+    },
+    {
+      "chaves": [
+        "gc:fzerogx"
+      ],
+      "jogo": "F-Zero GX",
+      "nome": "F-Zero GX",
+      "genero": "corrida",
+      "local": "versus",
+      "regras": [
+        "Modo VS BATTLE para 2 jogadores.",
+        "Uma corrida: quem chegar na frente vence. Explodiu, perdeu."
+      ]
+    },
+    {
+      "chaves": [
+        "gc:metroidprime2echoes"
+      ],
+      "jogo": "Metroid Prime 2: Echoes",
+      "nome": "Metroid Prime 2: Echoes",
+      "genero": "tiro",
+      "local": "versus",
+      "regras": [
+        "Multiplayer, modo Deathmatch.",
+        "Quem tiver mais abates no fim do tempo vence."
+      ]
+    },
+    {
+      "chaves": [
+        "gc:pokemonxdgaleofdarkness"
+      ],
+      "jogo": "Pokemon XD: Gale of Darkness",
+      "nome": "Pokemon XD: Gale of Darkness",
+      "genero": "rpg",
+      "local": "versus",
+      "regras": [
+        "Quick Battle para 2 jogadores, com times prontos.",
+        "Uma batalha: vence quem derrubar o time do outro."
+      ],
+      "dica": "Os golpes são escolhidos na mesma tela: não vale espiar!"
+    },
+    {
+      "chaves": [
+        "megadrive:sonicthehedgehog2"
+      ],
+      "jogo": "Sonic the Hedgehog 2",
+      "nome": "Sonic the Hedgehog 2",
+      "genero": "acao",
+      "local": "versus",
+      "regras": [
+        "Escolham 2 PLAYER VS.",
+        "Joguem uma zona: quem ganhar mais itens no placar vence."
+      ]
+    },
+    {
+      "chaves": [
+        "megadrive:sonicthehedgehog3andknuckles",
+        "megadrive:sonicthehedgehog3",
+        "megadrive:sonic3andknuckles",
+        "megadrive:sonicandknucklessonicthehedgehog3"
+      ],
+      "jogo": "Sonic the Hedgehog 3 & Knuckles",
+      "nome": "Sonic the Hedgehog 3 & Knuckles",
+      "genero": "acao",
+      "local": "versus",
+      "regras": [
+        "Escolham COMPETITION.",
+        "Melhor de 3 pistas no Grand Prix ou Match Race."
+      ]
+    },
+    {
+      "chaves": [
+        "megadrive:streetsofrage2"
+      ],
+      "jogo": "Streets of Rage 2",
+      "nome": "Streets of Rage 2",
+      "genero": "luta",
+      "local": "versus",
+      "regras": [
+        "Escolham DUEL, e não o modo de história.",
+        "Uma luta: quem ganhar 2 rounds vence."
+      ]
+    },
+    {
+      "chaves": [
+        "arcade:#umk3",
+        "*:ultimatemortalkombat3"
+      ],
+      "jogo": "Ultimate Mortal Kombat 3",
+      "nome": "Ultimate Mortal Kombat 3",
+      "genero": "luta",
+      "local": "versus",
+      "dica": "Fatality não vale ponto, mas vale respeito."
+    },
+    {
+      "chaves": [
+        "n64:fzerox"
+      ],
+      "jogo": "F-Zero X",
+      "nome": "F-Zero X",
+      "genero": "corrida",
+      "local": "versus",
+      "regras": [
+        "Modo VS BATTLE para 2 jogadores.",
+        "Uma corrida: quem chegar na frente vence."
+      ]
+    },
+    {
+      "chaves": [
+        "n64:perfectdark"
+      ],
+      "jogo": "Perfect Dark",
+      "nome": "Perfect Dark",
+      "genero": "tiro",
+      "local": "versus",
+      "regras": [
+        "Combat Simulator, sem simulants.",
+        "Vence quem fizer 5 abates primeiro."
+      ]
+    },
+    {
+      "chaves": [
+        "n64:starfox64",
+        "n64:lylatwars"
+      ],
+      "jogo": "Star Fox 64",
+      "nome": "Star Fox 64",
+      "genero": "tiro",
+      "local": "versus",
+      "regras": [
+        "Escolham VERSUS, na regra por pontos.",
+        "Quem fechar os pontos primeiro vence."
+      ]
+    },
+    {
+      "chaves": [
+        "psx:r4ridgeracertype4",
+        "psx:ridgeracertype4"
+      ],
+      "jogo": "R4 Ridge Racer Type 4",
+      "nome": "R4 Ridge Racer Type 4",
+      "genero": "corrida",
+      "local": "versus"
+    },
+    {
+      "chaves": [
+        "psx:tobalno1"
+      ],
+      "jogo": "Tobal No. 1",
+      "nome": "Tobal No. 1",
+      "genero": "luta",
+      "local": "versus",
+      "dica": "Cair do ringue perde o round."
+    },
+    {
+      "chaves": [
+        "ps2:granturismo4",
+        "ps2:granturismo4speciiv110",
+        "ps2:granturismo4specii"
+      ],
+      "jogo": "Gran Turismo 4",
+      "nome": "Gran Turismo 4",
+      "genero": "corrida",
+      "local": "versus",
+      "regras": [
+        "2P Battle em tela dividida, carros parecidos.",
+        "Uma corrida de 2 voltas: quem chegar na frente vence."
+      ]
+    },
+    {
+      "chaves": [
+        "saturn:guardianheroes"
+      ],
+      "jogo": "Guardian Heroes",
+      "nome": "Guardian Heroes",
+      "genero": "luta",
+      "local": "versus",
+      "regras": [
+        "Escolham o modo VERSUS, e não a história.",
+        "Uma luta: quem ficar de pé vence."
+      ]
+    },
+    {
+      "chaves": [
+        "saturn:saturnbomberman"
+      ],
+      "jogo": "Saturn Bomberman",
+      "nome": "Saturn Bomberman",
+      "genero": "acao",
+      "local": "versus",
+      "regras": [
+        "Modo batalha, só vocês dois.",
+        "Vence quem ganhar 2 rodadas."
+      ]
+    },
+    {
+      "chaves": [
+        "saturn:segarallychampionship"
+      ],
+      "jogo": "Sega Rally Championship",
+      "nome": "Sega Rally Championship",
+      "genero": "corrida",
+      "local": "versus"
+    },
+    {
+      "chaves": [
+        "saturn:sonicr"
+      ],
+      "jogo": "Sonic R",
+      "nome": "Sonic R",
+      "genero": "corrida",
+      "local": "versus"
+    },
+    {
+      "chaves": [
+        "snes:gundamwingendlessduel",
+        "snes:shinkidousenkigundamwingendlessduel"
+      ],
+      "jogo": "Gundam Wing: Endless Duel",
+      "nome": "Gundam Wing: Endless Duel",
+      "genero": "luta",
+      "local": "versus"
+    },
+    {
+      "chaves": [
+        "*:burnout3takedown"
+      ],
+      "jogo": "Burnout 3: Takedown",
+      "nome": "Burnout 3: Takedown",
+      "genero": "corrida",
+      "local": "versus",
+      "regras": [
+        "Corrida de 2 jogadores em tela dividida, mesma pista.",
+        "Quem chegar na frente vence. Bater no outro vale!"
+      ]
+    },
+    {
+      "chaves": [
+        "xbox:conkerliveandreloaded"
+      ],
+      "jogo": "Conker: Live & Reloaded",
+      "nome": "Conker: Live & Reloaded",
+      "genero": "tiro",
+      "local": "versus",
+      "regras": [
+        "Multiplayer em tela dividida, um em cada time.",
+        "Quem estiver melhor no placar no fim vence."
+      ]
+    },
+    {
+      "chaves": [
+        "*:fifastreet2"
+      ],
+      "jogo": "FIFA Street 2",
+      "nome": "FIFA Street 2",
+      "genero": "esporte",
+      "local": "versus"
+    },
+    {
+      "chaves": [
+        "xbox:jetsetradiofuture",
+        "xbox:jsrfjetsetradiofuture"
+      ],
+      "jogo": "Jet Set Radio Future",
+      "nome": "Jet Set Radio Future",
+      "genero": "acao",
+      "local": "versus",
+      "regras": [
+        "Modo VERSUS para 2 jogadores.",
+        "Joguem City Rush, ou outro que preferirem. Melhor de 3."
+      ]
+    },
+    {
+      "chaves": [
+        "*:xiii"
+      ],
+      "jogo": "XIII",
+      "nome": "XIII",
+      "genero": "tiro",
+      "local": "versus"
+    },
+    {
+      "chaves": [
+        "arcade:dynamitecop"
+      ],
+      "jogo": "Dynamite Cop",
+      "local": "coop"
+    },
+    {
+      "chaves": [
+        "dreamcast:sonicadventure"
+      ],
+      "jogo": "Sonic Adventure",
+      "local": "solo"
+    },
+    {
+      "chaves": [
+        "mastersystem:asterix"
+      ],
+      "jogo": "Asterix",
+      "local": "solo"
+    },
+    {
+      "chaves": [
+        "mastersystem:fantasyzone"
+      ],
+      "jogo": "Fantasy Zone",
+      "local": "solo"
+    },
+    {
+      "chaves": [
+        "nes:supermariobros"
+      ],
+      "jogo": "Super Mario Bros.",
+      "local": "reveza"
+    },
+    {
+      "chaves": [
+        "pc:zeroparadesfordeadspies"
+      ],
+      "jogo": "ZERO PARADES - For Dead Spies",
+      "local": "solo"
+    },
+    {
+      "chaves": [
+        "pc:minecraft"
+      ],
+      "jogo": "Minecraft",
+      "local": "link"
+    },
+    {
+      "chaves": [
+        "psx:persona5"
+      ],
+      "jogo": "Persona 5",
+      "local": "solo"
+    },
+    {
+      "chaves": [
+        "ps2:finalfantasyviidirgeofcerberus"
+      ],
+      "jogo": "Final Fantasy VII: Dirge of Cerberus",
+      "local": "solo"
+    },
+    {
+      "chaves": [
+        "ps2:metalgearsolid3subsistence"
+      ],
+      "jogo": "Metal Gear Solid 3: Subsistence",
+      "local": "solo"
+    },
+    {
+      "chaves": [
+        "saturn:radiantsilvergun"
+      ],
+      "jogo": "Radiant Silvergun",
+      "local": "coop"
+    },
+    {
+      "chaves": [
+        "snes:supermarioworld"
+      ],
+      "jogo": "Super Mario World",
+      "local": "reveza"
+    },
+    {
+      "chaves": [
+        "snes:supermarioworld2yoshisisland"
+      ],
+      "jogo": "Super Mario World 2: Yoshi's Island",
+      "local": "solo"
+    },
+    {
+      "chaves": [
+        "xbox:outrun2"
+      ],
+      "jogo": "OutRun 2",
+      "local": "link"
+    },
+    {
+      "chaves": [
+        "arcade:spikersbattle"
+      ],
+      "jogo": "Spikers Battle",
+      "local": "duvida",
+      "motivo": "Tem versus, mas talvez só ligando duas máquinas."
+    },
+    {
+      "chaves": [
+        "arcade:monkeyball"
+      ],
+      "jogo": "Monkey Ball",
+      "local": "duvida",
+      "motivo": "Não achei se o arcade aceita 2 ao mesmo tempo."
+    },
+    {
+      "chaves": [
+        "gc:pokemoncolosseum"
+      ],
+      "jogo": "Pokemon Colosseum",
+      "local": "duvida",
+      "motivo": "O Battle Now parece aceitar 2, mas as fontes discordam."
+    },
+    {
+      "chaves": [
+        "saturn:nightsintodreams"
+      ],
+      "jogo": "NiGHTS into Dreams...",
+      "local": "duvida",
+      "motivo": "Tem versus, mas talvez precise liberar jogando."
+    },
+    {
+      "chaves": [
+        "nes:supermariobros3"
+      ],
+      "jogo": "Super Mario Bros. 3",
+      "local": "duvida",
+      "motivo": "A batalha só aparece no meio do jogo de 2."
+    },
+    {
+      "chaves": [
+        "xbox:deadoralivextremebeachvolleyball"
+      ],
+      "jogo": "Dead or Alive Xtreme Beach Volleyball",
+      "local": "duvida",
+      "motivo": "Vejam se o modo exibição aceita 2."
+    },
+    {
+      "chaves": [
+        "pc:marveltokonfightingsouls"
+      ],
+      "jogo": "Marvel TOKON: Fighting Souls",
+      "local": "duvida",
+      "motivo": "Tem versus local. Vejam se abre bem aqui com 2 controles."
+    },
+    {
+      "chaves": [
+        "pc:guitarheroworldtourdefinitiveedition"
+      ],
+      "jogo": "Guitar Hero: World Tour Definitive Edition",
+      "local": "duvida",
+      "motivo": "Vejam se aceita 2 com os controles de vocês."
+    }
+  ]
+}

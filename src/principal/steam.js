@@ -403,6 +403,7 @@ const comum = (j, k) => ({
   cover: j.capa,
   logo: j.logo,
   ficha: j.sis === "arcade" && !!j.nucleo,
+  nucleo: j.nucleo || "",
   chaves: chavesDe(j, k),
   ...dados(web.base, j),
 });

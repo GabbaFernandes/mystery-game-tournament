@@ -43,7 +43,7 @@ function indexa() {
     const o = { ...g, ...dosPacotes(g) };
     o.fisico = !o.steam;
     const botoes = [
-      o.ctl || (!B.semPadrao && o.botoes),
+      o.ctl || o.botoesPacote || (!B.semPadrao && o.botoes),
       o.ficha && !o.ctl && "Select põe ficha, Start entra.",
     ];
     o.ctl = botoes.filter(Boolean).join(" ");
@@ -56,8 +56,17 @@ function indexa() {
   };
   // desligar o pacote deste PC tira só os textos; os jogos e as escolhas continuam
   const cru = g => (B.semPadrao && g.pacote && g.steam ? { ...g, regras: undefined, dica: undefined } : g);
-  const rol = [...STEAM.roleta.map(cru), ...fisicosDosPacotes(), ...B.manual].map(g => poe(g, false)),
-    out = STEAM.outros.map(g => poe(g, true));
+  // a leitura diz quem tem versus; um pacote importado pode corrigir, nos dois sentidos
+  const temVersus = (g, sim) => {
+    const { local } = dosPacotes(g);
+    return local ? local === "versus" : sim;
+  };
+  const sim = [],
+    nao = [];
+  for (const g of STEAM.roleta.map(cru)) (temVersus(g, true) ? sim : nao).push(g);
+  for (const g of STEAM.outros) (temVersus(g, false) ? sim : nao).push(g);
+  const rol = [...sim, ...fisicosDosPacotes(), ...B.manual].map(g => poe(g, false)),
+    out = nao.map(g => poe(g, true));
   // Um jogo que ganhou regra própria troca de id ("s123" vira "sf3"): leva junto o que a pessoa escolheu.
   for (const g of rol) {
     const velho = "s" + g.steam;

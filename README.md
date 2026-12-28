@@ -13,6 +13,7 @@ Feito para usar **só com o controle**, no Steam Deck ou na TV, e funciona **sem
 - **Regras opcionais:** melhor de 3 ou 5, quem perdeu escolhe, tempo por jogo com gongo, limite por gênero, botões na tela.
 - **A sua biblioteca:** jogos da Steam e atalhos, inclusive de emuladores. Dá para filtrar, editar, salvar listas e criar jogos físicos.
 - **Regras compartilháveis:** exporte as que você escreveu e mande para outra pessoa.
+- **Listas opcionais:** há uma [lista pronta para baixar](opcionais/README.md), com regras de jogos conhecidos.
 
 O app é uma casca: **não traz jogos, ROMs, capas nem textos por jogo**. Também não altera nada na Steam.
 
@@ -52,6 +53,7 @@ Com um jogo aberto, os controles não mexem no app até o jogo fechar.
 
 - [Como o código é organizado](docs/arquitetura.md)
 - [Privacidade: o que entra e o que sai do PC](docs/privacidade.md)
+- [Listas opcionais para baixar](opcionais/README.md)
 - [Pacotes de regras](docs/pacotes-de-regras.md)
 - [Desenvolver, testar e lançar versões](docs/desenvolvimento.md)
 - [Mudanças de cada versão](CHANGELOG.md)

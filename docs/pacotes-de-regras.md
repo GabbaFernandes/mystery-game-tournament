@@ -1,9 +1,11 @@
 # Pacotes de regras
 
-Um pacote é um arquivo `.json` com textos de regras, para passar de uma pessoa a outra. Ele não abre programas nem escolhe o que a Steam abre.
+Um pacote é um arquivo `.json` com regras de jogos, para passar de uma pessoa a outra. Também pode dizer quais jogos têm versus. Ele não abre programas nem escolhe o que a Steam abre.
 
 - **Exportar:** Ajustes › Regras dos jogos › Exportar as minhas. O arquivo vai para Downloads.
 - **Importar:** ponha o arquivo em Downloads, na Área de Trabalho ou em Documentos e use Importar pacote.
+
+Há uma lista pronta em [`opcionais/`](../opcionais/README.md).
 
 Importar de novo o pacote da mesma pessoa atualiza o anterior. O que você mesmo escreveu sempre vale mais.
 
@@ -30,11 +32,16 @@ Importar de novo o pacote da mesma pessoa atualiza o anterior. O que você mesmo
 
 | Campo | Limite |
 |---|---|
-| `chaves` | Até 8. Dizem qual é o jogo: `sistema:nome` sem espaços nem acentos, ou `arcade:#rom` |
+| `chaves` | Até 8. Dizem qual é o jogo: `sistema:nome` sem espaços nem acentos, `*:nome` para qualquer console, ou `arcade:#rom` |
 | `nome` | 50 letras. Troca o nome que aparece |
 | `genero` | `luta`, `corrida`, `esporte`, `tiro`, `puzzle`, `festa`, `acao`, `rpg` ou `outro` |
 | `regras` | Até 5, de 140 letras |
 | `dica`, `ctl` | 140 letras. `ctl` são os botões |
+| `botoes` | Botões por emulador do RetroArch: `{"fbneo": "A soca"}`. Vale quando não há `ctl` |
+| `local` | Corrige a leitura. `versus` põe o jogo na roleta; `coop`, `solo`, `link` e `reveza` tiram; `duvida` manda para a lista de conferir |
+| `motivo` | 140 letras. O que falta conferir, quando `local` é `duvida` |
 | `fisico` | Jogo sem Steam. Precisa de `nome`; aceita `emoji` e `cor` |
+
+O que a pessoa escolheu em Meus jogos vale mais que `local`. Exportar pelo app não inclui `botoes`, `local` nem `motivo`: para esses, edite o arquivo.
 
 `jogo` serve só para quem lê o arquivo. Campos desconhecidos são descartados na importação (`confere()`, em `pacotes.js`).

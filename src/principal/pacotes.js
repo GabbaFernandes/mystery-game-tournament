@@ -2,6 +2,7 @@
 const fs = require("fs"),
   path = require("path");
 const GENEROS = ["luta", "corrida", "esporte", "tiro", "puzzle", "festa", "acao", "rpg", "outro"];
+const LOCAL = ["versus", "coop", "solo", "link", "reveza", "duvida"]; // como dois jogam no mesmo PC
 const MAX_JOGOS = 5000,
   MAX_BYTES = 5e6;
 const CHAVE = /^[a-z0-9*_ -]{1,30}:[\p{L}\p{N}_#() .,'!&-]{1,120}$/iu; // "snes:nomedojogo", "arcade:#rom", "id:x"
@@ -23,10 +24,19 @@ function confere(p) {
       ["nome", 50],
       ["dica", 140],
       ["ctl", 140],
+      ["motivo", 140], // o que falta conferir, quando local é "duvida"
       ["jogo", 50], // só para quem abrir o arquivo saber que jogo é
     ])
       if (texto(j[k], max)) o[k] = texto(j[k], max);
     if (GENEROS.includes(j.genero)) o.genero = j.genero;
+    if (LOCAL.includes(j.local) && j.fisico !== true) o.local = j.local;
+    if (j.botoes && typeof j.botoes === "object" && !Array.isArray(j.botoes)) {
+      const b = Object.entries(j.botoes)
+        .slice(0, 6)
+        .filter(([k, v]) => /^[a-z0-9_]{1,40}$/i.test(k) && !(k in {}) && texto(v, 140))
+        .map(([k, v]) => [k, texto(v, 140)]);
+      if (b.length) o.botoes = Object.fromEntries(b);
+    }
     if (Array.isArray(j.regras)) {
       const r = j.regras
         .slice(0, 5)
