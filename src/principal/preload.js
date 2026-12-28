@@ -1,0 +1,23 @@
+const { contextBridge, ipcRenderer: ipc } = require("electron");
+contextBridge.exposeInMainWorld("mgt", {
+  load: () => ipc.sendSync("load"),
+  situacao: () => ipc.sendSync("situacao"),
+  save: json => ipc.sendSync("save", json),
+  scan: () => ipc.sendSync("scan"),
+  info: oque => ipc.send("info", oque),
+  loja: liga => ipc.send("loja", liga),
+  onInfo: f => ipc.on("info", (_, m) => f(m)),
+  dirs: d => ipc.invoke("dirs", d),
+  addPasta: d => ipc.invoke("pasta+", d),
+  rmPasta: d => ipc.invoke("pasta-", d),
+  pacotes: () => ipc.invoke("pacotes"),
+  exporta: p => ipc.invoke("exporta", p),
+  reload: () => ipc.send("reload"),
+  launch: id => ipc.invoke("launch", id),
+  onGame: cb => ipc.on("game", (_, st) => cb(st)),
+  linux: process.platform === "linux",
+  onPads: cb => ipc.on("pads", (_, l) => cb(l)),
+  unlock: () => ipc.send("unlock"),
+  quit: () => ipc.send("quit"),
+  gamescope: ipc.sendSync("gamescope"),
+});

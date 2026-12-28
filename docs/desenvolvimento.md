@@ -1,0 +1,53 @@
+# Desenvolver, testar e lançar versões
+
+## Testes
+
+```sh
+npm test                          # todos, uns 2 minutos
+testes/rodar.sh regras telas      # só alguns
+SEED=314 testes/rodar.sh robo     # repete uma sequência do robô
+npm run test:rede                 # nenhuma conexão para fora
+```
+
+Eles usam uma Steam de mentira com jogos inventados (`testes/apoio/biblioteca.js`): não leem a sua biblioteca, não abrem jogos e não usam a internet.
+
+- **`testes/unidade/`** roda sem janela: disco, leitura da Steam, base pública, pacotes e 10.000 torneios.
+- **`testes/app/`** abre o app de verdade, invisível, pelo `gamescope`. As fotos ficam na pasta que o comando mostra.
+- **`testes/app/controle*`** usa o controle virtual da Steam. Sem ele, é pulado. Não mexa em outro app com o controle enquanto roda.
+
+O que os testes **não** cobrem: Windows, a Steam verdadeira abrindo um jogo, e o som.
+
+Corrigiu um defeito? Acrescente a verificação em `testes/app/regressao.js` ou no teste da área.
+
+## Variáveis para teste
+
+| Variável | Para que serve |
+|---|---|
+| `MGT_DADOS` | Outra pasta de dados |
+| `MGT_JANELA=1` | Abre em janela, não em tela cheia |
+| `MGT_STEAM` | Outro comando no lugar da Steam |
+| `MGT_BASE`, `MGT_LOJA` | Outro endereço para a base e para a loja |
+| `MGT_PACOTES` | Outra pasta para importar e exportar regras |
+| `MGT_ESPERA` | Segundos até desistir de um jogo que não abre |
+
+Para ver a primeira execução sem perder nada: `MGT_DADOS=/tmp/mgt-novo npm start`.
+
+## Jeito de escrever
+
+- Código, comentários e textos em português. Comentário explica o porquê.
+- `npm run formatar` antes de cada commit.
+- Texto que veio de fora passa por `esc()` antes de virar HTML.
+- Tudo precisa ser alcançável pelo direcional. O teste `telas` verifica.
+- Uma conexão nova à internet precisa de um botão e de dizer o que envia.
+
+## Versões
+
+1. Trabalhe em um ramo por assunto e junte em `main` com os testes passando.
+2. Anote a mudança em `CHANGELOG.md`, em "A seguir".
+3. Para lançar: mude `version` no `package.json`, dê nome à seção do changelog e marque com `git tag v2.1.0`.
+
+Número da versão: o último sobe em correções, o do meio em novidades, e o primeiro quando um save antigo deixar de abrir.
+
+## Instalar no próprio Deck
+
+`ferramentas/instalar.sh` copia o código para `~/MysteryGameTournament/app`, que o atalho da Steam abre por `mgt.py`. A versão anterior fica em `app-anterior`.

@@ -1,0 +1,70 @@
+# Como o código é organizado
+
+Electron puro, sem bibliotecas nem etapa de compilação. São dois lados, que só conversam pelo `preload.js`.
+
+## `src/principal/`: acesso ao PC
+
+| Arquivo | O que faz |
+|---|---|
+| `main.js` | Janela, abrir o jogo pela Steam e vigiar se ele está aberto, atender os pedidos da tela |
+| `preload.js` | A ponte: tudo que a tela pode pedir está aqui, no objeto `mgt` |
+| `disco.js` | Gravação segura e recuperação do torneio |
+| `steam.js` | Lê a Steam: pastas, atalhos, jogos instalados, capas. Nunca escreve nela |
+| `vdf.js` | Formatos de arquivo da Steam |
+| `internet.js` | Baixa e resume a base pública; decide versus, coop ou dúvida. Roda em processo separado |
+| `pacotes.js` | Lê, confere e grava arquivos de regras |
+| `pads-linux.js` | Lê os controles no Linux. No Windows, quem lê é o navegador |
+
+## `src/tela/`: o que aparece
+
+Os arquivos dividem as mesmas variáveis globais. A ordem de carga está no `index.html`, e `fim.js` é o último.
+
+| Arquivo | O que faz |
+|---|---|
+| `formatos.js` | Regras dos campeonatos, sem nada de tela. Também roda sozinho nos testes |
+| `games.js` | Junta a leitura da Steam com o que a pessoa mudou |
+| `regras.js` | Monta a regra de um jogo pelo gênero; tela dos pacotes |
+| `app.js` | Estado, salvar, desfazer, navegação e janelas |
+| `controle.js` | Cursor, teclado na tela, perguntas e trava durante o jogo |
+| `montagem.js` | Início, jogadores e formato |
+| `torneio.js` | Chave, tabelas, sorteio, resultado e tempo |
+| `roleta.js` | Máquina de sorteio, sons e festa |
+| `jogos.js` | Meus jogos: filtros, edição, listas e conferência |
+| `ajustes.js` | Controles, biblioteca, som, ajuda e primeira execução |
+
+## Estado
+
+| Nome | O que guarda |
+|---|---|
+| `S` | O torneio: jogadores, opções (`opts`), partidas (`T`), o que já saiu (`saiu`) |
+| `B` | A biblioteca da pessoa: ligados, edições, listas, pacotes. Vale para todos os torneios |
+| `H` | Fotos do `S` para o Desfazer. Não inclui a biblioteca |
+| `STEAM` | A última leitura da Steam. Não é salva |
+| `ANT` | O torneio anterior, guardado até o novo começar |
+
+Tudo que é salvo fica em `torneio.json`. Um save antigo passa por `migra()`, em `app.js`: **ao mudar o formato do save, trate o anterior ali**.
+
+A roleta não é guardada. `roleta()` calcula na hora: ligados, menos os que saíram, menos os gêneros no limite.
+
+## Do sorteio ao resultado
+
+1. `draw()` escolhe entre `opcoes()` e abre a máquina. Cancelar não gasta o jogo.
+2. `mgt.launch(id)` chama a Steam, só com ids que a leitura encontrou.
+3. `main.js` verifica a cada segundo se o jogo está aberto e manda `aberto`, `fechou`, `demora` ou `nao-abriu`.
+4. A tela trava os controles em `aberto` e solta em `fechou`.
+5. `setWinner()` registra o ponto; `F.resultado()` avança a chave.
+
+## De onde vem a regra de um jogo
+
+Vale o último que existir:
+
+1. modelo do gênero (`MODELOS`, em `regras.js`);
+2. `pacote.json` na pasta de dados, opcional e só daquele PC;
+3. pacotes importados;
+4. o que a pessoa escreveu em Meus jogos.
+
+## Decisões que não são óbvias
+
+- **X11 no Modo Jogo, Wayland no desktop.** O gamescope cuida do foco pelo X11; no desktop do Deck, em X11, o processo de vídeo travava.
+- **Controles lidos direto do Linux.** O Chromium não entrega todos os controles virtuais da Steam.
+- **Nada de dados por jogo no código.** Se a leitura erra, melhore a leitura; não crie exceção para um jogo.

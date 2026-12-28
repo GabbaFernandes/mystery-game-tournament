@@ -1,0 +1,15 @@
+node_modules/
+dist/
+electron/
+
+# dados de quem usa: nunca entram no repositório
+torneio*.json*
+config.json
+pacote.json
+info/
+dados*/
+
+__pycache__/
+*.tmp
+*.log
+.DS_Store

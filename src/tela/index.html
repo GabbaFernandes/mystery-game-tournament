@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' file: data:; style-src 'self' 'unsafe-inline'">
+<title>Mystery Game Tournament</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topo"><button id="bVolta" class="hbtn" aria-label="Voltar">‹</button><h1 id="titulo"></h1><nav id="passos"></nav><div id="acoes"></div></header>
+<main>
+  <section id="inicio" class="tela"></section>
+  <section id="jogadores" class="tela">
+    <div class="col">
+      <div id="nameRow"><input id="nameIn" placeholder="Nome do jogador" maxlength="24" autocomplete="off"><button id="bAdd" class="gold">Adicionar</button></div>
+      <h3 id="knownT">Já jogaram aqui</h3><div id="known" class="fichas"></div>
+    </div>
+    <div class="col"><h3 id="pcount"></h3><div id="chips"></div></div>
+  </section>
+  <section id="formato" class="tela"></section>
+  <section id="jogos" class="tela"><div id="barra"></div><div id="gameGrid"></div></section>
+  <section id="tour" class="tela"><div id="quadro"><div id="abas"></div><div id="bracketWrap"></div></div><aside id="side"></aside></section>
+  <section id="ajustes" class="tela"></section>
+</main>
+
+<div id="slotOv" class="hidden">
+  <div id="machine">
+    <div id="marquee"><div class="bulbs"><i></i><i></i><i></i><i></i></div><div class="t">MYSTERY GAME</div><div class="bulbs"><i></i><i></i><i></i><i></i></div></div>
+    <div id="reels"><div class="reel"><div class="strip"></div></div><div class="reel"><div class="strip"></div></div><div class="reel"><div class="strip"></div></div></div>
+    <div id="lever" title="Puxar"><div class="rod"></div><div class="ball"></div><div class="base"></div></div>
+    <div id="jackpot">JACKPOT!</div>
+    <div id="slotCtl"><button id="bPull" class="gold big">🎰 PUXAR A ALAVANCA</button><button id="bSlotClose" class="ghost">Cancelar</button></div>
+  </div>
+  <div id="reveal" class="hidden"></div>
+</div>
+
+<div id="modal" class="modal hidden"><div class="box" id="modalBox"></div></div>
+<div id="champ" class="hidden"><div class="in"><div class="crown">👑</div><div class="phase">Campeão do Mystery Game Tournament</div><h2 class="brand" id="champName"></h2><p class="muted" id="champSub"></p><button class="gold big" id="bChampClose">Fechar</button></div></div>
+<canvas id="confetti" class="hidden"></canvas>
+<div id="ask" class="modal hidden"><div class="box small"><p id="askT"></p><div class="row"><button class="ghost" id="askN">Cancelar</button><button class="gold" id="askY"></button></div></div></div>
+<div id="kb" class="modal hidden"><div class="box"><div id="kbL"></div><div id="kbT"></div><div id="kbKnown"></div><div id="kbK"></div></div></div>
+<div id="lock" class="modal hidden"><div class="box small"><div class="lk">🎮</div><h2 id="lockT"></h2><p class="muted" id="lockS"></p><button class="ghost" id="lockB">Destravar</button></div></div>
+<div id="naoSalvou" class="hidden">⚠ Não consegui salvar o torneio. O disco pode estar cheio.</div>
+<footer id="hints"></footer>
+<script src="regras.js"></script>
+<script src="games.js"></script>
+<script src="formatos.js"></script>
+<script src="controle.js"></script>
+<script src="app.js"></script>
+<script src="montagem.js"></script>
+<script src="torneio.js"></script>
+<script src="roleta.js"></script>
+<script src="ajustes.js"></script>
+<script src="jogos.js"></script>
+<script src="fim.js"></script>
+</body>
+</html>
