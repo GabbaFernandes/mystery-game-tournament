@@ -18,7 +18,7 @@ As fases terminam por critério, não por data. Dentro de uma fase, a ordem é a
 - [ ] Experimentar no Deck a importação da lista opcional
 - [ ] Confirmar `npm install` e `npm start` em um PC limpo
 - [ ] Testar no Deck sem Wi-Fi e logo depois de ligar o aparelho
-- [ ] Uma issue no GitHub para cada item deste roadmap
+- [x] Uma issue no GitHub para cada item deste roadmap
 
 ### 0.2: Windows
 - [ ] Achar a Steam, ler a biblioteca e abrir um jogo da loja e um atalho

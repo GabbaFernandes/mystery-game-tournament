@@ -53,7 +53,7 @@ Não coloque nomes de pessoas, e-mails, caminhos de um PC nem nomes de jogos da 
 
 ## Pendências
 
-O plano completo está em `ROADMAP.md`. Siga a ordem das fases e marque o que ficar pronto.
+O plano completo está em `ROADMAP.md`, e cada item tem uma issue no GitHub, agrupada por versão (milestone). Siga a ordem das fases. Ao terminar um item, marque no roadmap e feche a issue.
 
 - Testar no Windows.
 - Confirmar `npm install` e `npm start`, que nunca foram rodados.
