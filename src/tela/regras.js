@@ -39,7 +39,7 @@ function regrasDe(g, opts = {}) {
 }
 
 /* ---------- pacotes de regras ----------
-   Formato do arquivo: {formato:"mgt-regras", versao:1, nome, jogos:[{chaves, nome, genero, regras, dica, ctl, botoes, local, motivo}]}.
+   Formato do arquivo: {formato:"mgt-regras", versao:1, nome, jogos:[{chaves, nome, genero, regras, dica, ctl, botoes, local, motivo, modo}]}.
    Jogo físico vem com fisico:true, emoji e cor. "chaves" diz qual é o jogo sem depender do PC: sistema + nome, ou a ROM. */
 const TEXTOS = ["nome", "genero", "regras", "dica", "ctl"];
 const mesmoJogo = (a, b) => {
@@ -65,13 +65,32 @@ function indexaPacotes() {
       for (const k of j.chaves) porChave.set(k, [...(porChave.get(k) || []), e]);
     }
 }
+// Entradas dos pacotes importados que falam deste jogo, da mais antiga para a mais nova.
+function entradas(g) {
+  const chaves = chavesTodas(g),
+    achou = new Set(chaves.flatMap(k => porChave.get(k) || []));
+  return [...achou]
+    .sort((a, b) => a.ordem - b.ordem)
+    .map(e => e.j)
+    .filter(j => mesmoJogo(j.chaves, chaves));
+}
+// Um jogo com modos nos pacotes vira um jogo por modo: "s123~batalha", "s123~minigames". Todos abrem o mesmo na Steam.
+function porModo(g) {
+  if (g.pacote) return [g]; // o pacote deste PC já separa os dele
+  const modos = [...new Set(entradas(g).flatMap(j => j.modo || []))];
+  if (!modos.length) return [g];
+  return modos.map(modo => ({
+    ...g,
+    id: g.id + "~" + modo.toLowerCase(),
+    nome: g.nome + " — " + modo,
+    modo,
+  }));
+}
 // Textos que os pacotes importados dão a este jogo. O último importado vale mais.
 function dosPacotes(g) {
-  const chaves = chavesTodas(g),
-    achou = new Set(chaves.flatMap(k => porChave.get(k) || [])),
-    o = {};
-  for (const { j } of [...achou].sort((a, b) => a.ordem - b.ordem))
-    if (mesmoJogo(j.chaves, chaves)) {
+  const o = {};
+  for (const j of entradas(g))
+    if (!j.modo || j.modo === g.modo) {
       for (const k of TEXTOS) if (j[k]) o[k] = j[k];
       if (j.local) Object.assign(o, { local: j.local, motivo: j.motivo });
       if (g.nucleo && j.botoes?.[g.nucleo]) o.botoesPacote = j.botoes[g.nucleo]; // os botões mudam com o emulador
@@ -95,7 +114,7 @@ function minhasRegras() {
     const muda = Object.fromEntries(TEXTOS.filter(k => e[k]?.length).map(k => [k, e[k]]));
     if (g.fisico)
       l.push({ fisico: true, emoji: e.emoji || g.emoji, cor: e.cor || g.cor, ...textos(g), ...muda });
-    else if (Object.keys(muda).length) l.push({ chaves: g.chaves, jogo: g.nome, ...muda });
+    else if (Object.keys(muda).length) l.push({ chaves: g.chaves, jogo: g.nome, modo: g.modo, ...muda });
   }
   for (const g of B.manual) l.push({ fisico: true, emoji: g.emoji, cor: g.cor, ...textos(g) });
   return l;

@@ -63,14 +63,21 @@ function indexa() {
   };
   const sim = [],
     nao = [];
-  for (const g of STEAM.roleta.map(cru)) (temVersus(g, true) ? sim : nao).push(g);
-  for (const g of STEAM.outros) (temVersus(g, false) ? sim : nao).push(g);
+  for (const g of STEAM.roleta.map(cru).flatMap(porModo)) (temVersus(g, true) ? sim : nao).push(g);
+  for (const g of STEAM.outros.flatMap(porModo)) (temVersus(g, false) ? sim : nao).push(g);
   const rol = [...sim, ...fisicosDosPacotes(), ...B.manual].map(g => poe(g, false)),
     out = nao.map(g => poe(g, true));
   // Um jogo que ganhou regra própria troca de id ("s123" vira "sf3"): leva junto o que a pessoa escolheu.
   for (const g of rol) {
     const velho = "s" + g.steam;
     if (!g.steam || g.id === velho) continue;
+    if (g.modo) {
+      // os modos começam como o jogo estava; a escolha antiga fica guardada para quando o pacote sair
+      if (g.id in B.enabled) continue;
+      B.enabled[g.id] = B.enabled[velho] ?? !B.nao.includes(velho);
+      if (B.fora.includes(velho)) B.fora.push(g.id);
+      continue;
+    }
     if (velho in B.enabled) B.enabled[g.id] = B.enabled[velho];
     if (B.nao.includes(velho)) B.enabled[g.id] = false;
     if (B.edit[velho]) B.edit[g.id] = B.edit[velho];

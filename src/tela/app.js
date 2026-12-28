@@ -111,10 +111,16 @@ const titulo = g =>
   g.logo
     ? `<h2><img class="logo" src="${esc(g.logo)}" alt="${esc(g.nome)}"></h2>`
     : `<h2>${esc(g.nome)}</h2>`;
+// Mistura a cor com o fundo, para o nome em branco ser legível sobre qualquer uma da paleta.
+function escura(cor) {
+  const h = /^#[0-9a-f]{6}$/i.test(cor) ? cor : "#6c5ce7",
+    fundo = [18, 14, 38];
+  return `rgb(${fundo.map((f, i) => Math.round(parseInt(h.slice(1 + i * 2, 3 + i * 2), 16) * 0.55 + f * 0.45)).join(",")})`;
+}
 // Capa larga usada na máquina de sorteio e no painel.
 function tile(g) {
   if (g.emoji)
-    return `<div class="tile phys" style="background:linear-gradient(135deg,${esc(g.cor)},#120e26)"><div><div class="emo">${esc(g.emoji)}</div><div class="pn">${esc(g.nome)}</div></div></div>`;
+    return `<div class="tile phys" style="background:linear-gradient(135deg,${escura(g.cor)},#120e26)"><div><div class="emo">${esc(g.emoji)}</div><div class="pn">${esc(g.nome)}</div></div></div>`;
   const src = esc((g.cover || "icon.png").replace(/'/g, "%27"));
   return `<div class="tile"><div class="blur" style="background-image:url('${src}')"></div><img src="${src}" alt="" loading="lazy"></div>`;
 }

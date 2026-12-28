@@ -39,6 +39,7 @@ Importar de novo o pacote da mesma pessoa atualiza o anterior. O que você mesmo
 | `dica`, `ctl` | 140 letras. `ctl` são os botões |
 | `botoes` | Botões por emulador do RetroArch: `{"fbneo": "A soca"}`. Vale quando não há `ctl` |
 | `local` | Corrige a leitura. `versus` põe o jogo na roleta; `coop`, `solo`, `link` e `reveza` tiram; `duvida` manda para a lista de conferir |
+| `modo` | 30 letras. Separa um jogo em dois na roleta: uma entrada para cada modo, com as mesmas `chaves`. Os dois abrem o mesmo jogo |
 | `motivo` | 140 letras. O que falta conferir, quando `local` é `duvida` |
 | `fisico` | Jogo sem Steam. Precisa de `nome`; aceita `emoji` e `cor` |
 

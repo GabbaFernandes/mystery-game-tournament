@@ -24,6 +24,7 @@ function confere(p) {
       ["nome", 50],
       ["dica", 140],
       ["ctl", 140],
+      ["modo", 30], // o mesmo jogo em dois modos vira dois jogos na roleta
       ["motivo", 140], // o que falta conferir, quando local é "duvida"
       ["jogo", 50], // só para quem abrir o arquivo saber que jogo é
     ])

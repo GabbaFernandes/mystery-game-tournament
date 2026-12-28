@@ -39,6 +39,8 @@ require("../apoio/janela.js")(async ({ js, dados, fs, resultado }) => {
    // 15 aparelho com eixo preso nao trava o outro
    irPara("ajustes");const mk=(i,b,ax)=>({index:i,mapping:"standard",axes:[ax||0,0,0,0],buttons:Array.from({length:17},(_,k)=>({pressed:k===b}))});const pp=pads;let ps=[mk(0,-1,-1),mk(1,-1)];pads=()=>ps;const quad=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(r))));document.hasFocus=()=>true;wait=true;await quad();const c1=curKey;ps=[mk(0,-1,-1),mk(1,13)];await quad();ps=[mk(0,-1,-1),mk(1,-1)];await quad();ok(curKey!==c1,"15 outro controle anda "+c1+" "+curKey);
    ps=[mk(0,0),mk(1,-1)];wait=true;await quad();ok(layer()===document.body,"botao preso na volta nao aperta");pads=pp;
+   // nome do jogo fisico legivel sobre qualquer cor da paleta, em toda a carta
+   const lum=c=>{const v=c.match(/\\d+/g).map(x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4});return .2126*v[0]+.7152*v[1]+.0722*v[2]};for(const cor of [...CORES,"ruim"]){const fundo=tile({emoji:"x",nome:"x",cor}).match(/rgb\\([^)]*\\)/)[0],c=1.05/(lum(fundo)+.05);ok(c>=4.5,"contraste "+cor+" "+c.toFixed(1))}
    return [P.length,E]})()`);
   // 3: disco que nao grava
   const f3 = dados + "/torneio.json.tmp";

@@ -4,7 +4,7 @@ Arquivos para baixar e importar, se quiser. **Não vêm com o app**, e ele funci
 
 | Lista | O que tem |
 |---|---|
-| [Lista da casa](regras-lista-da-casa.json) | 69 jogos com versus, a maioria com regra própria, 6 jogos físicos e 22 correções de jogos que confundem a leitura automática |
+| [Lista da casa](regras-lista-da-casa.json) | 69 jogos com versus (um deles em dois modos), a maioria com regra própria, 6 jogos físicos e 22 correções de jogos que confundem a leitura automática |
 
 ## Como usar
 

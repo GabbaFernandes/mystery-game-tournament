@@ -418,7 +418,7 @@
         "n64:pokemonstadium2"
       ],
       "jogo": "Pokémon Stadium 2",
-      "nome": "Pokémon Stadium 2",
+      "nome": "Pokémon Stadium 2 — Batalha",
       "genero": "rpg",
       "local": "versus",
       "regras": [
@@ -426,7 +426,22 @@
         "Usem times de aluguel (Rental), 3 Pokémon cada.",
         "Vence quem nocautear todos os Pokémon do outro."
       ],
-      "dica": "Querem algo leve? No Mini-Game Park, entrem 1P e 2P: quem vencer 2 de 3 minigames leva."
+      "modo": "Batalha"
+    },
+    {
+      "chaves": [
+        "n64:pokemonstadium2"
+      ],
+      "jogo": "Pokémon Stadium 2",
+      "nome": "Pokémon Stadium 2 — Minigames",
+      "genero": "festa",
+      "local": "versus",
+      "regras": [
+        "Entrem 1P e 2P no Mini-Game Park; os outros 2 são CPU.",
+        "Joguem 3 minigames: quem vencer mais leva.",
+        "Empatou? Mais um minigame."
+      ],
+      "modo": "Minigames"
     },
     {
       "chaves": [

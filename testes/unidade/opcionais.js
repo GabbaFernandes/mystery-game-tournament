@@ -17,7 +17,7 @@ for (const f of fs.readdirSync(d).filter(f => f.endsWith(".json"))) {
       f + ": " + (j.jogo || j.nome) + " mudou ao importar",
     ),
   );
-  const ch = cru.jogos.flatMap(j => j.chaves || []);
+  const ch = cru.jogos.flatMap(j => (j.chaves || []).map(c => c + (j.modo ? "~" + j.modo : "")));
   ok(new Set(ch).size === ch.length, f + ": chave repetida " + ch.filter((c, i) => ch.indexOf(c) !== i));
 }
 fim();
