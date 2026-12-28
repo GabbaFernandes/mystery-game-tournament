@@ -53,6 +53,8 @@ Não coloque nomes de pessoas, e-mails, caminhos de um PC nem nomes de jogos da 
 
 ## Pendências
 
+O plano completo está em `ROADMAP.md`. Siga a ordem das fases e marque o que ficar pronto.
+
 - Testar no Windows.
 - Confirmar `npm install` e `npm start`, que nunca foram rodados.
 - Encontrar os termos de uso da base do LaunchBox antes de abrir ao público.

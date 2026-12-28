@@ -57,3 +57,4 @@ Com um jogo aberto, os controles não mexem no app até o jogo fechar.
 - [Pacotes de regras](docs/pacotes-de-regras.md)
 - [Desenvolver, testar e lançar versões](docs/desenvolvimento.md)
 - [Mudanças de cada versão](CHANGELOG.md)
+- [Roadmap até a 1.0](ROADMAP.md)
