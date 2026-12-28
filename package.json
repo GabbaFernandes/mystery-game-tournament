@@ -1,7 +1,7 @@
 {
   "name": "mystery-game-tournament",
   "productName": "Mystery Game Tournament",
-  "version": "2.0.0",
+  "version": "0.1.0",
   "description": "Torneio de jogos sorteados, no sofá, com a sua biblioteca da Steam",
   "private": true,
   "main": "src/principal/main.js",

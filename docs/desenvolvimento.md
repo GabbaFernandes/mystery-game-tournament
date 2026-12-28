@@ -44,7 +44,7 @@ Para ver a primeira execução sem perder nada: `MGT_DADOS=/tmp/mgt-novo npm sta
 
 1. Trabalhe em um ramo por assunto e junte em `main` com os testes passando.
 2. Anote a mudança em `CHANGELOG.md`, em "A seguir".
-3. Para lançar: mude `version` no `package.json`, dê nome à seção do changelog e marque com `git tag v2.1.0`.
+3. Para lançar: mude `version` no `package.json`, dê nome à seção do changelog e marque com `git tag v0.2.0`.
 
 Número da versão: o último sobe em correções, o do meio em novidades, e o primeiro quando um save antigo deixar de abrir.
 

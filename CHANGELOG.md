@@ -6,7 +6,7 @@
 - Um pacote de regras pode dizer quais jogos têm versus, trazer botões por emulador, valer para qualquer console e separar um jogo em dois modos.
 - O nome dos jogos físicos fica legível na roleta com qualquer cor.
 
-## 2.0.0
+## 0.1.0 (alpha)
 
 Primeira versão no repositório.
 
