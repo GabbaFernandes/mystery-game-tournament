@@ -56,6 +56,5 @@ Não coloque nomes de pessoas, e-mails, caminhos de um PC nem nomes de jogos da 
 O plano completo está em `ROADMAP.md`, e cada item tem uma issue no GitHub, agrupada por versão (milestone). Siga a ordem das fases. Ao terminar um item, marque no roadmap e feche a issue.
 
 - Testar no Windows.
-- Confirmar `npm install` e `npm start`, que nunca foram rodados.
 - Pedir ao LaunchBox confirmação por escrito do uso da base, antes de abrir ao público. O que já se sabe está em `docs/privacidade.md`. Não tire o crédito do app.
 - Licença e instalador, quando o dono quiser.

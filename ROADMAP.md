@@ -16,8 +16,8 @@ As fases terminam por critério, não por data. Dentro de uma fase, a ordem é a
 ### 0.1: arrumar a casa
 - [x] Renumerar: o que foi marcado como 2.0.0 passa a ser 0.1.0. O resto desta lista sai como 0.1.1
 - [x] Experimentar no Deck a importação da lista opcional
-- [ ] Confirmar `npm install` e `npm start` em um PC limpo
-- [ ] Testar no Deck sem Wi-Fi e logo depois de ligar o aparelho
+- [x] Confirmar `npm install` e `npm start` em um PC limpo
+- [x] Testar no Deck sem Wi-Fi e logo depois de ligar o aparelho
 - [x] Uma issue no GitHub para cada item deste roadmap
 
 ### 0.2: Windows
