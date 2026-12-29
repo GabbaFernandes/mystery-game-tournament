@@ -5,6 +5,7 @@
 - Pasta `opcionais/`, com uma lista de jogos pronta para baixar e importar.
 - Um pacote de regras pode dizer quais jogos têm versus, trazer botões por emulador, valer para qualquer console e separar um jogo em dois modos.
 - O nome dos jogos físicos fica legível na roleta com qualquer cor.
+- Crédito à LaunchBox Games Database na primeira execução e em Ajustes › Biblioteca.
 
 ## 0.1.0 (alpha)
 

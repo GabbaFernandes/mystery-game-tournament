@@ -30,6 +30,10 @@ Em `~/.config/Mystery Game Tournament/` (no Windows, `%APPDATA%`):
 
 Exportar regras grava um arquivo em Downloads com as regras escritas, os jogos físicos criados e um código aleatório que identifica o pacote. Não leva nomes de jogadores.
 
-## Pendente antes de distribuir
+## A base do LaunchBox
 
-Os termos de uso da base do LaunchBox ainda não foram encontrados. É preciso confirmar se este uso é permitido.
+As informações dos jogos vêm da LaunchBox Games Database. Cada pessoa baixa o arquivo direto deles: o projeto não o redistribui e não usa imagens da base.
+
+Não encontramos termos de uso nem licença formal. O uso se apoia no que Jason Carr, criador do LaunchBox, escreveu no fórum oficial: os dados "will all be freely available for any application to use" ([tópico 30050](https://forums.launchbox-app.com/topic/30050-tips-and-suggestions-for-games-database/)). A mensagem tem cerca de dez anos e não fala de uso comercial.
+
+**Antes de abrir ao público:** pedir ao LaunchBox uma confirmação por escrito. O app mostra o crédito na primeira execução e em Ajustes › Biblioteca, e não tem ligação com o LaunchBox.

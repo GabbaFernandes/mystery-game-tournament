@@ -100,7 +100,7 @@ function telaPastas() {
     <div class="pads">${STEAM.pastas.map(p => `<div class="pasta"><div><b>${esc(p.pasta)}</b><small>${p.tipo ? `${TIPO[p.tipo]} · ${pl(p.n, "jogo ou atalho", "jogos e atalhos")}` : "⚠ não encontrada agora (HD desconectado?)"}${p.extra ? "" : " · automática"}</small></div>${p.extra ? `<button data-rp="${esc(p.pasta)}">Tirar</button>` : ""}</div>`).join("") || `<div class="pasta">Nenhuma pasta da Steam encontrada.</div>`}</div>
     <div class="row" style="margin-top:14px"><button class="gold" id="bReler">🔄 Ler a Steam de novo</button><button id="bAddPasta">+ Adicionar pasta</button></div>
     <div class="pads" style="margin-top:14px"><div class="pasta"><div><b>Informações dos jogos</b><small>${STEAM.info.quando ? "Baixadas em " + new Date(STEAM.info.quando).toLocaleDateString("pt-BR") + ". Funciona sem internet" : "Ainda não baixadas"}</small></div><button id="bInfo">${STEAM.info.quando ? "Baixar de novo" : "Baixar"}</button></div>
-    ${linhaLoja()}</div>`);
+    ${linhaLoja()}</div>${CREDITO}`);
   $("#bAddPasta").onclick = () => telaEscolher(null);
   $("#bInfo").onclick = baixaInfo;
   $("#bReler").onclick = relerSteam;
@@ -119,6 +119,8 @@ function telaPastas() {
         }),
     );
 }
+// Crédito da base pública. Não há licença formal: o uso se apoia no que o criador escreveu (docs/privacidade.md).
+const CREDITO = `<p class="muted credito">Dados: <b>LaunchBox Games Database</b>. Uso com base no que o criador, Jason Carr, escreveu no fórum oficial: dados livres para qualquer aplicativo (forums.launchbox-app.com, tópico 30050). Este app não tem ligação com o LaunchBox.</p>`;
 function trocaLoja() {
   STEAM.info.loja = !STEAM.info.loja;
   mgt.loja(STEAM.info.loja);
@@ -149,7 +151,7 @@ function telaPrimeira() {
   modal(
     `<h2>👋 Vamos montar a sua biblioteca</h2>
     <p>${p ? `Achei <b>${pl(STEAM.ids.length, "jogo ou atalho", "jogos e atalhos")}</b> na Steam deste PC.` : "Não achei a Steam neste PC. Aponte a pasta dela para continuar."}</p>
-    ${p ? `<p class="muted">Para saber quais têm versus, o app baixa uma lista pública de jogos (LaunchBox, cerca de 115 MB) e compara aqui no PC. Os nomes dos seus jogos não são enviados.</p><div class="pads">${STEAM.pc.length ? linhaLoja() : ""}</div>` : ""}
+    ${p ? `<p class="muted">Para saber quais têm versus, o app baixa uma lista pública de jogos (LaunchBox, cerca de 115 MB) e compara aqui no PC. Os nomes dos seus jogos não são enviados.</p><div class="pads">${STEAM.pc.length ? linhaLoja() : ""}</div>${CREDITO}` : ""}
     <div class="row" style="margin-top:14px"><button class="gold" id="bGo1">${p ? "Baixar e montar" : "Apontar a pasta"}</button></div>`,
     "Agora não",
   );

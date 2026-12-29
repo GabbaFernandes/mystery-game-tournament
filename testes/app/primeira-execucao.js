@@ -42,6 +42,14 @@ require("../apoio/janela.js")(async ({ js, shot, sl, ate, fs, dados, w, resultad
     !fs.existsSync(dados + "/Dictionaries") || !fs.readdirSync(dados + "/Dictionaries").length,
     "o Chromium não baixou dicionário",
   );
+  const credito =
+    '/LaunchBox Games Database/.test(q("#modalBox .credito")?.textContent)&&/fórum/.test(q(".credito").textContent)';
+  ok(await js("telaPrimeira()," + credito), "crédito na primeira execução");
+  await sl(300);
+  await shot("credito");
+  ok(await js("telaPastas()," + credito), "crédito em Biblioteca");
+  await sl(300);
+  await shot("biblioteca");
   ok(pedidos.length === 0, "nenhum pedido antes do botão");
   ok((await js('fetch("https://example.com").then(()=>1,()=>0)')) === 0, "a janela não acessa a rede");
   await js('irPara("inicio");telaPrimeira();q("#bGo1").click();0');

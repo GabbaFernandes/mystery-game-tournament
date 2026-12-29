@@ -49,6 +49,10 @@ Ainda não há instalador.
 
 Com um jogo aberto, os controles não mexem no app até o jogo fechar.
 
+## Créditos
+
+Informações dos jogos: [LaunchBox Games Database](https://gamesdb.launchbox-app.com), com base no que o criador [escreveu no fórum oficial](https://forums.launchbox-app.com/topic/30050-tips-and-suggestions-for-games-database/). Este projeto não tem ligação com o LaunchBox nem com a Valve. [Detalhes](docs/privacidade.md#a-base-do-launchbox).
+
 ## Documentação
 
 - [Como o código é organizado](docs/arquitetura.md)

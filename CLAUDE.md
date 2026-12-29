@@ -57,5 +57,5 @@ O plano completo está em `ROADMAP.md`, e cada item tem uma issue no GitHub, agr
 
 - Testar no Windows.
 - Confirmar `npm install` e `npm start`, que nunca foram rodados.
-- Encontrar os termos de uso da base do LaunchBox antes de abrir ao público.
+- Pedir ao LaunchBox confirmação por escrito do uso da base, antes de abrir ao público. O que já se sabe está em `docs/privacidade.md`. Não tire o crédito do app.
 - Licença e instalador, quando o dono quiser.

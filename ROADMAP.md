@@ -27,7 +27,7 @@ As fases terminam por critério, não por data. Dentro de uma fase, a ordem é a
 - [ ] Testes que rodem no Windows (veja "Testes automáticos")
 
 ### 0.3: o que pode mudar o projeto
-- [ ] **Termos de uso da base do LaunchBox.** Se não permitirem este uso, trocar de base. Quanto antes soubermos, melhor
+- [ ] **Termos de uso da base do LaunchBox.** Pesquisado: há permissão no fórum, sem licença formal. Falta a confirmação por escrito. Se não permitirem este uso, trocar de base. Quanto antes soubermos, melhor
 - [ ] Escolher a licença do código
 - [ ] Biblioteca muito grande e biblioteca quase vazia
 - [ ] Mensagens claras para: Steam não encontrada, sem internet na primeira vez, nenhum jogo com versus
