@@ -3,6 +3,9 @@
 ## A seguir
 
 - Pacote de Windows que roda sem instalar, testado em um PC de verdade.
+- Os testes sem janela rodam no GitHub a cada envio, em Linux e Windows.
+- `npm test` funciona logo depois do `npm install`: ele baixa o Electron se faltar.
+- `package-lock.json` no repositório, para todos os PCs usarem as mesmas versões.
 
 ## 0.1.1 (alpha)
 

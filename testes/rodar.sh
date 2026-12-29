@@ -4,6 +4,8 @@
 # para não abrir janelas; os de controle só rodam onde houver o controle virtual da Steam.
 cd "$(dirname "$0")/.." || exit 1
 RAIZ=$PWD; ELECTRON=${ELECTRON:-$RAIZ/node_modules/electron/dist/electron}
+# o npm install não traz mais o programa do Electron: ele só baixa no primeiro npm start
+if [ ! -x "$ELECTRON" ] && [ -f node_modules/electron/install.js ]; then echo "Baixando o Electron..."; node node_modules/electron/install.js; fi
 [ -x "$ELECTRON" ] || ELECTRON=~/MysteryGameTournament/electron/electron
 [ -x "$ELECTRON" ] || { echo "Electron não encontrado: rode npm install ou defina ELECTRON"; exit 1; }
 SAIDA=$(mktemp -d "${TMPDIR:-/tmp}/mgt-testes.XXXXXX"); echo "Fotos e registros: $SAIDA"

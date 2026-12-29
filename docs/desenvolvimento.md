@@ -15,7 +15,9 @@ Eles usam uma Steam de mentira com jogos inventados (`testes/apoio/biblioteca.js
 - **`testes/app/`** abre o app de verdade, invisível, pelo `gamescope`. As fotos ficam na pasta que o comando mostra.
 - **`testes/app/controle*`** usa o controle virtual da Steam. Sem ele, é pulado. Não mexa em outro app com o controle enquanto roda.
 
-O que os testes **não** cobrem: Windows, a Steam verdadeira abrindo um jogo, e o som.
+Os de `testes/unidade/` também rodam no GitHub a cada envio, em Linux e Windows (`.github/workflows/testes.yml`).
+
+O que os testes **não** cobrem: as telas no Windows, a Steam verdadeira abrindo um jogo, e o som.
 
 Corrigiu um defeito? Acrescente a verificação em `testes/app/regressao.js` ou no teste da área.
 

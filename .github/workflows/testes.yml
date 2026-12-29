@@ -1,0 +1,33 @@
+# Os testes sem janela, em Linux e Windows, a cada envio. Os de tela precisam do gamescope e rodam no PC: npm test.
+name: Testes
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: testes-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  unidade:
+    strategy:
+      fail-fast: false
+      matrix:
+        sistema: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.sistema }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Testes sem janela
+        shell: bash
+        run: |
+          falhas=0
+          for f in testes/unidade/*.js; do
+            echo "== $f"
+            node "$f" || falhas=$((falhas + 1))
+          done
+          [ $falhas -eq 0 ] || { echo "$falhas com falha."; exit 1; }
