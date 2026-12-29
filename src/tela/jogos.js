@@ -52,6 +52,15 @@ function poeNaLista(id) {
   if (TODOS[id].sem && !B.extra.includes(id)) B.extra.push(id);
 }
 const visiveis = () => ordena(filtra());
+// Grade vazia: diz por quê. O que falta na Steam já aparece logo acima, no statusSteam().
+const semJogos = filtrando =>
+  filtrando
+    ? "Nenhum jogo com esses filtros."
+    : statusSteam()
+      ? "Nada aqui por enquanto. Dá para criar jogos em + Criar jogo."
+      : "Nenhum jogo com versus por enquanto. Em Situação, vejam os outros e liguem os que têm.";
+// Ao ligar ou desligar um jogo só o cartão dele muda: redesenhar milhares travaria a cada botão.
+let soEste = null;
 function renderJogos() {
   const l = visiveis(),
     cf = aConfirmar().length,
@@ -70,14 +79,16 @@ function renderJogos() {
     <button id="bLiga" ${l.length ? "" : "disabled"}>Ligar todos</button><button id="bDesliga" ${l.length ? "" : "disabled"}>Desligar todos</button>
     <i class="sep"></i><button id="bListas">Listas</button><button id="bNovoJogo">+ Criar jogo</button>${cf ? `<button class="gold" id="bConf">Confirmar ${cf}</button>` : ""}</div>
     ${statusSteam() ? `<p class="muted" id="srcInfo">${esc(statusSteam())}</p>` : ""}`;
-  $("#gameGrid").innerHTML =
-    l
-      .map(g => {
-        const s = sitDe(g),
-          saiu = tour && s === "on" && !resta.has(g.id);
-        return `<div class="gpick ${s === "on" ? "on" : ""}" data-g="${esc(g.id)}">${capa(g)}<div class="check">✓</div>${saiu ? `<div class="saiu">${sobra.has(g.id) ? "no limite" : "já saiu"}</div>` : ""}<button class="lapis" data-ed="${esc(g.id)}" tabindex="-1" aria-label="Editar">✎</button><div class="lbl">${esc(g.nome)}<small>${esc(g.plat)}${s === "sem" ? " · " + (B.nao.includes(g.id) ? "você disse que não tem" : NOTA[g.local] || "não conheço") : ""}</small></div></div>`;
-      })
-      .join("") || `<p class="muted vazio">Nenhum jogo com esses filtros.</p>`;
+  const cartao = g => {
+    const s = sitDe(g),
+      saiu = tour && s === "on" && !resta.has(g.id);
+    return `<div class="gpick ${s === "on" ? "on" : ""}" data-g="${esc(g.id)}">${capa(g)}<div class="check">✓</div>${saiu ? `<div class="saiu">${sobra.has(g.id) ? "no limite" : "já saiu"}</div>` : ""}<button class="lapis" data-ed="${esc(g.id)}" tabindex="-1" aria-label="Editar">✎</button><div class="lbl">${esc(g.nome)}<small>${esc(g.plat)}${s === "sem" ? " · " + (B.nao.includes(g.id) ? "você disse que não tem" : NOTA[g.local] || "não conheço") : ""}</small></div></div>`;
+  };
+  const grade = $("#gameGrid"),
+    velho = soEste && !tour && !fil.sit.length && grade.childElementCount === l.length;
+  const este = velho && q(`#gameGrid [data-g="${CSS.escape(soEste)}"]`);
+  if (este) este.outerHTML = cartao(TODOS[soEste]);
+  else grade.innerHTML = l.map(cartao).join("") || `<p class="muted vazio">${esc(semJogos(tem))}</p>`;
   $("#barra")
     .querySelectorAll("[data-fil]")
     .forEach(b => (b.onclick = () => telaFiltro(b.dataset.fil)));
@@ -136,7 +147,9 @@ $("#gameGrid").onclick = e => {
   const id = el.dataset.g;
   if (sitDe(TODOS[id]) === "fora") return telaEditar(id);
   ligar([id], !B.enabled[id] || sitDe(TODOS[id]) === "sem");
+  soEste = id;
   render();
+  soEste = null;
 };
 
 /* ---------- filtros ---------- */
@@ -450,11 +463,7 @@ mgt.onInfo(m => {
     indexa();
     const n = GAMES.filter(g => !antes.has(g.id)).length;
     if (m.erro)
-      infoMsg = STEAM.info.quando
-        ? ""
-        : /fetch|network|timeout/i.test(m.erro)
-          ? "Sem internet agora. Conectem uma vez para eu descobrir quais jogos têm versus."
-          : "Não consegui baixar as informações dos jogos: " + m.erro;
+      infoMsg = STEAM.info.quando ? "" : "Falta baixar as informações dos jogos. " + porQueNaoBaixou(m.erro);
     else if (n && !vendo) flash(`${pl(n, "jogo novo", "jogos novos")} na roleta ✔`);
     save();
     if (vendo) {

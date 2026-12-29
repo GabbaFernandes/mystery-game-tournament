@@ -59,6 +59,10 @@ require("../apoio/janela.js")(async ({ js, shot, sl, resultado }) => {
   await A("ajustes", 'irPara("ajustes")');
   await A("pastas", "telaPastas()");
   await A("primeira", "telaPrimeira()");
+  await A("sem-steam", "GUARDA=STEAM;STEAM={...STEAM,pastas:[],ids:[]};telaPrimeira()");
+  await A("steam-vazia", "STEAM={...GUARDA,ids:[]};telaPrimeira()");
+  await A("sem-versus", "STEAM={...GUARDA,roleta:[],outros:GUARDA.outros};indexa();telaPronta()");
+  await A("sem-internet", 'STEAM=GUARDA;indexa();telaPronta("fetch failed")');
   await A("pacotes", "telaPacotes()");
   await A("limites", "telaLimites()");
   await A("escolher-pasta", 'telaEscolher("/")');

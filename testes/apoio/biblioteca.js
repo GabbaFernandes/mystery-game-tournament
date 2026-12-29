@@ -76,11 +76,11 @@ const num = (k, v) => {
 const obj = (k, ...p) => Buffer.concat([Buffer.from([0]), z(k), ...p, Buffer.from([8])]);
 const appid = i => (0x90000000 + i * 7919) >>> 0;
 const rom = j => j.id + (j.sis === "fbneo" ? ".zip" : ".chd");
-function atalhos() {
+function atalhos(lista = jogos) {
   return Buffer.concat([
     obj(
       "shortcuts",
-      ...jogos.map((j, i) =>
+      ...lista.map((j, i) =>
         obj(
           String(i),
           num("appid", appid(i)),
@@ -125,6 +125,28 @@ function monta(home, dados, vazio) {
     else if (j.sis) b.jogos[j.sis + ":" + norm(j.nome)] = [j.max, j.coop, G[j.gen], j.h];
   grava(path.join(dados, "info/base.json"), JSON.stringify(b));
   grava(path.join(dados, "pacote.json"), JSON.stringify(pacote));
+}
+
+// Uma segunda Steam, enorme, para somar à de cima pelo config.json: metade atalhos (todos com versus), metade da loja.
+function montaGrande(st, dados, n) {
+  const cfg = path.join(st, "userdata/1/config"),
+    icone = fs.readFileSync(path.join(__dirname, "../../src/tela/icon.png")),
+    l = Array.from({ length: n / 2 }, (_, i) => ({ id: "g" + i, nome: "Duelo Sem Fim " + i, sis: "ps2" }));
+  // os ids não podem repetir os da outra Steam
+  grava(path.join(cfg, "shortcuts.vdf"), atalhos([...jogos, ...l]));
+  fs.mkdirSync(path.join(cfg, "grid"));
+  l.forEach((_, i) => fs.writeFileSync(path.join(cfg, "grid", appid(jogos.length + i) + "p.png"), icone));
+  fs.mkdirSync(path.join(st, "steamapps"));
+  for (let i = 0; i < n / 2; i++)
+    fs.writeFileSync(
+      path.join(st, `steamapps/appmanifest_${100000 + i}.acf`),
+      `"AppState"\n{\n "appid" "${100000 + i}"\n "name" "Loja ${i}"\n "StateFlags" "4"\n}\n`,
+    );
+  const f = path.join(dados, "info/base.json"),
+    b = JSON.parse(fs.readFileSync(f));
+  for (const j of l) b.jogos["ps2:" + norm(j.nome)] = [2, 0, G.luta, 1];
+  grava(f, JSON.stringify(b));
+  grava(path.join(dados, "config.json"), JSON.stringify({ pastas: [st] }));
 }
 
 /* ---------- base pública de mentira, no mesmo formato da verdadeira ---------- */
@@ -193,5 +215,15 @@ function baseZip() {
       a += `<MameFile><FileName>${j.id}</FileName><PlayMode>2P sim</PlayMode><Genre>${j.gen === "luta" ? "Fighter / Versus" : "Sports / Misc."}</Genre></MameFile>`;
   return zip({ "Metadata.xml": m + "</LaunchBox>", "Mame.xml": a + "</LaunchBox>" });
 }
-module.exports = { monta, baseZip, zip, atalhos, jogos, versus, fisicos: FISICOS.length, pacote };
+module.exports = {
+  monta,
+  montaGrande,
+  baseZip,
+  zip,
+  atalhos,
+  jogos,
+  versus,
+  fisicos: FISICOS.length,
+  pacote,
+};
 if (require.main === module) monta(process.argv[2], process.argv[3], process.argv[4] === "vazio");

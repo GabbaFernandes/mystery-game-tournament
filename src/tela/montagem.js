@@ -43,6 +43,8 @@ function statusSteam() {
   if (STEAM.erro) return "Não consegui ler a Steam: " + STEAM.erro;
   if (!STEAM.pastas.some(p => p.tipo))
     return "Não achei a Steam neste PC. Aponte a pasta dela em Ajustes › Biblioteca.";
+  if (!STEAM.ids.length)
+    return "A Steam está aqui, mas não achei jogos instalados nem atalhos. Instale um e leia de novo em Ajustes › Biblioteca.";
   if (!STEAM.info?.quando) return "Falta baixar as informações dos jogos: Ajustes › Biblioteca.";
   return STEAM.info.velha
     ? "As informações dos jogos são antigas: baixe de novo em Ajustes › Biblioteca."

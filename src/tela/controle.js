@@ -53,12 +53,23 @@ const layer = () => LAYERS.map(q).find(shown) || document.body;
 // Tudo que o cursor alcança agora.
 function items() {
   const l = layer();
-  return [...l.querySelectorAll(SEL)].filter(
+  return perto([...l.querySelectorAll(SEL)]).filter(
     e =>
       !e.disabled &&
       e.getClientRects().length &&
       (l !== document.body || !e.closest(".modal,#slotOv,#champ")),
   );
+}
+// Com milhares de jogos na grade, medir todos a cada passo deixa o controle lento: bastam os cartões em volta do cursor
+// (ou os primeiros, se ele está fora da grade). 80 são várias linhas, mesmo numa tela larga.
+const PERTO = 80;
+function perto(l) {
+  if (l.length < PERTO * 3) return l;
+  const g = l.filter(e => e.matches(".gpick")),
+    aqui = cur?.isConnected ? cur : curKey && q(curKey),
+    i = Math.max(0, g.indexOf(aqui)),
+    ficam = new Set(g.slice(Math.max(0, i - PERTO), i + PERTO + 1));
+  return l.filter(e => ficam.has(e) || !e.matches(".gpick"));
 }
 // Onde o cursor começa em cada tela, por ordem de preferência.
 const DEF = [

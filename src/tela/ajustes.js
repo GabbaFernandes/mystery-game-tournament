@@ -147,20 +147,72 @@ function relerSteam() {
 /* ===================== primeira execução ===================== */
 // Aparece enquanto as informações não foram baixadas. Nada vai para a internet antes do botão.
 function telaPrimeira() {
-  const p = STEAM.pastas.find(p => p.tipo);
+  const falta = faltaSteam();
+  if (falta) return telaSemSteam(falta);
   modal(
     `<h2>👋 Vamos montar a sua biblioteca</h2>
-    <p>${p ? `Achei <b>${pl(STEAM.ids.length, "jogo ou atalho", "jogos e atalhos")}</b> na Steam deste PC.` : "Não achei a Steam neste PC. Aponte a pasta dela para continuar."}</p>
-    ${p ? `<p class="muted">Para saber quais têm versus, o app baixa uma lista pública de jogos (LaunchBox, cerca de 115 MB) e compara aqui no PC. Os nomes dos seus jogos não são enviados.</p><div class="pads">${STEAM.pc.length ? linhaLoja() : ""}</div>${CREDITO}` : ""}
-    <div class="row" style="margin-top:14px"><button class="gold" id="bGo1">${p ? "Baixar e montar" : "Apontar a pasta"}</button></div>`,
+    <p>Achei <b>${pl(STEAM.ids.length, "jogo ou atalho", "jogos e atalhos")}</b> na Steam deste PC.</p>
+    <p class="muted">Para saber quais têm versus, o app baixa uma lista pública de jogos (LaunchBox, cerca de 115 MB) e compara aqui no PC. Os nomes dos seus jogos não são enviados.</p><div class="pads">${STEAM.pc.length ? linhaLoja() : ""}</div>${CREDITO}
+    <div class="row" style="margin-top:14px"><button class="gold" id="bGo1">Baixar e montar</button></div>`,
     "Agora não",
   );
-  $("#bGo1").onclick = p ? baixaInfo : () => telaEscolher(null);
+  $("#bGo1").onclick = baixaInfo;
   if ($("#bLoja"))
     $("#bLoja").onclick = () => {
       trocaLoja();
       telaPrimeira();
     };
+}
+// O que impede de montar a biblioteca: "erro", "pasta" (nenhuma Steam), "vazia" (Steam sem jogos) ou null.
+const faltaSteam = () =>
+  STEAM.erro ? "erro" : !STEAM.pastas.some(p => p.tipo) ? "pasta" : !STEAM.ids.length ? "vazia" : null;
+// Diz o que falta e o que fazer. Sem baixar nada: sem jogos, a lista pública não serve.
+function telaSemSteam(falta) {
+  const [titulo, oque, fazer] = {
+    erro: [
+      "Não consegui ler a Steam",
+      `A leitura parou no meio: ${esc(STEAM.erro)}`,
+      "Abra a Steam uma vez, espere carregar e procure de novo.",
+    ],
+    pasta: [
+      "Não achei a Steam neste PC",
+      "O app usa os jogos da sua Steam, e ela não está nas pastas de sempre.",
+      "Se ainda não tem a Steam, instale e abra uma vez, com a sua conta. Se ela está em outro lugar ou em outro HD, aponte a pasta.",
+    ],
+    vazia: [
+      "A Steam está aqui, mas sem jogos",
+      "Não achei nenhum jogo instalado nem atalho.",
+      "Instale um jogo, ou adicione um atalho na Steam, e procure de novo. Se os jogos estão em outro HD, aponte a pasta.",
+    ],
+  }[falta];
+  modal(
+    `<h2>🔍 ${titulo}</h2><p>${oque}</p><p class="muted">${fazer}</p>
+    <div class="row" style="margin-top:14px"><button class="gold" id="bGo1">Procurar de novo</button><button id="bApontar">Apontar a pasta</button></div>
+    <p class="muted">Dá para jogar sem a Steam também: em Meus jogos, crie jogos físicos.</p>`,
+    "Agora não",
+  );
+  $("#bGo1").onclick = () => {
+    STEAM = mgt.scan();
+    indexa();
+    save();
+    render();
+    const ainda = faltaSteam();
+    if (ainda || !STEAM.info.quando) telaPrimeira();
+    else telaPronta();
+    setCur($("#bGo1") || $("#bConfere") || $("#bMClose"));
+    if (ainda) flash("Procurei de novo e ainda não achei");
+  };
+  $("#bApontar").onclick = () => telaEscolher(null);
+}
+// O erro do download em palavras que ajudam. Os textos em inglês vêm do sistema.
+function porQueNaoBaixou(erro) {
+  if (/ENOSPC|no space/i.test(erro)) return "O disco está cheio. Libere uns 300 MB e tente de novo.";
+  if (/fetch|network|timeout|terminated|aborted|socket|ECONN|ENOTFOUND/i.test(erro))
+    return "Parece que este PC está sem internet, ou a conexão caiu no meio. Conecte e tente de novo: é só na primeira vez.";
+  if (/^HTTP/.test(erro)) return `O site da lista não respondeu direito (${erro}). Tente de novo mais tarde.`;
+  if (/incompleto|formato/.test(erro))
+    return `A lista veio com problema (${erro}). Tente de novo. Se repetir, o app precisa de uma atualização.`;
+  return `Algo deu errado: ${erro}. Tente de novo.`;
 }
 function baixaInfo() {
   modal(
@@ -173,7 +225,13 @@ function telaPronta(erro) {
     v = GAMES.filter(g => g.steam).length;
   if (erro)
     modal(
-      `<h2>Não deu para baixar</h2><p>${/fetch|network|timeout/i.test(erro) ? "Parece que este PC está sem internet." : esc(erro)}</p><div class="row"><button class="gold" id="bDeNovo">Tentar de novo</button></div>`,
+      `<h2>Não deu para baixar</h2><p>${esc(porQueNaoBaixou(erro))}</p>${STEAM.info.quando ? `<p class="muted">As informações que você já tinha continuam valendo.</p>` : ""}<div class="row"><button class="gold" id="bDeNovo">Tentar de novo</button></div>`,
+    );
+  else if (faltaSteam()) return telaPrimeira(), setCur($("#bGo1"));
+  else if (!v)
+    modal(
+      `<h2>Nenhum jogo com versus ainda</h2><p>Li ${pl(STEAM.ids.length, "jogo ou atalho", "jogos e atalhos")}, mas não achei versus confirmado em nenhum.</p><p class="muted">${n ? `Em ${pl(n, "jogo", "jogos")} não deu para ter certeza. Comecem por eles.` : "Sabem que algum tem? Liguem em Meus jogos. Lá também dá para criar jogos físicos."}</p><div class="row">${n ? `<button class="gold" id="bConfere">Conferir ${n}</button>` : ""}<button id="bVerJogos">Ver os meus jogos</button></div>`,
+      "Agora não",
     );
   else
     modal(
@@ -182,7 +240,15 @@ function telaPronta(erro) {
     );
   if ($("#bDeNovo")) $("#bDeNovo").onclick = baixaInfo;
   if ($("#bConfere")) $("#bConfere").onclick = () => telaConf();
-  setCur($("#bDeNovo") || $("#bConfere") || $("#bMClose"));
+  if ($("#bVerJogos"))
+    $("#bVerJogos").onclick = () => {
+      fechaModal();
+      for (const k in fil) fil[k] = [];
+      fil.sit = ["sem"];
+      vindoDoTorneio = false;
+      irPara("jogos");
+    };
+  setCur($("#bDeNovo") || $("#bConfere") || $("#bVerJogos") || $("#bMClose"));
 }
 // Navegador de pastas; d = null mostra os discos.
 async function telaEscolher(d) {

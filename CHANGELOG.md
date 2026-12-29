@@ -4,6 +4,8 @@
 
 ## 0.2.0 (alpha)
 
+- Mensagens que dizem o que fazer: Steam não encontrada, Steam sem jogos, sem internet, download que caiu e nenhum jogo com versus.
+- Com milhares de jogos, o controle continua rápido em Meus jogos.
 - Pacote de Windows que roda sem instalar, testado em um PC de verdade.
 - Os testes sem janela rodam no GitHub a cada envio, em Linux e Windows. No Windows, os de tela também, com uma Steam de mentira.
 - `npm test` funciona logo depois do `npm install`: ele baixa o Electron se faltar.

@@ -30,7 +30,7 @@ As fases terminam por critério, não por data. Dentro de uma fase, a ordem é a
 - [ ] **Termos de uso da base do LaunchBox.** Pesquisado: há permissão no fórum, sem licença formal. Falta a confirmação por escrito. Se não permitirem este uso, trocar de base. Quanto antes soubermos, melhor
 - [ ] Escolher a licença do código
 - [x] Biblioteca muito grande e biblioteca quase vazia
-- [ ] Mensagens claras para: Steam não encontrada, sem internet na primeira vez, nenhum jogo com versus
+- [x] Mensagens claras para: Steam não encontrada, sem internet na primeira vez, nenhum jogo com versus
 
 ### 0.4: instalar sem ajuda
 Só começa com o ok do dono.
@@ -101,7 +101,7 @@ Coop, repositório público de listas de regras, mais idiomas e outras lojas. Id
 O que acrescentar em cada fase:
 
 - **0.2:** abrir o app no Windows com a Steam de mentira. Feito.
-- **0.3:** biblioteca com milhares de jogos, medindo o tempo de abertura.
+- **0.3:** biblioteca com milhares de jogos, medindo o tempo de abertura. Feito.
 - **0.4:** saves de todas as versões anteriores abrem na nova.
 - **0.6:** comparar fotos das telas com as aprovadas; contraste e tamanho de letra.
 - **0.8:** nenhum texto sem tradução e nenhum texto cortado, em todos os idiomas.

@@ -94,5 +94,14 @@ try {
   e = 1;
 }
 ok(e, "binário cortado dá erro, não trava");
+// Steam sem jogos, e nenhuma Steam: listas vazias, sem erro
+const v = pasta();
+fs.mkdirSync(v + "/userdata/1/config", { recursive: true });
+fs.mkdirSync(v + "/steamapps");
+process.env.HOME = process.env.USERPROFILE = v;
+r = steam.scan([v], { base });
+ok(r.pastas.some(p => p.tipo === "steam") && !r.ids.length && !r.roleta.length, "Steam sem jogos");
+if (process.platform !== "win32") ok(!steam.scan([], { base }).pastas.length, "nenhuma Steam"); // no Windows vem do registro
+fs.rmSync(v, { recursive: true });
 fs.rmSync(h, { recursive: true });
 fim();
