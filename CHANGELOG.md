@@ -2,7 +2,7 @@
 
 ## A seguir
 
-- Pacote de Windows que roda sem instalar, ainda não testado em um PC de verdade.
+- Pacote de Windows que roda sem instalar, testado em um PC de verdade.
 
 ## 0.1.1 (alpha)
 

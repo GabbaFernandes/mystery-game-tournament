@@ -47,7 +47,7 @@ Não coloque nomes de pessoas, e-mails, caminhos de um PC nem nomes de jogos da 
 
 **No Steam Deck** não há Node: use os scripts de `testes/` direto, que acham o Electron em `~/MysteryGameTournament/electron`. A pasta `~/MysteryGameTournament/app` é só a cópia instalada: edite aqui no repositório e rode o script.
 
-**No Windows** só os testes de `testes/unidade/` rodam, e o app ainda não foi aberto em um PC de verdade. A versão de teste sai de `ferramentas/empacotar-windows.sh`. Suspeitas a conferir primeiro:
+**No Windows** só os testes de `testes/unidade/` rodam, e o app já foi testado pelo dono em um PC de verdade. O zip sai de `ferramentas/empacotar-windows.sh`. Se aparecer defeito, olhe primeiro:
 - cada controle contar duas vezes (`pads()`, em `controle.js`);
 - atalhos que não são da loja não serem percebidos como abertos, o que deixa os controles sem trava e o tempo parado (`running()`, em `main.js`).
 
@@ -55,6 +55,6 @@ Não coloque nomes de pessoas, e-mails, caminhos de um PC nem nomes de jogos da 
 
 O plano completo está em `ROADMAP.md`, e cada item tem uma issue no GitHub, agrupada por versão (milestone). Siga a ordem das fases. Ao terminar um item, marque no roadmap e feche a issue.
 
-- Testar no Windows.
+- Windows: confirmar Xbox e DualShock, e criar os testes automáticos.
 - Pedir ao LaunchBox confirmação por escrito do uso da base, antes de abrir ao público. O que já se sabe está em `docs/privacidade.md`. Não tire o crédito do app.
 - Licença e instalador, quando o dono quiser.

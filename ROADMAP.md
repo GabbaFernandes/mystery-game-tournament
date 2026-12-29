@@ -21,8 +21,8 @@ As fases terminam por critério, não por data. Dentro de uma fase, a ordem é a
 - [x] Uma issue no GitHub para cada item deste roadmap
 
 ### 0.2: Windows
-- [ ] Achar a Steam, ler a biblioteca e abrir um jogo da loja e um atalho
-- [ ] Perceber quando um atalho abre e fecha. É o maior risco: disso dependem a trava dos controles e o tempo
+- [x] Achar a Steam, ler a biblioteca e abrir um jogo da loja e um atalho
+- [x] Perceber quando um atalho abre e fecha. É o maior risco: disso dependem a trava dos controles e o tempo
 - [ ] Cada controle contar uma vez só, com Xbox e DualShock
 - [ ] Testes que rodem no Windows (veja "Testes automáticos")
 
