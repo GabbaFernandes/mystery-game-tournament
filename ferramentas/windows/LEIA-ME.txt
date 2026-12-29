@@ -1,0 +1,14 @@
+Mystery Game Tournament para Windows (versão de teste)
+
+1. Extraia a pasta inteira. Não abra de dentro do zip.
+2. Instale a Steam, entre na sua conta e abra-a pelo menos uma vez.
+3. Abra "Mystery Game Tournament.exe".
+
+O Windows pode avisar que o programa é desconhecido, porque ele não tem
+assinatura paga. Clique em "Mais informações" e em "Executar assim mesmo".
+
+Nada é instalado. Para remover, apague esta pasta e
+%APPDATA%\Mystery Game Tournament, onde ficam os torneios.
+
+Se o app não perceber que um jogo abriu ou fechou, rode "diagnostico.bat"
+e siga as instruções dele.

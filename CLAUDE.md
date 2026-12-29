@@ -47,7 +47,7 @@ Não coloque nomes de pessoas, e-mails, caminhos de um PC nem nomes de jogos da 
 
 **No Steam Deck** não há Node: use os scripts de `testes/` direto, que acham o Electron em `~/MysteryGameTournament/electron`. A pasta `~/MysteryGameTournament/app` é só a cópia instalada: edite aqui no repositório e rode o script.
 
-**No Windows** os testes automáticos não rodam (dependem de bash e gamescope), e o app nunca foi testado lá. Suspeitas a conferir primeiro:
+**No Windows** só os testes de `testes/unidade/` rodam, e o app ainda não foi aberto em um PC de verdade. A versão de teste sai de `ferramentas/empacotar-windows.sh`. Suspeitas a conferir primeiro:
 - cada controle contar duas vezes (`pads()`, em `controle.js`);
 - atalhos que não são da loja não serem percebidos como abertos, o que deixa os controles sem trava e o tempo parado (`running()`, em `main.js`).
 

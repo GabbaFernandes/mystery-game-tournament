@@ -6,7 +6,9 @@ const fs = require("fs"),
   { monta, versus, fisicos, jogos } = require("../apoio/biblioteca.js");
 console.error = () => {};
 const h = pasta();
-process.env.HOME = h;
+process.env.HOME = process.env.USERPROFILE = h;
+// no Windows a pasta vem do registro; aqui ela é apontada à mão, como em Ajustes
+const EXTRA = process.platform === "win32" ? [h + "/.local/share/Steam"] : [];
 const steam = require("../../src/principal/steam.js"),
   { vdf, bin } = require("../../src/principal/vdf.js");
 monta(h, h + "/dados");
@@ -15,7 +17,7 @@ const le = f => JSON.parse(fs.readFileSync(h + "/dados/" + f)),
   pacote = le("pacote.json"),
   st = h + "/.local/share/Steam",
   cfg = st + "/userdata/1/config";
-let r = steam.scan([], { base, pacote });
+let r = steam.scan(EXTRA, { base, pacote });
 ok(os.homedir() === h, "usa a pasta de mentira");
 ok(r.roleta.length === versus + fisicos, "com versus: " + r.roleta.length);
 ok(r.ids.length === jogos.length + 1, "atalhos e loja, sem o que ainda baixa");
@@ -26,13 +28,13 @@ ok(
 );
 ok(new Set(r.roleta.map(g => g.id)).size === r.roleta.length, "ids únicos");
 ok(
-  steam.scan([], {}).roleta.length === 0 && steam.scan([], {}).ids.length === r.ids.length,
+  steam.scan(EXTRA, {}).roleta.length === 0 && steam.scan(EXTRA, {}).ids.length === r.ids.length,
   "sem base: lê tudo, não afirma nada",
 );
 const antes = JSON.stringify(
   fs.readdirSync(st, { recursive: true }).map(f => [f, fs.statSync(path.join(st, f)).mtimeMs]),
 );
-steam.scan([], { base, pacote });
+steam.scan(EXTRA, { base, pacote });
 ok(
   JSON.stringify(
     fs.readdirSync(st, { recursive: true }).map(f => [f, fs.statSync(path.join(st, f)).mtimeMs]),
@@ -66,18 +68,18 @@ fs.writeFileSync(
   '"libraryfolders" { "0" { "path" { "a" "b" } } "1" "x" }',
 );
 fs.writeFileSync(st + "/steamapps/appmanifest_9.acf", '"AppState" { "name" { } "StateFlags" "4"');
-r = steam.scan([], {
+r = steam.scan(EXTRA, {
   base,
   pacote: { jogos: [null, 5, {}, { id: 3 }, { id: "x" }, ...pacote.jogos], correcoes: "não é lista" },
 });
 ok(r.roleta.length === versus + fisicos, "registros estranhos são pulados: " + r.roleta.length);
-ok(steam.scan([], { pacote: { jogos: 3 } }).ids.length > 0, "pacote inválido é ignorado");
+ok(steam.scan(EXTRA, { pacote: { jogos: 3 } }).ids.length > 0, "pacote inválido é ignorado");
 for (let i = 0; i < 300; i++) {
   const b = Buffer.from(bom);
   for (let k = 0; k < 6; k++) b[(Math.random() * b.length) | 0] = Math.random() * 256;
   fs.writeFileSync(cfg + "/shortcuts.vdf", b.subarray(0, i % 2 ? b.length : (Math.random() * b.length) | 0));
   try {
-    steam.scan([], { base, pacote });
+    steam.scan(EXTRA, { base, pacote });
   } catch (e) {
     ok(false, "bytes ao acaso: " + e.message);
     break;

@@ -31,8 +31,8 @@ Na primeira vez, o app mostra o que achou e pede para baixar a lista pública qu
 | Sistema | Situação |
 |---|---|
 | Steam Deck (Modo Jogo e Desktop) | Usado e testado |
-| Outros Linux | Deve funcionar, sem teste |
-| Windows | Há código para ele, mas **nunca foi testado** |
+| Outros Linux | Abre no CachyOS. Falta um torneio inteiro |
+| Windows | Versão de teste, que roda sem instalar. **Falta testar em um PC de verdade** |
 
 Ainda não há instalador.
 

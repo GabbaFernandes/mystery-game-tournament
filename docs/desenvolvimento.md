@@ -48,6 +48,14 @@ Para ver a primeira execução sem perder nada: `MGT_DADOS=/tmp/mgt-novo npm sta
 
 Número da versão: o último sobe em correções, o do meio em novidades, e o primeiro quando um save antigo deixar de abrir.
 
+## Versão para Windows
+
+`ferramentas/empacotar-windows.sh` roda no Linux e cria em `dist/` um `.zip` que funciona sem instalar. Ele baixa o Electron oficial e confere o arquivo antes de usar. Inclui o `diagnostico.bat`, que anota como a Steam avisa que um jogo está aberto.
+
+Os testes de `testes/unidade/` também rodam no Windows. O `windows.js` só vale lá: ele muda o registro da Steam, por isso é pulado se já houver uma Steam no PC.
+
+O Proton serve para esses testes, mas não para ver as telas: nele, o Electron não chega a criar a janela sem um monitor.
+
 ## Instalar no próprio Deck
 
 `ferramentas/instalar.sh` copia o código para `~/MysteryGameTournament/app`, que o atalho da Steam abre por `mgt.py`. A versão anterior fica em `app-anterior`.

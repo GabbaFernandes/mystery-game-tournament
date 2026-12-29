@@ -2,6 +2,8 @@
 
 ## A seguir
 
+- Pacote de Windows que roda sem instalar, ainda não testado em um PC de verdade.
+
 ## 0.1.1 (alpha)
 
 - Pasta `opcionais/`, com uma lista de jogos pronta para baixar e importar.
