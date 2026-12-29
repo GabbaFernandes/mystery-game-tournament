@@ -23,8 +23,8 @@ As fases terminam por critério, não por data. Dentro de uma fase, a ordem é a
 ### 0.2: Windows
 - [x] Achar a Steam, ler a biblioteca e abrir um jogo da loja e um atalho
 - [x] Perceber quando um atalho abre e fecha. É o maior risco: disso dependem a trava dos controles e o tempo
-- [ ] Cada controle contar uma vez só, com Xbox e DualShock
-- [ ] Testes que rodem no Windows (veja "Testes automáticos")
+- [x] Cada controle contar uma vez só, com Xbox e DualShock
+- [x] Testes que rodem no Windows (veja "Testes automáticos")
 
 ### 0.3: o que pode mudar o projeto
 - [ ] **Termos de uso da base do LaunchBox.** Pesquisado: há permissão no fórum, sem licença formal. Falta a confirmação por escrito. Se não permitirem este uso, trocar de base. Quanto antes soubermos, melhor
@@ -94,7 +94,7 @@ Coop, repositório público de listas de regras, mais idiomas e outras lojas. Id
 |---|---|---|
 | A cada mudança | Os testes da área | Já existe |
 | Antes de juntar na `main` | Todos, no Deck: `npm test` | Já existe |
-| A cada envio ao GitHub | Os testes sem janela, em Linux e Windows | Criar na 0.2 |
+| A cada envio ao GitHub | Os testes sem janela, em Linux e Windows | Já existe |
 | Antes de cada versão | Todos, mais `npm run test:rede` | Já existe |
 | Antes de cada versão, com instalador | Instalar, abrir, atualizar por cima e desinstalar | Criar na 0.4 |
 
