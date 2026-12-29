@@ -17,5 +17,6 @@ mkdir "$T/$N/resources/app"; cp -r package.json src "$T/$N/resources/app/"
 sed 's/$/\r/' ferramentas/windows/LEIA-ME.txt > "$T/$N/LEIA-ME.txt"
 sed 's/$/\r/' ferramentas/windows/diagnostico.bat > "$T/$N/diagnostico.bat"
 Z=$PWD/dist/mystery-game-tournament-$V-windows.zip; rm -f "$Z"
-(cd "$T" && zip -qr9 "$Z" "$N")
+# nem todo Linux traz o zip; o bsdtar vem no Arch, no CachyOS e no SteamOS
+if command -v zip > /dev/null; then (cd "$T" && zip -qr9 "$Z" "$N"); else bsdtar -C "$T" --format zip -cf "$Z" "$N"; fi
 echo "Pronto: $Z ($(du -h "$Z" | cut -f1))"; sha256sum "$Z" | cut -d' ' -f1
