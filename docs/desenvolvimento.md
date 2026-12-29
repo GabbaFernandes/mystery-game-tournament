@@ -15,9 +15,11 @@ Eles usam uma Steam de mentira com jogos inventados (`testes/apoio/biblioteca.js
 - **`testes/app/`** abre o app de verdade, invisível, pelo `gamescope`. As fotos ficam na pasta que o comando mostra.
 - **`testes/app/controle*`** usa o controle virtual da Steam. Sem ele, é pulado. Não mexa em outro app com o controle enquanto roda.
 
-Os de `testes/unidade/` também rodam no GitHub a cada envio, em Linux e Windows (`.github/workflows/testes.yml`).
+No GitHub, a cada envio (`.github/workflows/testes.yml`), rodam os de `testes/unidade/`, em Linux e Windows, e os de `testes/app/` no Windows, menos os de controle. As fotos ficam na página da execução por 5 dias.
 
-O que os testes **não** cobrem: as telas no Windows, a Steam verdadeira abrindo um jogo, e o som.
+No Windows, `node testes/windows.js` faz o papel do `rodar.sh`. Ele registra uma Steam de mentira como dona de `steam://`, por isso se recusa a rodar em um PC com Steam.
+
+O que os testes **não** cobrem: os controles no Windows, a Steam verdadeira abrindo um jogo, e o som.
 
 Corrigiu um defeito? Acrescente a verificação em `testes/app/regressao.js` ou no teste da área.
 
@@ -54,7 +56,7 @@ Número da versão: o último sobe em correções, o do meio em novidades, e o p
 
 `ferramentas/empacotar-windows.sh` roda no Linux e cria em `dist/` um `.zip` que funciona sem instalar. Ele baixa o Electron oficial e confere o arquivo antes de usar. Inclui o `diagnostico.bat`, que anota como a Steam avisa que um jogo está aberto.
 
-Os testes de `testes/unidade/` também rodam no Windows. O `windows.js` só vale lá: ele muda o registro da Steam, por isso é pulado se já houver uma Steam no PC.
+O `testes/unidade/windows.js` só vale no Windows: ele muda o registro da Steam, por isso é pulado se já houver uma Steam no PC.
 
 O Proton serve para esses testes, mas não para ver as telas: nele, o Electron não chega a criar a janela sem um monitor.
 

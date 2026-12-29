@@ -49,11 +49,11 @@ function um(n) {
     let s = "";
     for (const c of [p.stdout, p.stderr]) c.setEncoding("utf8").on("data", x => (s += x));
     const lento = setTimeout(() => {
-      s += "\nERRO passou de 100 s\n";
+      s += "\nERRO passou de 200 s\n";
       try {
         execFileSync("taskkill", ["/pid", String(p.pid), "/t", "/f"], { stdio: "ignore" });
       } catch {}
-    }, 100000);
+    }, 200000); // o PC do GitHub leva até 85 s nos mais longos
     p.on("error", e => (s += "\nERRO " + e.message + "\n"));
     p.on("close", () => {
       clearTimeout(lento);

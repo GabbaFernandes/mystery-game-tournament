@@ -3,7 +3,7 @@
 ## A seguir
 
 - Pacote de Windows que roda sem instalar, testado em um PC de verdade.
-- Os testes sem janela rodam no GitHub a cada envio, em Linux e Windows.
+- Os testes sem janela rodam no GitHub a cada envio, em Linux e Windows. No Windows, os de tela também, com uma Steam de mentira.
 - `npm test` funciona logo depois do `npm install`: ele baixa o Electron se faltar.
 - `package-lock.json` no repositório, para todos os PCs usarem as mesmas versões.
 

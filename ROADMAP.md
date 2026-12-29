@@ -94,13 +94,13 @@ Coop, repositório público de listas de regras, mais idiomas e outras lojas. Id
 |---|---|---|
 | A cada mudança | Os testes da área | Já existe |
 | Antes de juntar na `main` | Todos, no Deck: `npm test` | Já existe |
-| A cada envio ao GitHub | Os testes sem janela, em Linux e Windows | Já existe |
+| A cada envio ao GitHub | Os testes sem janela, em Linux e Windows, e os de tela no Windows | Já existe |
 | Antes de cada versão | Todos, mais `npm run test:rede` | Já existe |
 | Antes de cada versão, com instalador | Instalar, abrir, atualizar por cima e desinstalar | Criar na 0.4 |
 
 O que acrescentar em cada fase:
 
-- **0.2:** abrir o app no Windows com a Steam de mentira.
+- **0.2:** abrir o app no Windows com a Steam de mentira. Feito.
 - **0.3:** biblioteca com milhares de jogos, medindo o tempo de abertura.
 - **0.4:** saves de todas as versões anteriores abrem na nova.
 - **0.6:** comparar fotos das telas com as aprovadas; contraste e tamanho de letra.

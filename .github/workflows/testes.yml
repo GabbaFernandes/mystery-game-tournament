@@ -1,7 +1,9 @@
-# Os testes sem janela, em Linux e Windows, a cada envio. Os de tela precisam do gamescope e rodam no PC: npm test.
+# A cada envio: os testes sem janela, em Linux e Windows, e os de tela no Windows. Os de tela no Linux precisam
+# do gamescope e rodam no PC: npm test. Mudança só de documentos não gasta minutos do GitHub.
 name: Testes
 on:
   push:
+    paths-ignore: ["*.md", "docs/**"]
   workflow_dispatch:
 permissions:
   contents: read
