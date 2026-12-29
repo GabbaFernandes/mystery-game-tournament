@@ -31,3 +31,23 @@ jobs:
             node "$f" || falhas=$((falhas + 1))
           done
           [ $falhas -eq 0 ] || { echo "$falhas com falha."; exit 1; }
+  telas-windows:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci
+      - name: App de verdade, com a Steam de mentira
+        run: node testes/windows.js
+        env:
+          MGT_FOTOS: ${{ github.workspace }}/fotos
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: fotos-windows
+          path: fotos
+          retention-days: 5
