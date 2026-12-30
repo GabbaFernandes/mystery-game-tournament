@@ -101,7 +101,13 @@ function um(n) {
     const anda = async () => {
       while (fila.length) if (!(await um(fila.shift()))) falhas++;
     };
+    // o jogo aberto é uma marca só no registro: outro teste que abra um jogo apagaria a do demora
+    const sozinho = fila.includes("demora") && fila.splice(fila.indexOf("demora"), 1);
     await Promise.all([anda(), anda()]);
+    if (sozinho) {
+      fila.push(...sozinho);
+      await anda();
+    }
   } finally {
     for (const k of [STEAM, LINK]) if (existe(k)) reg("delete", k, "/f");
     fs.rmSync(CASA, { recursive: true, force: true, maxRetries: 5 });
