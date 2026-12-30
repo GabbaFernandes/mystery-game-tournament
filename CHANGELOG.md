@@ -1,6 +1,6 @@
 # Mudanças
 
-## A seguir
+## 0.4.0 (alpha)
 
 - Instalador para Windows e AppImage para Linux e Steam Deck. Atualizar não mexe no torneio nem nas escolhas.
 - Ao desinstalar no Windows, o app pergunta se apaga também os torneios. O padrão é guardar.
