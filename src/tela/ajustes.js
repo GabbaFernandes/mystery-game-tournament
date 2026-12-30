@@ -10,7 +10,11 @@ function renderAjustes() {
     <button class="mbtn" id="bSound"><b>Som</b><small>${SOM ? "Ligado" : "Desligado"}</small></button>
     <button class="mbtn" id="bAviso"><b>Ouvir o aviso de tempo</b><small>${SOM ? "Despertador e gongos, como no fim do tempo" : "O som está desligado"}</small></button>
     <button class="mbtn" id="bHelp"><b>Como usar</b><small>Botões, fichas nos arcades e resultado</small></button>
-    <button class="mbtn" id="bDiag"><b>Algo deu errado?</b><small>Grava um arquivo de diagnóstico, sem nomes. Versão ${esc(mgt.versao)}</small></button>`;
+    <button class="mbtn" id="bDiag"><b>Algo deu errado?</b><small>Grava um arquivo de diagnóstico, sem nomes</small></button>
+    <button class="mbtn" id="bVersao"><b>Versão ${esc(mgt.versao)}</b><small>${esc(resumoVersao())}</small></button>
+    ${emJogo() ? `<button class="mbtn" id="bApaga"><b>Apagar torneio</b><small>${F.TIPOS[S.T.tipo].nome} · ${pl(S.players.length, "jogador", "jogadores")}. A biblioteca e os nomes ficam</small></button>` : ""}`;
+  $("#bVersao").onclick = telaVersao;
+  if (emJogo()) $("#bApaga").onclick = apagaTorneio;
   $("#bDiag").onclick = telaDiagnostico;
   $("#bPads").onclick = telaPads;
   $("#bPastas").onclick = telaPastas;
@@ -30,6 +34,21 @@ function renderAjustes() {
   <li>Nos arcades: <b>Select</b> (Share) põe ficha e <b>Start</b> (Options) entra.</li>
   <li>Acabou? Feche o jogo e <b>segure A</b> no nome do vencedor.</li></ol>
   <p class="muted">O torneio fica salvo neste PC. Errou o vencedor? Use Desfazer. Mouse e teclado também funcionam.</p>`);
+}
+
+// Apaga o torneio, com as fotos do Desfazer. Jogadores e regras continuam escolhidos para o próximo.
+async function apagaTorneio() {
+  if (
+    !(await ask("Apagar este torneio? As partidas e os resultados somem, e não dá para desfazer.", "Apagar"))
+  )
+    return;
+  S = { ...fresh(), players: S.players, opts: S.opts };
+  H = [];
+  ANT = null;
+  foco = null;
+  save();
+  irPara("inicio");
+  flash("Torneio apagado");
 }
 
 /* ===================== diagnóstico ===================== */

@@ -5,7 +5,7 @@ on:
   push:
     branches: ["**"]
     tags: ["v*"]
-    paths: ["ferramentas/instaladores/**", "testes/instalador.js", ".github/workflows/instaladores.yml", "package.json"]
+    paths: ["ferramentas/instaladores/**", "testes/instalador.js", "src/principal/instala.js", "src/principal/atualiza.js", "src/tela/versao.js", ".github/workflows/instaladores.yml", "package.json"]
   workflow_dispatch:
 permissions:
   contents: read

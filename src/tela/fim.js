@@ -25,4 +25,5 @@ if (comoAbriu === "copia" || comoAbriu === "perdido") {
   );
   setCur($("#bMClose"));
 }
+procuraAoAbrir();
 requestAnimationFrame(frame); // só agora: frame() usa funções de todos os arquivos

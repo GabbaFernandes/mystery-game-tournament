@@ -1,4 +1,4 @@
-// Instala, abre, atualiza por cima e desinstala, com os instaladores de verdade. Confere que o torneio atravessa tudo.
+// Instala, abre, atualiza por cima e pelo próprio app, e desinstala, com os instaladores de verdade. Confere que o torneio atravessa tudo.
 // Uso: node testes/instalador.js <instalador da versão velha> <instalador da nova>
 // No Linux, usa uma pasta pessoal de mentira. No Windows, instala de verdade: só roda em um PC sem Steam e sem o app,
 // como o do GitHub.
@@ -12,6 +12,7 @@ const WIN = process.platform === "win32",
   { monta } = require("./apoio/biblioteca.js"),
   NOME = "Mystery Game Tournament",
   VERSAO = require("../package.json").version,
+  s = require("./apoio/lancamentos.js")(), // no lugar do GitHub: nem este teste usa a internet
   STEAM = "HKCU\\Software\\Valve\\Steam",
   PROGRAMAS = "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall";
 if (!novo || !fs.existsSync(velho) || !fs.existsSync(novo)) {
@@ -56,11 +57,17 @@ const ok = (c, t) => {
 };
 
 // Abre o programa instalado e conversa com a página pela porta de depuração do próprio Electron.
+const PORTA = path.join(DADOS, "DevToolsActivePort"); // onde o Electron escreve a porta que escolheu
+const pagina = async p =>
+  (
+    await (await fetch(`http://127.0.0.1:${p || fs.readFileSync(PORTA, "utf8").split("\n")[0]}/json`)).json()
+  ).find(x => x.type === "page");
 let porta = 9400 + (process.pid % 500);
-async function abre(usa) {
-  const p = ++porta,
+// fica = depois de usar, o app fecha e volta sozinho; devolve quem espera a volta, em vez de mandar fechar.
+async function abre(usa, fica) {
+  const p = fica ? 0 : ++porta, // 0 = uma livre: a que acabou de fechar ainda fica presa por um minuto
     args = [`--remote-debugging-port=${p}`, "--remote-allow-origins=*"],
-    env = { ...process.env };
+    env = { ...process.env, MGT_ATUALIZA: s.url + "/lista" };
   delete env.LD_PRELOAD;
   if (!WIN)
     Object.assign(env, {
@@ -83,6 +90,8 @@ async function abre(usa) {
           "--",
           "env",
           "LD_PRELOAD=" + ENXERTO,
+          // o gamescope fecha junto com o primeiro programa; ao atualizar, precisa esperar o segundo
+          ...(fica ? ["sh", "-c", '"$@"; sleep 60', "sh"] : []),
           PROG,
           ...args,
         ],
@@ -91,10 +100,11 @@ async function abre(usa) {
   let diz = "";
   for (const s of [filho.stdout, filho.stderr]) s.on("data", x => (diz += x));
   const saiu = new Promise(r => filho.on("exit", r));
+  fs.rmSync(PORTA, { force: true });
   let alvo;
   for (const t0 = Date.now(); !alvo && Date.now() - t0 < 40000; await sl(150))
     try {
-      alvo = (await (await fetch(`http://127.0.0.1:${p}/json`)).json()).find(x => x.type === "page");
+      alvo = await pagina(p);
     } catch {}
   if (!alvo) {
     filho.kill();
@@ -121,6 +131,13 @@ async function abre(usa) {
   for (let i = 0; i < 100 && !(await js('typeof roleta==="function"&&document.readyState==="complete"')); i++)
     await sl(100);
   const r = await usa(js);
+  if (fica) {
+    const volta = await fica();
+    ws.close();
+    filho.kill();
+    await sl(1000);
+    return volta;
+  }
   await js("setTimeout(()=>mgt.quit(),50);0");
   const fim = await Promise.race([saiu, sl(15000).then(() => "demorou")]);
   if (fim === "demorou") falhas.push("não fechou " + processos());
@@ -178,6 +195,7 @@ const arquivos = d =>
     : [];
 
 (async () => {
+  await s.abre();
   monta(CASA, DADOS);
   const guardados = JSON.parse(fs.readFileSync(path.join(__dirname, "saves/v0.1.1.json"))),
     { save, espera } = guardados.find(x => x.nome === "liga no meio");
@@ -223,6 +241,69 @@ const arquivos = d =>
   });
   const escolhas = fs.readFileSync(path.join(DADOS, "torneio.json"), "utf8");
 
+  // agora como uma pessoa: o app velho acha a versão nova, baixa e troca
+  s.arquivo = fs.readFileSync(novo);
+  s.lista = [s.lanca(VERSAO, path.basename(novo))];
+  await abre(
+    async js => {
+      for (let i = 0; i < 100 && !(await js('!!q("#bAtualiza")')); i++) await sl(100);
+      ok(await js('!!q("#bAtualiza")'), "o app velho avisa da versão nova");
+      await js('q("#bAtualiza").click();0');
+    },
+    async () => {
+      let v = "";
+      for (const t0 = Date.now(); v !== VERSAO && Date.now() - t0 < 60000; await sl(500))
+        if (WIN) {
+          // o instalador reabre o app sem a porta de depuração: vale o registro e o programa estar aberto
+          if (temReg(PROGRAMAS, "/s", "/v", "DisplayVersion").includes(VERSAO) && processos().includes(PROG))
+            v = VERSAO;
+        } else
+          try {
+            const a = await pagina(0),
+              w = new WebSocket(a.webSocketDebuggerUrl);
+            v = await new Promise((r, no) => {
+              w.onerror = w.onclose = no; // o app velho pode fechar no meio da pergunta
+              setTimeout(no, 3000);
+              w.onopen = () =>
+                w.send(
+                  JSON.stringify({ id: 1, method: "Runtime.evaluate", params: { expression: "mgt.versao" } }),
+                );
+              w.onmessage = e => r(JSON.parse(e.data).result?.result?.value);
+            });
+            if (v === VERSAO)
+              ok(
+                execFileSync("sh", ["-c", `ls /tmp/.mount_*/mystery-game-tournament.bin | wc -l`])
+                  .toString()
+                  .trim() === "1",
+                "o app novo não segura o velho",
+              );
+            if (v === VERSAO)
+              w.send(
+                JSON.stringify({ id: 2, method: "Runtime.evaluate", params: { expression: "mgt.quit()" } }),
+              );
+          } catch {}
+      ok(v === VERSAO, "atualizou pelo app e abriu de novo sozinho: " + (v || processos()));
+      if (WIN) execFileSync("taskkill", ["/IM", NOME + ".exe", "/T", "/F"], { stdio: "ignore" });
+      await sl(1500);
+    },
+  );
+  s.lista = [];
+  await abre(async js => {
+    const r = await js(RESUMO);
+    ok(
+      !mesmo(r) && r.conhecidos.includes("Jogou na velha"),
+      "o torneio atravessou a atualização " + mesmo(r),
+    );
+  });
+  ok(
+    !fs.existsSync(PROG + ".novo") &&
+      !fs.existsSync(path.join(os.tmpdir(), "mystery-game-tournament-atualizacao")),
+    "sem sobra do download",
+  );
+  instala(velho);
+  fs.writeFileSync(path.join(DADOS, "torneio.json"), escolhas);
+
+  // e à mão, com o instalador por cima
   instala(novo);
   ok(
     fs.readFileSync(path.join(DADOS, "torneio.json"), "utf8") === escolhas,
@@ -269,6 +350,7 @@ const arquivos = d =>
 })()
   .catch(e => falhas.push("ERRO " + e.stack))
   .finally(() => {
+    s.fecha();
     if (WIN && temReg(STEAM)) reg("delete", STEAM, "/f");
     fs.rmSync(T, { recursive: true, force: true, maxRetries: 5 });
     console.log(`${n} passaram, ${falhas.length} falharam`);

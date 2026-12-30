@@ -15,7 +15,7 @@ if (LINUX)
   );
 for (const x of ["disable-background-networking", "disable-component-update", "disable-domain-reliability"])
   app.commandLine.appendSwitch(x); // o navegador embutido não faz conexões por conta própria
-// Nem nome de site ele resolve: a única saída para a internet é o internet.js, que roda em outro processo.
+// Nem nome de site ele resolve: as únicas saídas para a internet são o internet.js e o atualiza.js, em outro processo.
 app.commandLine.appendSwitch("host-resolver-rules", "MAP * ~NOTFOUND");
 app.commandLine.appendSwitch("autoplay-policy", "no-user-gesture-required");
 if (!app.requestSingleInstanceLock()) {
@@ -28,6 +28,7 @@ const disco = require("./disco.js");
 const steam = require("./steam.js");
 const pacotes = require("./pacotes.js");
 const inet = require("./internet.js");
+const atual = require("./instala.js");
 const INFO = () => path.join(app.getPath("userData"), "info");
 let _base,
   nomesPC = [],
@@ -39,7 +40,7 @@ function base() {
   }
   return _base;
 }
-// Única parte do app que usa a internet, e só a pedido: "tudo" baixa a base; "loja" só procura os atalhos de PC.
+// Internet só a pedido: "tudo" baixa a base; "loja" só procura os atalhos de PC.
 // Um pedido por vez; o que chegar no meio espera a vez.
 const fila = new Set();
 function buscaInfo(oque) {
@@ -81,6 +82,7 @@ const cfg = () => {
   return (_cfg = {
     pastas: Array.isArray(c.pastas) ? c.pastas.filter(p => typeof p === "string") : [],
     loja: c.loja === true, // procurar atalhos de PC na loja da Steam: só se a pessoa ligou
+    versao: c.versao !== false, // procurar versão nova ao abrir: até a pessoa desligar
   });
 };
 // Vale na hora mesmo se o disco recusar; nesse caso só não fica para a próxima vez.
@@ -161,6 +163,22 @@ ipcMain.handle("diagnostico", (_, d) => diag.relatorio(d));
 ipcMain.handle("gravaDiagnostico", (_, d) =>
   pacotes.gravaNovo(PASTAS()[0], "mystery-game-tournament-diagnostico", ".txt", diag.relatorio(d)),
 );
+// Versão nova. A procura automática é uma só por abertura, mesmo que a tela recarregue.
+let automatica = null;
+ipcMain.handle("versaoNova", (_, aPedido) => {
+  if (aPedido) return (automatica = atual.procura());
+  if (!atual.pode || !cfg().versao) return {};
+  return (automatica ??= atual.procura());
+});
+ipcMain.on("versaoCfg", e => (e.returnValue = { pode: atual.pode, liga: cfg().versao }));
+ipcMain.on("versaoLiga", (_, liga) => setCfg({ ...cfg(), versao: liga === true }));
+ipcMain.handle("versaoBaixa", () =>
+  atual.baixa(m => {
+    if (win && !win.isDestroyed()) win.webContents.send("versao", m);
+  }),
+);
+ipcMain.on("versaoCancela", () => atual.cancela());
+ipcMain.handle("versaoInstala", () => atual.instala());
 ipcMain.on("reload", () => win.webContents.reload());
 ipcMain.on("gamescope", e => {
   e.returnValue = GAMESCOPE;
@@ -282,6 +300,7 @@ ipcMain.handle("launch", async (_, id) => {
 });
 
 app.whenReady().then(() => {
+  atual.limpa();
   // antes da janela: o corretor ortográfico baixa um dicionário do Google assim que ela nasce
   session.defaultSession.setSpellCheckerEnabled(false);
   session.defaultSession.setSpellCheckerLanguages([]);

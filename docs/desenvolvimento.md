@@ -31,6 +31,7 @@ Corrigiu um defeito? Acrescente a verificação em `testes/app/regressao.js` ou 
 | `MGT_JANELA=1` | Abre em janela, não em tela cheia |
 | `MGT_STEAM` | Outro comando no lugar da Steam |
 | `MGT_BASE`, `MGT_LOJA` | Outro endereço para a base e para a loja |
+| `MGT_ATUALIZA` | Outro endereço para a lista de versões. Liga o atualizador também na pasta do código |
 | `MGT_PACOTES` | Outra pasta para importar e exportar regras |
 | `MGT_ESPERA` | Segundos até desistir de um jogo que não abre |
 
@@ -42,7 +43,7 @@ Para ver a primeira execução sem perder nada: `MGT_DADOS=/tmp/mgt-novo npm sta
 - `npm run formatar` antes de cada commit.
 - Texto que veio de fora passa por `esc()` antes de virar HTML.
 - Tudo precisa ser alcançável pelo direcional. O teste `telas` verifica.
-- Uma conexão nova à internet precisa de um botão e de dizer o que envia.
+- Uma conexão nova à internet precisa de um botão e de dizer o que envia. A única automática é a procura de versão nova.
 
 ## Versões
 
@@ -50,6 +51,11 @@ Para ver a primeira execução sem perder nada: `MGT_DADOS=/tmp/mgt-novo npm sta
 2. Anote a mudança em `CHANGELOG.md`, em "A seguir".
 3. Para lançar: mude `version` no `package.json`, dê nome à seção do changelog e marque com `git tag v0.2.0`.
 4. Rode `ferramentas/guardar-saves.sh v0.2.0`: ele joga torneios naquela versão e guarda os saves em `testes/saves/`. O teste `saves` prova que as próximas abrem todos. Save guardado não se refaz nem se apaga.
+
+5. Publique com `gh release create`, com os dois instaladores e **estes nomes**: `Mystery-Game-Tournament.AppImage` e `Mystery-Game-Tournament-Instalador.exe`. É assim que o app instalado acha a versão nova:
+   - a marcação precisa ser só `v` e o número, como `v0.5.0`;
+   - os itens embaixo de `**Novidades**`, no texto do lançamento, aparecem no aviso;
+   - o que está marcado como teste (`--prerelease`) só chega a quem usa uma versão antes da 1.0.
 
 Número da versão: o último sobe em correções, o do meio em novidades, e o primeiro quando um save antigo deixar de abrir.
 
@@ -60,7 +66,7 @@ Número da versão: o último sobe em correções, o do meio em novidades, e o p
 - **AppImage:** monte no Linux, com `montar.sh linux`. O nome do arquivo não leva a versão, para o atalho da Steam continuar valendo ao atualizar.
 - **Windows:** quem monta é o GitHub (`.github/workflows/instaladores.yml`), porque o desinstalador precisa de um Windows. O `.exe` fica na página da execução por 14 dias.
 
-`testes/instalador.js` recebe uma versão velha e a nova: instala, abre um torneio salvo, atualiza, desinstala e procura sobras. No Windows, roda no GitHub. No Linux:
+`testes/instalador.js` recebe uma versão velha e a nova: instala, abre um torneio salvo, atualiza pelo próprio app (com um GitHub de mentira) e à mão, desinstala e procura sobras. No Windows, roda no GitHub. No Linux:
 
 ```sh
 VERSAO=0.0.1 ferramentas/instaladores/montar.sh linux && mkdir -p dist/velho && mv dist/*.AppImage dist/velho/

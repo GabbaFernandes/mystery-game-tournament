@@ -1,5 +1,11 @@
 # Mudanças
 
+## A seguir
+
+- O app se atualiza sozinho: ao abrir, procura versão nova e pergunta se quer instalar. Vale para o AppImage e para o instalador de Windows. Dá para desligar em Ajustes › Versão.
+- Ajustes › Apagar torneio apaga o torneio em andamento. Jogadores, regras e biblioteca ficam.
+- Ajustes em duas colunas, com tudo à vista.
+
 ## 0.4.0 (alpha)
 
 - Instalador para Windows e AppImage para Linux e Steam Deck. Atualizar não mexe no torneio nem nas escolhas.

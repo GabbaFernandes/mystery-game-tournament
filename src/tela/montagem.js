@@ -22,12 +22,14 @@ function renderInicio() {
     `<div class="vitrine">${vitrine.map(id => `<img src="${esc(G[id].cover)}" alt="">`).join("")}</div>
     <div class="menu"><h1 class="brand">Mystery Game<br>Tournament</h1>
     ${t ? `<button class="mbtn gold" id="bCont"><b>${S.T.camp != null ? "Ver o resultado" : "Continuar torneio"}</b><small>${F.TIPOS[S.T.tipo].nome} · ${pl(S.players.length, "jogador", "jogadores")}${cont ? " · " + cont : ""}</small></button>` : ""}
+    ${NOVA ? `<button class="mbtn" id="bNova"><b>⬆ Versão ${esc(NOVA.versao)} disponível</b></button>` : ""}
     <button class="mbtn ${t ? "" : "gold"}" id="bNew"><b>Novo torneio</b><small>Jogadores, formato e jogos</small></button>
     <button class="mbtn" id="bJogos"><b>Meus jogos</b><small>${pl(ligados().length, "jogo", "jogos")} ligados</small></button>
     <div class="row"><button class="mbtn" id="bAjustes"><b>Ajustes</b></button><button class="mbtn" id="bQuit"><b>Sair</b></button></div>
     <p class="muted" id="srcInfo">${esc(statusSteam())}</p></div>`;
   if (t) $("#bCont").onclick = () => irPara("tour");
   $("#bNew").onclick = novo;
+  if (NOVA) $("#bNova").onclick = telaNova;
   $("#bJogos").onclick = () => {
     vindoDoTorneio = false;
     irPara("jogos");

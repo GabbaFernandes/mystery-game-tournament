@@ -1,4 +1,4 @@
-; O electron-builder guarda uma cópia inteira do instalador para atualizações automáticas, que este app não faz.
+; O electron-builder guarda uma cópia inteira do instalador para o atualizador dele, que este app não usa.
 !macro customInstall
   RMDir /r "$LOCALAPPDATA\mystery-game-tournament-updater"
 !macroend

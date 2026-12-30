@@ -279,8 +279,9 @@ h3 {
 #ajustes:not(.hidden) {
   display: grid;
   align-content: start;
+  grid-template-columns: 1fr 1fr; /* tudo à vista, sem rolar */
   gap: 14px;
-  max-width: 760px;
+  max-width: 1160px;
   margin: 0 auto;
 }
 

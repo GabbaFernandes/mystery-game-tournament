@@ -1,9 +1,11 @@
 # Privacidade
 
-**O app não usa a internet até alguém apertar um botão.**
+**Sozinho, o app só faz uma coisa na internet: ao abrir, pergunta ao GitHub se há versão nova.** Dá para desligar em Ajustes › Versão. O resto depende de alguém apertar um botão.
 
 | Quando | Com quem fala | O que envia |
 |---|---|---|
+| Ao abrir (**ligado de fábrica**) ou "Procurar versão nova" | GitHub | Nada sobre a pessoa, os jogos ou o torneio. É o pedido da lista de versões |
+| "Atualizar agora" | GitHub | Nada. É o download da versão nova |
 | "Baixar e montar" ou "Baixar de novo" | LaunchBox Games Database | Nada sobre os jogos. É o download de um arquivo igual para todos |
 | "Procurar atalhos de PC", **desligado de fábrica** | Loja da Steam | O nome de cada atalho que não é da loja nem de emulador |
 
@@ -13,7 +15,9 @@ Ao abrir um jogo, quem age é a Steam, que usa a internet do jeito dela.
 
 ## Como isso é garantido
 
-- Só `internet.js` acessa a rede, em um processo separado.
+- Só `internet.js` e `atualiza.js` acessam a rede, em processos separados.
+- A versão nova só é aceita se vier do repositório do app e se o código SHA-256 do arquivo for o publicado. Quem controla a conta do GitHub controla as atualizações: o app não tem assinatura própria.
+- O app que roda pela pasta do código ou pelo zip não procura versão nova.
 - A janela é proibida de acessar a rede e nem consegue resolver nomes de sites (`main.js`). Isso inclui o que o Chromium faria sozinho, como baixar dicionários.
 - `npm run test:rede` roda a primeira execução inteira registrando as conexões e falha se houver alguma para fora.
 
@@ -24,7 +28,7 @@ Em `~/.config/Mystery Game Tournament/` (no Windows, `%APPDATA%`):
 | Arquivo | Conteúdo |
 |---|---|
 | `torneio.json`, `.bak` | Torneio, nomes dos jogadores e escolhas da biblioteca, e a cópia anterior |
-| `config.json` | Pastas extras da Steam e se a procura na loja está ligada |
+| `config.json` | Pastas extras da Steam e se as procuras na loja e de versão nova estão ligadas |
 | `info/` | Resumo da base pública |
 | `pacote.json` | Opcional. Textos e correções só daquele PC |
 

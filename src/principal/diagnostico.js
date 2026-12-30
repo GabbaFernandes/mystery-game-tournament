@@ -81,4 +81,4 @@ function relatorio({ linhas = [], nomes = [] } = {}) {
     "",
   ].join("\n");
 }
-module.exports = { anota, limpa, relatorio };
+module.exports = { anota, limpa, relatorio, instalado };

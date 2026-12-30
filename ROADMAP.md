@@ -37,7 +37,7 @@ Só começa com o ok do dono.
 - [x] AppImage para Linux e Deck, e instalador para Windows
 - [x] Atualizar sem perder torneio nem escolhas, e desinstalar sem deixar sobras
 - [x] Decidir sobre o aviso do Windows para programas sem assinatura: a assinatura é paga. Decidido: sem assinatura por enquanto, com o aviso explicado no README. Rever na 1.0
-- [x] Como avisar de versão nova sem quebrar a regra de nada sair do PC sozinho. Decidido: um botão em Ajustes, que só usa a internet quando apertado. Entra na 1.0, com o repositório público
+- [x] Como avisar de versão nova sem quebrar a regra de nada sair do PC sozinho. Decidido: ao abrir, o app pergunta ao GitHub, sem enviar nada, e só baixa se a pessoa aceitar. Dá para desligar
 
 **Para virar beta:** as funções da 1.0 estão todas aqui, não há defeito grave aberto, e uma pessoa de fora instalou e jogou um torneio sem ajuda.
 
@@ -82,7 +82,7 @@ Vem depois da interface para não traduzir texto que ainda vai mudar. Na 0.6, os
 - [ ] Versão candidata: só correções. Defeito grave corrigido recomeça a contagem de torneios
 - [ ] Histórico do repositório revisado antes de abrir ao público, inclusive o e-mail dos commits
 - [ ] Repositório público, com licença, fotos novas e instruções para quem não programa
-- [ ] Botão "Procurar versão nova" em Ajustes
+- [x] Procurar versão nova e atualizar pelo próprio app. Só funciona com o repositório público
 - [ ] Página de download com os instaladores e o código de conferência de cada arquivo
 
 ## Depois da 1.0

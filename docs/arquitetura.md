@@ -12,6 +12,8 @@ Electron puro, sem bibliotecas nem etapa de compilação. São dois lados, que s
 | `steam.js` | Lê a Steam: pastas, atalhos, jogos instalados, capas. Nunca escreve nela |
 | `vdf.js` | Formatos de arquivo da Steam |
 | `internet.js` | Baixa e resume a base pública; decide versus, coop ou dúvida. Roda em processo separado |
+| `atualiza.js` | Procura a versão nova no GitHub, baixa e confere. Roda em processo separado |
+| `instala.js` | Troca o AppImage ou chama o instalador de Windows, e reabre o app |
 | `pacotes.js` | Lê, confere e grava arquivos de regras |
 | `diagnostico.js` | Anota erros enquanto o app está aberto e monta o arquivo de diagnóstico, sem nomes |
 | `pads-linux.js` | Lê os controles no Linux. No Windows, quem lê é o navegador |
@@ -31,7 +33,8 @@ Os arquivos dividem as mesmas variáveis globais. A ordem de carga está no `ind
 | `torneio.js` | Chave, tabelas, sorteio, resultado e tempo |
 | `roleta.js` | Máquina de sorteio, sons e festa |
 | `jogos.js` | Meus jogos: filtros, edição, listas e conferência |
-| `ajustes.js` | Controles, biblioteca, som, ajuda e primeira execução |
+| `ajustes.js` | Controles, biblioteca, som, ajuda, apagar o torneio e primeira execução |
+| `versao.js` | Aviso de versão nova e as janelas da atualização |
 
 ## Estado
 
@@ -68,4 +71,6 @@ Vale o último que existir:
 
 - **X11 no Modo Jogo, Wayland no desktop.** O gamescope cuida do foco pelo X11; no desktop do Deck, em X11, o processo de vídeo travava.
 - **Controles lidos direto do Linux.** O Chromium não entrega todos os controles virtuais da Steam.
+- **Atualizador próprio, sem biblioteca.** São poucas linhas, e o app continua sem dependências. No Linux, o arquivo é baixado ao lado do AppImage e trocado de uma vez: se algo falhar antes, o velho está inteiro. Quem reabre fecha antes tudo que herdou, senão seguraria o arquivo velho no disco.
+- **No Windows, o app volta fora da Steam depois de atualizar.** Quem o reabre é o instalador. Fechar e abrir pela Steam resolve.
 - **Nada de dados por jogo no código.** Se a leitura erra, melhore a leitura; não crie exceção para um jogo.

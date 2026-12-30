@@ -9,7 +9,7 @@ Leia antes de mexer: `docs/arquitetura.md` (código e estado), `docs/desenvolvim
 ## Decisões do dono do projeto
 
 - **O app é uma casca.** Nada de jogos, capas, ROMs ou textos por jogo no código. A única exceção é `opcionais/`: arquivos que a pessoa baixa e importa se quiser. O app nunca os carrega, instala nem baixa sozinho. Tudo vem da Steam do PC e da base baixada na primeira execução. Se a leitura erra um jogo, melhore a leitura; não crie lista nem exceção para ele.
-- **Nada sai do PC por padrão.** Internet só quando a pessoa aperta um botão que diz o que envia. A busca de atalhos na loja da Steam vem desligada.
+- **Nada sobre a pessoa sai do PC por padrão.** Internet só quando a pessoa aperta um botão que diz o que envia. A única exceção, decidida pelo dono: ao abrir, o app pergunta ao GitHub se há versão nova, sem enviar nada, e só baixa se a pessoa aceitar. Dá para desligar. A busca de atalhos na loja da Steam vem desligada.
 - **Nunca escrever na pasta da Steam.** O app só lê, e só abre ids que a leitura encontrou.
 - **Tudo alcançável pelo controle**, sem mouse nem teclado. Quem cuida dos controles e dos jogos é a Steam.
 - **Capas e logos** vêm dos arquivos da Steam.
@@ -59,4 +59,4 @@ O plano completo está em `ROADMAP.md`, e cada item tem uma issue no GitHub, agr
 
 - Pedir ao LaunchBox confirmação por escrito do uso da base, antes de abrir ao público. O que já se sabe está em `docs/privacidade.md`. Não tire o crédito do app.
 - Licença, quando o dono quiser.
-- Botão "Procurar versão nova" em Ajustes: só junto com o repositório público, porque antes disso ninguém de fora conseguiria usar.
+- O atualizador só funciona com o repositório público. O dono já escolheu abrir; falta decidir sobre o e-mail pessoal nos commits antigos.

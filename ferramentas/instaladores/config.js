@@ -16,7 +16,7 @@ module.exports = {
   icon: "src/tela/icon.png",
   electronLanguages: ["pt-BR", "en-US"],
   npmRebuild: false,
-  publish: null, // o app não se atualiza sozinho: nada sai do PC sem um botão
+  publish: null, // quem atualiza é o próprio app (src/principal/atualiza.js), não o electron-updater
   toolsets: { appimage: "1.0.3" }, // não depende do FUSE 2, que falta em muitos Linux
   afterPack: async c => {
     if (c.electronPlatformName !== "linux") return;
