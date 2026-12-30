@@ -19,7 +19,7 @@ O app é uma casca: **não traz jogos, ROMs, capas nem textos por jogo**. També
 
 ## Rodar
 
-Precisa da Steam instalada e aberta pelo menos uma vez. Os arquivos ficam na página de versões deste repositório.
+Precisa da Steam instalada e aberta pelo menos uma vez. Baixe na [página de versões](https://github.com/GabbaFernandes/mystery-game-tournament/releases).
 
 - **Windows:** abra `Mystery-Game-Tournament-Instalador.exe`. O Windows avisa que o programa é desconhecido, porque ele não tem assinatura paga: clique em **Mais informações** e em **Executar assim mesmo**.
 - **Linux e Steam Deck:** ponha `Mystery-Game-Tournament.AppImage` em uma pasta fixa. Nas propriedades do arquivo, marque que ele pode ser executado.

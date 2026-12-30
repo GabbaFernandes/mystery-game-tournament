@@ -42,4 +42,4 @@ As informações dos jogos vêm da LaunchBox Games Database. Cada pessoa baixa o
 
 Não encontramos termos de uso nem licença formal. O uso se apoia no que Jason Carr, criador do LaunchBox, escreveu no fórum oficial: os dados "will all be freely available for any application to use" ([tópico 30050](https://forums.launchbox-app.com/topic/30050-tips-and-suggestions-for-games-database/)). A mensagem tem cerca de dez anos e não fala de uso comercial.
 
-**Antes de abrir ao público:** pedir ao LaunchBox uma confirmação por escrito. O app mostra o crédito na primeira execução e em Ajustes › Biblioteca, e não tem ligação com o LaunchBox.
+O dono do projeto decidiu seguir com a base, que outros projetos abertos também usam. O app mostra o crédito na primeira execução e em Ajustes › Biblioteca, e não tem ligação com o LaunchBox.

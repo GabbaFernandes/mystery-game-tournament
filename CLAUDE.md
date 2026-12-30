@@ -20,7 +20,7 @@ Leia antes de mexer: `docs/arquitetura.md` (código e estado), `docs/desenvolvim
 ## Não faça sem o dono pedir
 
 - Pagar assinatura de código, ou publicar os instaladores fora deste repositório.
-- Tornar o repositório público ou escolher a licença.
+- Escolher a licença.
 - Abrir jogos de verdade em testes, ou mexer nos dados reais de quem usa. Para testar, use `MGT_DADOS` com outra pasta e a Steam de mentira.
 
 ## Como trabalhar
@@ -57,6 +57,6 @@ Não coloque nomes de pessoas, e-mails, caminhos de um PC nem nomes de jogos da 
 
 O plano completo está em `ROADMAP.md`, e cada item tem uma issue no GitHub, agrupada por versão (milestone). Siga a ordem das fases. Ao terminar um item, marque no roadmap e feche a issue.
 
-- Pedir ao LaunchBox confirmação por escrito do uso da base, antes de abrir ao público. O que já se sabe está em `docs/privacidade.md`. Não tire o crédito do app.
-- Licença, quando o dono quiser.
-- O atualizador só funciona com o repositório público. O dono já escolheu abrir; falta decidir sobre o e-mail pessoal nos commits antigos.
+- Base do LaunchBox: o dono decidiu seguir com ela, porque o criador liberou o uso no fórum e outros projetos já a usam. Se o LaunchBox reclamar, o dono abre uma issue com outra solução. Não tire o crédito do app.
+- O código não tem licença, por decisão do dono. Não escolha uma sem ele pedir.
+- O repositório é público: nada de e-mail pessoal nos commits. Use o endereço `noreply` do GitHub.

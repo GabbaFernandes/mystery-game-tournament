@@ -1,6 +1,6 @@
 # Mudanças
 
-## A seguir
+## 0.5.0 (alpha)
 
 - O app se atualiza sozinho: ao abrir, procura versão nova e pergunta se quer instalar. Vale para o AppImage e para o instalador de Windows. Dá para desligar em Ajustes › Versão.
 - Ajustes › Apagar torneio apaga o torneio em andamento. Jogadores, regras e biblioteca ficam.

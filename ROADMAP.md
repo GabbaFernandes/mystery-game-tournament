@@ -27,8 +27,8 @@ As fases terminam por critério, não por data. Dentro de uma fase, a ordem é a
 - [x] Testes que rodem no Windows (veja "Testes automáticos")
 
 ### 0.3: o que pode mudar o projeto
-- [ ] **Termos de uso da base do LaunchBox.** Pesquisado: há permissão no fórum, sem licença formal. Falta a confirmação por escrito. Se não permitirem este uso, trocar de base. Quanto antes soubermos, melhor
-- [ ] Escolher a licença do código
+- [x] **Termos de uso da base do LaunchBox.** O criador liberou o uso no fórum, e outros projetos já usam a base. Decidido: seguir com ela
+- [x] Escolher a licença do código. Decidido: sem licença por enquanto
 - [x] Biblioteca muito grande e biblioteca quase vazia
 - [x] Mensagens claras para: Steam não encontrada, sem internet na primeira vez, nenhum jogo com versus
 
@@ -80,7 +80,7 @@ Vem depois da interface para não traduzir texto que ainda vai mudar. Na 0.6, os
 ## 1.0
 
 - [ ] Versão candidata: só correções. Defeito grave corrigido recomeça a contagem de torneios
-- [ ] Histórico do repositório revisado antes de abrir ao público, inclusive o e-mail dos commits
+- [x] Histórico do repositório revisado antes de abrir ao público, inclusive o e-mail dos commits
 - [ ] Repositório público, com licença, fotos novas e instruções para quem não programa
 - [x] Procurar versão nova e atualizar pelo próprio app. Só funciona com o repositório público
 - [ ] Página de download com os instaladores e o código de conferência de cada arquivo
