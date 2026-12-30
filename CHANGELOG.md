@@ -6,6 +6,7 @@
 - Ao desinstalar no Windows, o app pergunta se apaga também os torneios. O padrão é guardar.
 - Ajustes › Algo deu errado? grava um arquivo de diagnóstico, sem nomes, para mandar a quem for ajudar.
 - A versão do app aparece em Ajustes.
+- A etiqueta dos jogos físicos ficou mais legível no sorteio e na partida.
 - Os testes provam que os saves de todas as versões anteriores abrem na nova.
 
 ## 0.2.0 (alpha)

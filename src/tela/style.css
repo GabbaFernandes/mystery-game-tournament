@@ -994,7 +994,7 @@ body.pad .lapis {
   margin: 6px 6px 0 0;
 }
 .tag.phys {
-  color: var(--pink);
+  color: #ff9cc8; /* o rosa puro fica no limite de contraste sobre este fundo */
 }
 .rules {
   margin: 12px 0 0;

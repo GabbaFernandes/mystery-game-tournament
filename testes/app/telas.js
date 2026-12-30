@@ -53,6 +53,8 @@ require("../apoio/janela.js")(async ({ js, shot, sl, resultado }) => {
   await A("alavanca");
   await js("spinning=false;showReveal()");
   await A("revelado");
+  // o sorteio é ao acaso: o físico tem outra cor e precisa ser visto sempre
+  await A("revelado-fisico", 'slotPick="torre";showReveal()');
   await js('q("#slotOv").classList.add("hidden");onDone=null;slotPick=null');
   await A("pergunta", 'ask("Desfazer a última ação (sorteio ou resultado)?","Desfazer");0');
   await js('q("#askN").click()');

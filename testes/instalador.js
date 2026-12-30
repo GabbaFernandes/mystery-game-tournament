@@ -163,7 +163,7 @@ async function desinstalaNaMao(resposta) {
        $w=New-Object -ComObject WScript.Shell; [void]$w.AppActivate('${NOME}'); Start-Sleep -Milliseconds 400; $n=0; foreach($k in '${k}'.Split(' ')){ $w.SendKeys($k); Start-Sleep -Milliseconds 500; $n++;
        [Drawing.Graphics]::FromImage($i).CopyFromScreen(0,0,0,0,$i.Size); $i.Save('${path.join(FOTOS, foto + "-tecla")}' + $n + '.png') }`,
     ]);
-  const qual = resposta.length > 8 ? "sim" : "nao";
+  const qual = resposta === "y" ? "sim" : "nao";
   tecla("{ENTER}", qual + "-1");
   tecla(resposta, qual + "-2");
   for (let i = 0; i < 80 && fs.existsSync(PASTA); i++) await sl(250);
@@ -260,7 +260,7 @@ const arquivos = d =>
       "só com Enter, guarda o torneio",
     );
     instala(novo);
-    await desinstalaNaMao("{LEFT} {ENTER}");
+    await desinstalaNaMao("y"); // a letra de Yes: o Windows do GitHub é em inglês, e a seta não chega à janela
     ok(
       !fs.existsSync(PASTA) && !fs.existsSync(DADOS),
       "com Sim, apaga tudo. Sobrou: " + arquivos(DADOS).slice(0, 8) + processos(),
