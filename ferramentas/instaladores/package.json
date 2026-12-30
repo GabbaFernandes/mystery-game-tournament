@@ -1,0 +1,8 @@
+{
+  "name": "mgt-instaladores",
+  "description": "Só a ferramenta que monta os instaladores. Fica à parte para o npm install do projeto continuar leve; nada daqui vai no app",
+  "private": true,
+  "devDependencies": {
+    "electron-builder": "26.18.0"
+  }
+}

@@ -1,0 +1,48 @@
+# Monta o instalador de Windows em um Windows de verdade e prova que ele instala, atualiza e desinstala sem perder o
+# torneio. Só quando algo dele muda, em versão marcada ou a pedido: gasta mais minutos que os testes comuns.
+name: Instaladores
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+    paths: ["ferramentas/instaladores/**", "testes/instalador.js", ".github/workflows/instaladores.yml", "package.json"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: instaladores-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Monta uma versão velha e a de agora
+        run: |
+          VERSAO=0.0.1 ferramentas/instaladores/montar.sh windows
+          mkdir velho && mv dist/*-Instalador.exe velho/
+          ferramentas/instaladores/montar.sh windows
+      - name: Instala, atualiza e desinstala
+        run: node testes/instalador.js velho/*.exe dist/*-Instalador.exe
+        env:
+          MGT_FOTOS: ${{ github.workspace }}/fotos
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: fotos-instalador
+          path: fotos
+          retention-days: 5
+      - uses: actions/upload-artifact@v7
+        with:
+          name: instalador-windows
+          path: dist/*-Instalador.exe
+          retention-days: 14
+          compression-level: 0

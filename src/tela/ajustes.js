@@ -9,7 +9,8 @@ function renderAjustes() {
     <button class="mbtn" id="bRegras"><b>Regras dos jogos</b><small>${B.pacotes.length ? pl(B.pacotes.length, "pacote importado", "pacotes importados") : "Pacotes para importar, exportar e compartilhar"}</small></button>
     <button class="mbtn" id="bSound"><b>Som</b><small>${SOM ? "Ligado" : "Desligado"}</small></button>
     <button class="mbtn" id="bAviso"><b>Ouvir o aviso de tempo</b><small>${SOM ? "Despertador e gongos, como no fim do tempo" : "O som está desligado"}</small></button>
-    <button class="mbtn" id="bHelp"><b>Como usar</b><small>Botões, fichas nos arcades e resultado</small></button>`;
+    <button class="mbtn" id="bHelp"><b>Como usar</b><small>Botões, fichas nos arcades e resultado</small></button>
+    <p class="muted versao">Versão ${esc(mgt.versao)}</p>`;
   $("#bPads").onclick = telaPads;
   $("#bPastas").onclick = telaPastas;
   $("#bSound").onclick = () => {

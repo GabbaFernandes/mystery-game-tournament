@@ -159,6 +159,7 @@ ipcMain.on("reload", () => win.webContents.reload());
 ipcMain.on("gamescope", e => {
   e.returnValue = GAMESCOPE;
 });
+ipcMain.on("versao", e => (e.returnValue = require("../../package.json").version));
 ipcMain.on("quit", () => app.quit());
 ipcMain.on("unlock", () => {
   if (watch && !watch.seen) watch.quieto = true;

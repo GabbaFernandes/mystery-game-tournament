@@ -20,4 +20,5 @@ contextBridge.exposeInMainWorld("mgt", {
   unlock: () => ipc.send("unlock"),
   quit: () => ipc.send("quit"),
   gamescope: ipc.sendSync("gamescope"),
+  versao: ipc.sendSync("versao"),
 });
