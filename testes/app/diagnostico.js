@@ -1,4 +1,5 @@
 // O botão de diagnóstico, com nomes por toda parte: no arquivo não pode sobrar nenhum.
+const CASA = require("os").homedir();
 require("../apoio/janela.js")(async ({ js, shot, sl, fs, resultado }) => {
   const falhas = [];
   let n = 0;
@@ -10,7 +11,7 @@ require("../apoio/janela.js")(async ({ js, shot, sl, fs, resultado }) => {
   await js(
     `setTimeout(()=>{throw Error("Marivalda não abriu "+G.luta2.nome+" nem "+G.luta1.nome)},0);Promise.reject(Error("Quitéria e Lista da Firma"));0`,
   );
-  console.error("steam:", Error("ENOENT, open '" + process.env.HOME + "/segredo.vdf'"));
+  console.error("steam:", Error("ENOENT, open '" + CASA + "/segredo.vdf'"));
   await js("mgt.launch(GAMES.find(g=>g.steam).steam)");
   await sl(600);
   const nomes = await js(
@@ -31,7 +32,7 @@ require("../apoio/janela.js")(async ({ js, shot, sl, fs, resultado }) => {
   const palavra = x => new RegExp(`(?<!\\p{L})${x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?!\\p{L})`, "iu");
   const vazou = nomes.filter(x => x.length > 1 && palavra(x).test(t));
   ok(!vazou.length, "nomes no arquivo: " + vazou);
-  ok(!t.includes(process.env.HOME) && !/segredo/.test(t), "caminho no arquivo");
+  ok(!t.includes(CASA) && !/segredo/.test(t), "caminho no arquivo");
   for (const [r, o] of [
     [/Torneio: elim, 4 jogadores, 0 de 3 partidas, esperando sorteio/, "situação do torneio"],
     [/erro na tela: .*não abriu ‹nome›/, "erro da tela"],

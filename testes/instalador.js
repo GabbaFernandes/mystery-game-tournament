@@ -122,7 +122,8 @@ async function abre(usa) {
     await sl(100);
   const r = await usa(js);
   await js("setTimeout(()=>mgt.quit(),50);0");
-  await Promise.race([saiu, sl(15000).then(() => falhas.push("não fechou " + processos()))]);
+  const fim = await Promise.race([saiu, sl(15000).then(() => "demorou")]);
+  if (fim === "demorou") falhas.push("não fechou " + processos());
   ws.close();
   await sl(500);
   return r;
@@ -159,8 +160,8 @@ async function desinstalaNaMao(resposta) {
       `Start-Sleep 3; Add-Type -AssemblyName System.Windows.Forms,System.Drawing;
        $b=[Windows.Forms.Screen]::PrimaryScreen.Bounds; $i=New-Object Drawing.Bitmap $b.Width,$b.Height;
        [Drawing.Graphics]::FromImage($i).CopyFromScreen(0,0,0,0,$i.Size); $i.Save('${path.join(FOTOS, foto + ".png")}');
-       $w=New-Object -ComObject WScript.Shell; [void]$w.AppActivate('${NOME}'); Start-Sleep -Milliseconds 400; foreach($k in '${k}'.Split(' ')){ $w.SendKeys($k); Start-Sleep -Milliseconds 500 };
-       [Drawing.Graphics]::FromImage($i).CopyFromScreen(0,0,0,0,$i.Size); $i.Save('${path.join(FOTOS, foto + "-depois.png")}')`,
+       $w=New-Object -ComObject WScript.Shell; [void]$w.AppActivate('${NOME}'); Start-Sleep -Milliseconds 400; $n=0; foreach($k in '${k}'.Split(' ')){ $w.SendKeys($k); Start-Sleep -Milliseconds 500; $n++;
+       [Drawing.Graphics]::FromImage($i).CopyFromScreen(0,0,0,0,$i.Size); $i.Save('${path.join(FOTOS, foto + "-tecla")}' + $n + '.png') }`,
     ]);
   const qual = resposta.length > 8 ? "sim" : "nao";
   tecla("{ENTER}", qual + "-1");

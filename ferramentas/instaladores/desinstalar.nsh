@@ -15,8 +15,10 @@
   ${GetOptions} $R0 "/S" $R1
   ${If} ${Errors}
   ${AndIfNot} ${isUpdated}
-    MessageBox MB_YESNO|MB_ICONQUESTION|MB_DEFBUTTON2 "Apagar também os torneios, os nomes dos jogadores e as escolhas da biblioteca?$\r$\n$\r$\nCom Não, eles ficam guardados para quando você instalar de novo." IDNO +2
-    StrCpy $apagaDados "1"
+    MessageBox MB_YESNO|MB_ICONQUESTION|MB_DEFBUTTON2 "Apagar também os torneios, os nomes dos jogadores e as escolhas da biblioteca?$\r$\n$\r$\nCom Não, eles ficam guardados para quando você instalar de novo." IDYES apagaTudo IDNO guardaTudo
+    apagaTudo:
+      StrCpy $apagaDados "1"
+    guardaTudo:
   ${EndIf}
 !macroend
 !macro customUnInstall
