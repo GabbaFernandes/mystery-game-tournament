@@ -1,5 +1,11 @@
 /* Monta a regra de um jogo que não tem texto próprio, a partir do gênero, do que a internet sabe dele e das
    regras do torneio. Assim qualquer biblioteca funciona, sem ninguém escrever jogo por jogo. */
+// Erros da tela vão para o diagnóstico (ajustes.js). Aqui, porque este é o primeiro arquivo a carregar.
+addEventListener("error", e =>
+  mgt.anota(`erro na tela: ${e.message} (${(e.filename || "").split("/").pop()}:${e.lineno})`),
+);
+addEventListener("unhandledrejection", e => mgt.anota("erro na tela: " + (e.reason?.stack || e.reason)));
+
 const MODELOS = {
   luta: [
     "Modo versus de 2 jogadores, na configuração padrão.",

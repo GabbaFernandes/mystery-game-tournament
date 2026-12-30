@@ -23,6 +23,7 @@ if (!app.requestSingleInstanceLock()) {
 }
 
 const FILE = () => path.join(app.getPath("userData"), "torneio.json");
+const diag = require("./diagnostico.js"); // primeiro: ele passa a anotar os erros
 const disco = require("./disco.js");
 const steam = require("./steam.js");
 const pacotes = require("./pacotes.js");
@@ -155,6 +156,11 @@ ipcMain.handle("pacotes", () => ({
   pastas: PASTAS().map(p => path.basename(p)),
 }));
 ipcMain.handle("exporta", (_, p) => pacotes.exporta(PASTAS()[0], p));
+ipcMain.on("anota", (_, t) => diag.anota(t));
+ipcMain.handle("diagnostico", (_, d) => diag.relatorio(d));
+ipcMain.handle("gravaDiagnostico", (_, d) =>
+  pacotes.gravaNovo(PASTAS()[0], "mystery-game-tournament-diagnostico", ".txt", diag.relatorio(d)),
+);
 ipcMain.on("reload", () => win.webContents.reload());
 ipcMain.on("gamescope", e => {
   e.returnValue = GAMESCOPE;
@@ -203,6 +209,7 @@ function stopWatch() {
 function send(st) {
   if (st === "aberto") pads?.pause();
   else pads?.resume(); // com o jogo aberto, nem lê os controles
+  diag.anota("jogo: " + st);
   if (win && !win.isDestroyed()) win.webContents.send("game", st);
 }
 // Linux: a Steam do sistema ou, se não houver, a do Flatpak.
@@ -237,6 +244,7 @@ ipcMain.handle("launch", async (_, id) => {
     console.error("steam:", err.message);
     return false;
   }
+  diag.anota("jogo: pedi à Steam para abrir " + (n > 0xffffffffn ? "um atalho" : "um jogo da loja"));
   stopWatch();
   const w = (watch = { t: null, t0: Date.now(), seen: false, gone: 0, busy: false, pula: 0 });
   w.t = setInterval(async () => {

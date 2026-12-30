@@ -10,7 +10,8 @@ function renderAjustes() {
     <button class="mbtn" id="bSound"><b>Som</b><small>${SOM ? "Ligado" : "Desligado"}</small></button>
     <button class="mbtn" id="bAviso"><b>Ouvir o aviso de tempo</b><small>${SOM ? "Despertador e gongos, como no fim do tempo" : "O som está desligado"}</small></button>
     <button class="mbtn" id="bHelp"><b>Como usar</b><small>Botões, fichas nos arcades e resultado</small></button>
-    <p class="muted versao">Versão ${esc(mgt.versao)}</p>`;
+    <button class="mbtn" id="bDiag"><b>Algo deu errado?</b><small>Grava um arquivo de diagnóstico, sem nomes. Versão ${esc(mgt.versao)}</small></button>`;
+  $("#bDiag").onclick = telaDiagnostico;
   $("#bPads").onclick = telaPads;
   $("#bPastas").onclick = telaPastas;
   $("#bSound").onclick = () => {
@@ -29,6 +30,89 @@ function renderAjustes() {
   <li>Nos arcades: <b>Select</b> (Share) põe ficha e <b>Start</b> (Options) entra.</li>
   <li>Acabou? Feche o jogo e <b>segure A</b> no nome do vencedor.</li></ol>
   <p class="muted">O torneio fica salvo neste PC. Errou o vencedor? Use Desfazer. Mouse e teclado também funcionam.</p>`);
+}
+
+/* ===================== diagnóstico ===================== */
+// Só números e tipos. Nomes de jogadores e de jogos vão em "nomes" para serem tirados das mensagens de erro.
+function dadosDiagnostico() {
+  const T = S.T,
+    m = emJogo() && atual(),
+    sim = x => (x ? "sim" : "não");
+  return {
+    nomes: [
+      ...new Set([
+        ...KNOWN,
+        ...S.players,
+        ...Object.values(TODOS).flatMap(g => [g.nome, ORIG[g.id]?.nome]),
+        ...Object.values(B.nomes),
+        ...B.listas.map(l => l.nome),
+        ...B.pacotes.map(p => p.nome),
+      ]),
+    ].filter(x => typeof x === "string"),
+    linhas: [
+      ["Modo Jogo", sim(mgt.gamescope)],
+      ["Tela", `${innerWidth}×${innerHeight}, zoom ${devicePixelRatio.toFixed(2)}`],
+      [
+        "Controles",
+        pads()
+          .map(g => `${g.id} (${g.mapping || "fora do padrão"})`)
+          .join("; ") || "nenhum",
+      ],
+      [
+        "Pastas da Steam",
+        STEAM.pastas
+          .map(p => `${TIPO[p.tipo] || "não encontrada"}${p.extra ? ", apontada" : ""}, ${p.n || 0} jogos`)
+          .join("; ") || "nenhuma",
+      ],
+      [
+        "Jogos",
+        `${STEAM.ids.length} lidos, ${STEAM.roleta.length} com versus, ${aConfirmar().length} em dúvida, ${ligados().length} ligados`,
+      ],
+      ["Leitura da Steam", STEAM.erro ? "com erro" : "sem erro"],
+      [
+        "Lista pública",
+        STEAM.info.quando
+          ? `de ${new Date(STEAM.info.quando).toLocaleDateString("pt-BR")}${STEAM.info.velha ? ", formato antigo" : ""}`
+          : "não baixada",
+      ],
+      [
+        "Biblioteca",
+        `${Object.keys(B.edit).length} editados, ${B.manual.length} físicos, ${B.fora.length} tirados, ${B.listas.length} listas, ${B.pacotes.length} pacotes`,
+      ],
+      [
+        "Torneio salvo",
+        { ok: "abriu normal", novo: "primeiro uso", copia: "recuperado da cópia", perdido: "não abriu" }[
+          mgt.situacao()
+        ],
+      ],
+      [
+        "Torneio",
+        !emJogo()
+          ? "nenhum aberto"
+          : `${S.opts.formato}, ${S.players.length} jogadores, ${T.ms.filter(x => x.w).length} de ${T.ms.length} partidas, ${T.camp != null ? "encerrado" : m?.cur ? "jogo sorteado" : "esperando sorteio"}`,
+      ],
+      ["Regras", JSON.stringify(S.opts)],
+      ["Som", sim(SOM)],
+    ],
+  };
+}
+async function telaDiagnostico() {
+  const d = dadosDiagnostico();
+  modal(
+    `<h2>🩺 Diagnóstico</h2><p>Este arquivo ajuda a descobrir o que deu errado. <b>Não tem nomes</b> de jogadores, de jogos nem de pastas, e nada é enviado: você manda para quem quiser.</p>
+    <p class="muted">Faça isto logo depois do problema, sem fechar o app.</p>
+    <div class="row"><button class="gold" id="bGravaDiag">Gravar o arquivo</button></div>
+    <pre class="diag">${esc(await mgt.diagnostico(d))}</pre>`,
+  );
+  $("#bGravaDiag").onclick = async () => {
+    const f = await mgt.gravaDiagnostico(d);
+    if (!f) return flash("Não consegui gravar o arquivo");
+    modal(
+      `<h2>🩺 Arquivo gravado</h2><p class="caminho">${esc(f)}</p><p>Mande o arquivo e conte o que estava fazendo, o que esperava e o que aconteceu.</p>`,
+    );
+    setCur($("#bMClose"));
+  };
+  setCur($("#bGravaDiag"));
 }
 
 /* ===================== teste de controles ===================== */

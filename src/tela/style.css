@@ -284,6 +284,16 @@ h3 {
   margin: 0 auto;
 }
 
+.diag {
+  margin: 14px 0;
+  padding: 14px;
+  border-radius: 12px;
+  background: #0d0a1a;
+  font-size: 16px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 /* ---------- jogadores ---------- */
 #jogadores:not(.hidden) {
   display: grid;

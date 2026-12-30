@@ -1,0 +1,48 @@
+name: Algo deu errado
+description: Conte um defeito. Leva dois minutos.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: fez
+    attributes:
+      label: O que você estava fazendo?
+      placeholder: "Exemplo: sorteei um jogo de emulador, abri pela Steam e fechei."
+    validations:
+      required: true
+  - type: textarea
+    id: esperava
+    attributes:
+      label: O que esperava, e o que aconteceu?
+      placeholder: "Exemplo: o controle devia voltar a funcionar no app, mas ficou travado."
+    validations:
+      required: true
+  - type: dropdown
+    id: aparelho
+    attributes:
+      label: Em qual aparelho?
+      options:
+        - Steam Deck na mão
+        - Steam Deck na TV
+        - PC com Windows
+        - PC com outro Linux
+    validations:
+      required: true
+  - type: input
+    id: controles
+    attributes:
+      label: Quais controles?
+      placeholder: "Exemplo: dois de Xbox, por Bluetooth"
+  - type: dropdown
+    id: repete
+    attributes:
+      label: Acontece de novo?
+      options:
+        - Sempre
+        - Às vezes
+        - Só vi uma vez
+        - Não tentei
+  - type: textarea
+    id: diagnostico
+    attributes:
+      label: Arquivo de diagnóstico
+      description: "No app: Ajustes › Algo deu errado? › Gravar o arquivo. Ele fica em Downloads e não tem nomes. Arraste-o para cá. Se puder, junte uma foto da tela."

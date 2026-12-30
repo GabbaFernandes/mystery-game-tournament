@@ -99,19 +99,22 @@ function exporta(dir, pacote) {
       .replace(/[^a-z0-9]+/gi, "-")
       .replace(/^-|-$/g, "")
       .toLowerCase() || "mgt");
+  const json = JSON.stringify({ formato: "mgt-regras", versao: 1, ...p }, null, 1);
+  return { arquivo: gravaNovo(dir, base, ".json", json), fora };
+}
+// Grava com um nome livre ("x", "x-2"...). Devolve o caminho, ou null se não deu.
+function gravaNovo(dir, base, ext, conteudo) {
   for (let i = 1; i < 100; i++) {
-    const f = path.join(dir, base + (i > 1 ? "-" + i : "") + ".json");
+    const f = path.join(dir, base + (i > 1 ? "-" + i : "") + ext);
     try {
-      fs.writeFileSync(f, JSON.stringify({ formato: "mgt-regras", versao: 1, ...p }, null, 1), {
-        flag: "wx",
-      });
-      return { arquivo: f, fora };
+      fs.writeFileSync(f, conteudo, { flag: "wx" });
+      return f;
     } catch (e) {
       if (e.code === "EEXIST") continue;
       console.error("exportar:", e.message);
       break;
     }
   }
-  return { arquivo: null, fora };
+  return null;
 }
-module.exports = { confere, procura, exporta };
+module.exports = { confere, procura, exporta, gravaNovo };

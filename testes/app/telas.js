@@ -57,6 +57,7 @@ require("../apoio/janela.js")(async ({ js, shot, sl, resultado }) => {
   await A("pergunta", 'ask("Desfazer a última ação (sorteio ou resultado)?","Desfazer");0');
   await js('q("#askN").click()');
   await A("ajustes", 'irPara("ajustes")');
+  await A("diagnostico", "telaDiagnostico()");
   await A("pastas", "telaPastas()");
   await A("primeira", "telaPrimeira()");
   await A("sem-steam", "GUARDA=STEAM;STEAM={...STEAM,pastas:[],ids:[]};telaPrimeira()");
