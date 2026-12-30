@@ -28,6 +28,8 @@ Em `~/.config/Mystery Game Tournament/` (no Windows, `%APPDATA%`):
 | `info/` | Resumo da base pública |
 | `pacote.json` | Opcional. Textos e correções só daquele PC |
 
+O **diagnóstico** (Ajustes › Algo deu errado?) grava em Downloads um arquivo com a versão, o sistema, os controles, números da biblioteca e do torneio, e as últimas mensagens de erro. Nomes de jogadores, de jogos, de pastas e do PC são tirados antes. O app mostra o conteúdo antes de gravar e não envia nada.
+
 Exportar regras grava um arquivo em Downloads com as regras escritas, os jogos físicos criados e um código aleatório que identifica o pacote. Não leva nomes de jogadores.
 
 ## A base do LaunchBox

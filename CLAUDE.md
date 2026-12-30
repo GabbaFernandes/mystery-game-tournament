@@ -19,7 +19,7 @@ Leia antes de mexer: `docs/arquitetura.md` (código e estado), `docs/desenvolvim
 
 ## Não faça sem o dono pedir
 
-- Instalador (AppImage, .exe).
+- Pagar assinatura de código, ou publicar os instaladores fora deste repositório.
 - Tornar o repositório público ou escolher a licença.
 - Abrir jogos de verdade em testes, ou mexer nos dados reais de quem usa. Para testar, use `MGT_DADOS` com outra pasta e a Steam de mentira.
 
@@ -44,6 +44,8 @@ Não coloque nomes de pessoas, e-mails, caminhos de um PC nem nomes de jogos da 
 | Provar que nada sai para a rede | `npm run test:rede` |
 | Formatar | `npm run formatar` |
 | Instalar no Deck | `ferramentas/instalar.sh` |
+| Montar o AppImage | `ferramentas/instaladores/montar.sh linux` |
+| Guardar os saves de uma versão lançada | `ferramentas/guardar-saves.sh v0.2.0` |
 
 **No Steam Deck** não há Node: use os scripts de `testes/` direto, que acham o Electron em `~/MysteryGameTournament/electron`. A pasta `~/MysteryGameTournament/app` é só a cópia instalada: edite aqui no repositório e rode o script.
 
@@ -56,4 +58,5 @@ Não coloque nomes de pessoas, e-mails, caminhos de um PC nem nomes de jogos da 
 O plano completo está em `ROADMAP.md`, e cada item tem uma issue no GitHub, agrupada por versão (milestone). Siga a ordem das fases. Ao terminar um item, marque no roadmap e feche a issue.
 
 - Pedir ao LaunchBox confirmação por escrito do uso da base, antes de abrir ao público. O que já se sabe está em `docs/privacidade.md`. Não tire o crédito do app.
-- Licença e instalador, quando o dono quiser.
+- Licença, quando o dono quiser.
+- Botão "Procurar versão nova" em Ajustes: só junto com o repositório público, porque antes disso ninguém de fora conseguiria usar.

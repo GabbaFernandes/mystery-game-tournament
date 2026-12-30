@@ -2,6 +2,12 @@
 
 ## A seguir
 
+- Instalador para Windows e AppImage para Linux e Steam Deck. Atualizar não mexe no torneio nem nas escolhas.
+- Ao desinstalar no Windows, o app pergunta se apaga também os torneios. O padrão é guardar.
+- Ajustes › Algo deu errado? grava um arquivo de diagnóstico, sem nomes, para mandar a quem for ajudar.
+- A versão do app aparece em Ajustes.
+- Os testes provam que os saves de todas as versões anteriores abrem na nova.
+
 ## 0.2.0 (alpha)
 
 - Mensagens que dizem o que fazer: Steam não encontrada, Steam sem jogos, sem internet, download que caiu e nenhum jogo com versus.

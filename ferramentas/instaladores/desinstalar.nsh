@@ -1,3 +1,8 @@
+; O electron-builder guarda uma cópia inteira do instalador para atualizações automáticas, que este app não faz.
+!macro customInstall
+  RMDir /r "$LOCALAPPDATA\mystery-game-tournament-updater"
+!macroend
+
 ; Ao desinstalar, pergunta se apaga também os torneios. O padrão é guardar: o torneio nunca se perde sem a pessoa querer.
 ; Não pergunta ao atualizar nem no modo silencioso (/S). Nesse modo, só apaga com --delete-app-data.
 !ifdef BUILD_UNINSTALLER

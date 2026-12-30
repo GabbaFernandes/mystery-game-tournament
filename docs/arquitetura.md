@@ -13,6 +13,7 @@ Electron puro, sem bibliotecas nem etapa de compilação. São dois lados, que s
 | `vdf.js` | Formatos de arquivo da Steam |
 | `internet.js` | Baixa e resume a base pública; decide versus, coop ou dúvida. Roda em processo separado |
 | `pacotes.js` | Lê, confere e grava arquivos de regras |
+| `diagnostico.js` | Anota erros enquanto o app está aberto e monta o arquivo de diagnóstico, sem nomes |
 | `pads-linux.js` | Lê os controles no Linux. No Windows, quem lê é o navegador |
 
 ## `src/tela/`: o que aparece

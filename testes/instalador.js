@@ -90,7 +90,7 @@ async function abre(usa) {
       );
   let diz = "";
   for (const s of [filho.stdout, filho.stderr]) s.on("data", x => (diz += x));
-  const saiu = new Promise(r => filho.on("close", r));
+  const saiu = new Promise(r => filho.on("exit", r));
   let alvo;
   for (const t0 = Date.now(); !alvo && Date.now() - t0 < 40000; await sl(150))
     try {
@@ -122,7 +122,7 @@ async function abre(usa) {
     await sl(100);
   const r = await usa(js);
   await js("setTimeout(()=>mgt.quit(),50);0");
-  await Promise.race([saiu, sl(15000).then(() => falhas.push("não fechou"))]);
+  await Promise.race([saiu, sl(15000).then(() => falhas.push("não fechou " + processos()))]);
   ws.close();
   await sl(500);
   return r;
@@ -141,6 +141,14 @@ async function desinstala() {
   for (let i = 0; i < 120 && fs.existsSync(PASTA); i++) await sl(250);
   await sl(1500);
 }
+const processos = () =>
+  WIN
+    ? execFileSync("powershell", [
+        "-NoProfile",
+        "-Command",
+        `Get-CimInstance Win32_Process | Where-Object { $_.Name -match 'Mystery|Un_|Uninst' } | ForEach-Object { "$($_.ProcessId) $($_.CommandLine)" }`,
+      ]).toString()
+    : "";
 // Aperta as teclas nas duas janelas: "quer desinstalar?" e "apagar também os torneios?".
 async function desinstalaNaMao(resposta) {
   spawn(path.join(PASTA, `Uninstall ${NOME}.exe`), [], { stdio: "ignore", detached: true }).unref();
@@ -151,7 +159,8 @@ async function desinstalaNaMao(resposta) {
       `Start-Sleep 3; Add-Type -AssemblyName System.Windows.Forms,System.Drawing;
        $b=[Windows.Forms.Screen]::PrimaryScreen.Bounds; $i=New-Object Drawing.Bitmap $b.Width,$b.Height;
        [Drawing.Graphics]::FromImage($i).CopyFromScreen(0,0,0,0,$i.Size); $i.Save('${path.join(FOTOS, foto + ".png")}');
-       $w=New-Object -ComObject WScript.Shell; [void]$w.AppActivate('${NOME}'); Start-Sleep -Milliseconds 400; $w.SendKeys('${k}')`,
+       $w=New-Object -ComObject WScript.Shell; [void]$w.AppActivate('${NOME}'); Start-Sleep -Milliseconds 400; foreach($k in '${k}'.Split(' ')){ $w.SendKeys($k); Start-Sleep -Milliseconds 500 };
+       [Drawing.Graphics]::FromImage($i).CopyFromScreen(0,0,0,0,$i.Size); $i.Save('${path.join(FOTOS, foto + "-depois.png")}')`,
     ]);
   const qual = resposta.length > 8 ? "sim" : "nao";
   tecla("{ENTER}", qual + "-1");
@@ -250,8 +259,11 @@ const arquivos = d =>
       "só com Enter, guarda o torneio",
     );
     instala(novo);
-    await desinstalaNaMao("{LEFT}{ENTER}");
-    ok(!fs.existsSync(PASTA) && !fs.existsSync(DADOS), "com Sim, apaga tudo");
+    await desinstalaNaMao("{LEFT} {ENTER}");
+    ok(
+      !fs.existsSync(PASTA) && !fs.existsSync(DADOS),
+      "com Sim, apaga tudo. Sobrou: " + arquivos(DADOS).slice(0, 8) + processos(),
+    );
   }
 })()
   .catch(e => falhas.push("ERRO " + e.stack))

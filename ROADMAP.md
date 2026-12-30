@@ -34,10 +34,10 @@ As fases terminam por critério, não por data. Dentro de uma fase, a ordem é a
 
 ### 0.4: instalar sem ajuda
 Só começa com o ok do dono.
-- [ ] AppImage para Linux e Deck, e instalador para Windows
-- [ ] Atualizar sem perder torneio nem escolhas, e desinstalar sem deixar sobras
-- [ ] Decidir sobre o aviso do Windows para programas sem assinatura: a assinatura é paga
-- [ ] Como avisar de versão nova sem quebrar a regra de nada sair do PC sozinho
+- [x] AppImage para Linux e Deck, e instalador para Windows
+- [x] Atualizar sem perder torneio nem escolhas, e desinstalar sem deixar sobras
+- [x] Decidir sobre o aviso do Windows para programas sem assinatura: a assinatura é paga. Decidido: sem assinatura por enquanto, com o aviso explicado no README. Rever na 1.0
+- [x] Como avisar de versão nova sem quebrar a regra de nada sair do PC sozinho. Decidido: um botão em Ajustes, que só usa a internet quando apertado. Entra na 1.0, com o repositório público
 
 **Para virar beta:** as funções da 1.0 estão todas aqui, não há defeito grave aberto, e uma pessoa de fora instalou e jogou um torneio sem ajuda.
 
@@ -47,8 +47,8 @@ A partir daqui não entra função nova. Os itens visuais ficam nesta ordem porq
 
 ### 0.5: primeiros amigos
 - [ ] Três a cinco pessoas, com pelo menos um Windows e um Deck que não seja o do dono
-- [ ] Modelo de issue para defeitos: o que fez, o que esperava, qual aparelho
-- [ ] Botão que grava um arquivo de diagnóstico sem nomes, para a pessoa mandar se quiser
+- [x] Modelo de issue para defeitos: o que fez, o que esperava, qual aparelho
+- [x] Botão que grava um arquivo de diagnóstico sem nomes, para a pessoa mandar se quiser
 
 ### 0.6: remodelar a interface
 - [ ] Listar o que atrapalhou os amigos na 0.5: isso decide o que muda
@@ -82,6 +82,7 @@ Vem depois da interface para não traduzir texto que ainda vai mudar. Na 0.6, os
 - [ ] Versão candidata: só correções. Defeito grave corrigido recomeça a contagem de torneios
 - [ ] Histórico do repositório revisado antes de abrir ao público, inclusive o e-mail dos commits
 - [ ] Repositório público, com licença, fotos novas e instruções para quem não programa
+- [ ] Botão "Procurar versão nova" em Ajustes
 - [ ] Página de download com os instaladores e o código de conferência de cada arquivo
 
 ## Depois da 1.0
@@ -96,13 +97,13 @@ Coop, repositório público de listas de regras, mais idiomas e outras lojas. Id
 | Antes de juntar na `main` | Todos, no Deck: `npm test` | Já existe |
 | A cada envio ao GitHub | Os testes sem janela, em Linux e Windows, e os de tela no Windows | Já existe |
 | Antes de cada versão | Todos, mais `npm run test:rede` | Já existe |
-| Antes de cada versão, com instalador | Instalar, abrir, atualizar por cima e desinstalar | Criar na 0.4 |
+| Antes de cada versão, com instalador | Instalar, abrir, atualizar por cima e desinstalar | Já existe |
 
 O que acrescentar em cada fase:
 
 - **0.2:** abrir o app no Windows com a Steam de mentira. Feito.
 - **0.3:** biblioteca com milhares de jogos, medindo o tempo de abertura. Feito.
-- **0.4:** saves de todas as versões anteriores abrem na nova.
+- **0.4:** saves de todas as versões anteriores abrem na nova. Feito.
 - **0.6:** comparar fotos das telas com as aprovadas; contraste e tamanho de letra.
 - **0.8:** nenhum texto sem tradução e nenhum texto cortado, em todos os idiomas.
 

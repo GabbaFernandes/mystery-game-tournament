@@ -19,7 +19,20 @@ O app é uma casca: **não traz jogos, ROMs, capas nem textos por jogo**. També
 
 ## Rodar
 
-Precisa da Steam instalada e do [Node.js](https://nodejs.org).
+Precisa da Steam instalada e aberta pelo menos uma vez. Os arquivos ficam na página de versões deste repositório.
+
+- **Windows:** abra `Mystery-Game-Tournament-Instalador.exe`. O Windows avisa que o programa é desconhecido, porque ele não tem assinatura paga: clique em **Mais informações** e em **Executar assim mesmo**.
+- **Linux e Steam Deck:** ponha `Mystery-Game-Tournament.AppImage` em uma pasta fixa. Nas propriedades do arquivo, marque que ele pode ser executado.
+
+Para abrir no Modo Jogo ou na TV, use **Adicionar um jogo não Steam**, na Steam, e escolha o programa.
+
+**Atualizar:** no Windows, abra o instalador novo. No Linux, troque o arquivo pelo novo, com o mesmo nome. O torneio, as escolhas e o atalho da Steam continuam.
+
+**Remover:** no Windows, pela lista de programas; ele pergunta se apaga também os torneios. No Linux, apague o arquivo e, se quiser apagar os torneios, a pasta `~/.config/Mystery Game Tournament`.
+
+### Pelo código
+
+Precisa do [Node.js](https://nodejs.org).
 
 ```sh
 npm install
@@ -32,9 +45,7 @@ Na primeira vez, o app mostra o que achou e pede para baixar a lista pública qu
 |---|---|
 | Steam Deck (Modo Jogo e Desktop) | Usado e testado |
 | Outros Linux | Abre no CachyOS. Falta um torneio inteiro |
-| Windows | Versão que roda sem instalar, testada em um PC |
-
-Ainda não há instalador.
+| Windows | Testado em um PC, sem instalar. O instalador passou nos testes automáticos |
 
 ## Controles
 

@@ -49,10 +49,28 @@ Para ver a primeira execução sem perder nada: `MGT_DADOS=/tmp/mgt-novo npm sta
 1. Trabalhe em um ramo por assunto e junte em `main` com os testes passando.
 2. Anote a mudança em `CHANGELOG.md`, em "A seguir".
 3. Para lançar: mude `version` no `package.json`, dê nome à seção do changelog e marque com `git tag v0.2.0`.
+4. Rode `ferramentas/guardar-saves.sh v0.2.0`: ele joga torneios naquela versão e guarda os saves em `testes/saves/`. O teste `saves` prova que as próximas abrem todos. Save guardado não se refaz nem se apaga.
 
 Número da versão: o último sobe em correções, o do meio em novidades, e o primeiro quando um save antigo deixar de abrir.
 
-## Versão para Windows
+## Instaladores
+
+`ferramentas/instaladores/montar.sh` usa o electron-builder, que fica em uma pasta própria para não pesar no `npm install`.
+
+- **AppImage:** monte no Linux, com `montar.sh linux`. O nome do arquivo não leva a versão, para o atalho da Steam continuar valendo ao atualizar.
+- **Windows:** quem monta é o GitHub (`.github/workflows/instaladores.yml`), porque o desinstalador precisa de um Windows. O `.exe` fica na página da execução por 14 dias.
+
+`testes/instalador.js` recebe uma versão velha e a nova: instala, abre um torneio salvo, atualiza, desinstala e procura sobras. No Windows, roda no GitHub. No Linux:
+
+```sh
+VERSAO=0.0.1 ferramentas/instaladores/montar.sh linux && mkdir -p dist/velho && mv dist/*.AppImage dist/velho/
+ferramentas/instaladores/montar.sh linux
+node testes/instalador.js dist/velho/*.AppImage dist/*.AppImage
+```
+
+O app não tem assinatura paga (decisão da 0.4), então o Windows mostra um aviso. Rever na 1.0.
+
+## Versão para Windows sem instalar
 
 `ferramentas/empacotar-windows.sh` roda no Linux e cria em `dist/` um `.zip` que funciona sem instalar. Ele baixa o Electron oficial e confere o arquivo antes de usar. Inclui o `diagnostico.bat`, que anota como a Steam avisa que um jogo está aberto.
 
