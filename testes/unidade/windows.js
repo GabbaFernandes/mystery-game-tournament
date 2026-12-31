@@ -38,6 +38,7 @@ const abertos = [],
 const app = Object.assign(new EventEmitter(), {
   setPath() {},
   getPath: () => dados,
+  getPreferredSystemLanguages: () => ["pt-BR"],
   commandLine: { appendSwitch() {} },
   requestSingleInstanceLock: () => true,
   whenReady: () => Promise.resolve(),
