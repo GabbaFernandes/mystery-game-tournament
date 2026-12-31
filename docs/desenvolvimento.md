@@ -13,6 +13,7 @@ Eles usam uma Steam de mentira com jogos inventados (`testes/apoio/biblioteca.js
 
 - **`testes/unidade/`** roda sem janela: disco, leitura da Steam, base pública, pacotes e 10.000 torneios.
 - **`testes/app/`** abre o app de verdade, invisível, pelo `gamescope`. As fotos ficam na pasta que o comando mostra.
+- **`testes/fotos/`** guarda as fotos aprovadas de cada tela. O teste `telas` compara com elas, no Linux. Mudou o visual de propósito? Olhe as fotos novas e aprove com `MGT_APROVAR=1 testes/rodar.sh telas`. As fotos aprovadas entram no mesmo commit da mudança.
 - **`testes/app/controle*`** usa o controle virtual da Steam. Sem ele, é pulado. Não mexa em outro app com o controle enquanto roda.
 
 No GitHub, a cada envio (`.github/workflows/testes.yml`), rodam os de `testes/unidade/`, em Linux e Windows, e os de `testes/app/` no Windows, menos os de controle. As fotos ficam na página da execução por 5 dias.

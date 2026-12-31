@@ -41,11 +41,11 @@ module.exports = (teste, { controle = false } = {}) =>
       const w = BrowserWindow.getAllWindows()[0];
       w.webContents.on("console-message", e => say("console:", e.message));
       const js = c => w.webContents.executeJavaScript(c);
-      const shot = async nome =>
-        fs.writeFileSync(
-          path.join(SAIDA, `${String(++n).padStart(2, "0")}-${nome}.png`),
-          (await w.webContents.capturePage()).toPNG(),
-        );
+      const shot = async nome => {
+        const png = (await w.webContents.capturePage()).toPNG();
+        fs.writeFileSync(path.join(SAIDA, `${String(++n).padStart(2, "0")}-${nome}.png`), png);
+        return png;
+      };
       const st = () =>
         js(
           `({camada:layer().id,cursor:cur&&(cur.id||curKey||cur.textContent.trim().slice(0,30)),corpo:document.body.className})`,

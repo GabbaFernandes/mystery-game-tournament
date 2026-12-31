@@ -746,6 +746,7 @@ body.pad .lapis {
   background: transparent;
 }
 .esc small {
+  font-size: var(--letra-nota);
   margin-left: var(--espaco-2);
   color: var(--apagado);
 }

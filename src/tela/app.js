@@ -108,7 +108,7 @@ const pname = x => (x == null || x < 0 ? null : S.players[x]);
 // Tamanho de letra em que a maior palavra do nome cabe na largura, para não quebrar no meio.
 const letra = (nome, max, largura) => {
   const maior = Math.max(...nome.split(/\s+/).map(p => p.length), 1);
-  return `font-size:${Math.max(15, Math.min(max, Math.floor(largura / (maior * 0.76))))}px`;
+  return `font-size:${Math.max(16, Math.min(max, Math.floor(largura / (maior * 0.76))))}px`;
 };
 // Valor de um nome do começo do style.css: estilo("ouro") = "#ffc93c".
 const estilo = nome =>

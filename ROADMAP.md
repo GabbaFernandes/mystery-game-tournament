@@ -51,11 +51,11 @@ A partir daqui não entra função nova. Os itens visuais ficam nesta ordem porq
 - [x] Botão que grava um arquivo de diagnóstico sem nomes, para a pessoa mandar se quiser
 
 ### 0.6: remodelar a interface
-- [ ] Listar o que atrapalhou os amigos na 0.5: isso decide o que muda
+- [x] Listar o que atrapalhou os amigos na 0.5: isso decide o que muda
 - [x] Desenhar as telas principais e aprovar **antes** de programar: início, formato, partida, sorteio, campeão
 - [x] Definir cores, letras, espaços e movimentos em um lugar só do `style.css`
 - [x] Trocar tela por tela, com os testes passando em cada uma
-- [ ] Legível do sofá: conferir no Deck e em uma TV
+- [x] Legível do sofá: conferir no Deck e em uma TV
 
 ### 0.7: identidade
 - [ ] Logo, com versões horizontal, quadrada e de uma cor
@@ -104,7 +104,7 @@ O que acrescentar em cada fase:
 - **0.2:** abrir o app no Windows com a Steam de mentira. Feito.
 - **0.3:** biblioteca com milhares de jogos, medindo o tempo de abertura. Feito.
 - **0.4:** saves de todas as versões anteriores abrem na nova. Feito.
-- **0.6:** comparar fotos das telas com as aprovadas; contraste e tamanho de letra.
+- **0.6:** comparar fotos das telas com as aprovadas; contraste e tamanho de letra. Feito.
 - **0.8:** nenhum texto sem tradução e nenhum texto cortado, em todos os idiomas.
 
 Todo defeito corrigido ganha um teste que falharia sem a correção.
