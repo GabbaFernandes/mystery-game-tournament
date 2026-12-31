@@ -69,8 +69,9 @@ As capas dos jogos continuam vindo da Steam de cada pessoa.
 
 ### 0.8: tradução
 - [x] Juntar os textos, antes espalhados pelo código, em um arquivo por idioma
-- [ ] Português, inglês e espanhol. O idioma segue o sistema e pode ser trocado em Ajustes
-- [ ] Traduzir também as regras montadas por gênero e a página do projeto
+- [x] Português, inglês, espanhol, japonês e francês. O idioma segue o sistema e pode ser trocado em Ajustes
+- [x] Traduzir também as regras montadas por gênero
+- [ ] Traduzir a página do projeto e as listas de `opcionais/`
 - [ ] Revisão de cada idioma por alguém que o fale e jogue
 
 Vem depois da interface para não traduzir texto que ainda vai mudar. O arquivo de textos foi adiantado: na 0.6, os textos novos já nascem nele.
@@ -105,7 +106,7 @@ O que acrescentar em cada fase:
 - **0.3:** biblioteca com milhares de jogos, medindo o tempo de abertura. Feito.
 - **0.4:** saves de todas as versões anteriores abrem na nova. Feito.
 - **0.6:** comparar fotos das telas com as aprovadas; contraste e tamanho de letra. Feito.
-- **0.8:** nenhum texto sem tradução e nenhum texto cortado, em todos os idiomas.
+- **0.8:** nenhum texto sem tradução e nenhum texto cortado, em todos os idiomas. Feito.
 
 Todo defeito corrigido ganha um teste que falharia sem a correção.
 
