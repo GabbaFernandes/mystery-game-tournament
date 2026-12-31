@@ -1,6 +1,6 @@
 # Mudanças
 
-## A seguir
+## 0.6.1 (alpha)
 
 - **Inglês, espanhol, japonês e francês.** O app segue o idioma do sistema, e dá para trocar em Ajustes › Idioma, até no meio de um torneio. Quem já usava continua em português.
 - Teclado da tela em cada idioma. Em japonês, com hiragana, katakana e letras latinas.
