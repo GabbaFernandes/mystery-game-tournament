@@ -308,7 +308,7 @@ app.whenReady().then(() => {
     width: 1280,
     height: 800,
     fullscreen: !process.env.MGT_JANELA,
-    backgroundColor: "#0d0a1a",
+    backgroundColor: "#150b1c",
     autoHideMenuBar: true,
     icon: path.join(TELA, "icon.png"),
     webPreferences: {

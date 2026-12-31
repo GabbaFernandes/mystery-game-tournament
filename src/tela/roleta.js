@@ -5,25 +5,31 @@ let spinning = false,
   onDone = null,
   slotPick = null,
   slotPool = null;
-// Altura de cada capa na fita, igual ao .cell do style.css.
-const CELL = 230;
+// Altura de cada capa na fita.
+const CELL = parseInt(estilo("maq-capa"));
+// Para a fita, já parada, com a capa do meio na janela.
+function poeFita(s, ids) {
+  s.style.transition = "none";
+  s.style.transform = `translateY(-${CELL}px)`;
+  s.innerHTML = ids.map(id => cell(G[id])).join("");
+}
 // Abre a máquina. O jogo já foi escolhido; a animação só revela. cb roda ao fechar a revelação.
 function openSlot(pool, pick, cb) {
   slotPick = pick;
   slotPool = pool;
   onDone = cb;
   $("#slotOv").classList.remove("hidden");
-  $("#machine").classList.remove("hidden");
+  $("#slotOv").classList.remove("deu");
   $("#reveal").classList.add("hidden");
   $("#jackpot").classList.remove("show");
   $("#lever").classList.remove("pulled");
   $("#bPull").disabled = false;
   $("#bSlotClose").disabled = false;
   document.querySelectorAll(".strip").forEach(s => {
-    s.style.transition = "none";
-    s.style.transform = "translateY(0)";
-    const g = G[pool[(Math.random() * pool.length) | 0]];
-    s.innerHTML = cell(g);
+    poeFita(
+      s,
+      [0, 0, 0].map(() => pool[(Math.random() * pool.length) | 0]),
+    );
   });
 }
 function cell(g) {
@@ -53,13 +59,13 @@ function pull() {
       prev = id;
       cells.push(cell(G[id]));
     }
-    cells.push(cell(G[slotPick]));
+    cells.push(cell(G[slotPick]), cell(G[slotPool[(Math.random() * slotPool.length) | 0]]));
     s.innerHTML = cells.join("");
     s.style.transition = "none";
-    s.style.transform = "translateY(0)";
+    s.style.transform = `translateY(-${CELL}px)`;
     void s.offsetHeight;
     s.style.transition = `transform ${durs[ri]}ms cubic-bezier(.15,.55,.12,1)`;
-    s.style.transform = `translateY(-${(cells.length - 1) * CELL}px)`;
+    s.style.transform = `translateY(-${(n + 3) * CELL}px)`;
     setTimeout(() => beep(520 + ri * 120, 0.09, "square", 0.08), durs[ri]);
   });
   tickLoop(durs[2]);
@@ -76,10 +82,14 @@ function pull() {
 // Mostra o jogo sorteado com as regras.
 function showReveal() {
   const g = G[slotPick];
-  $("#machine").classList.add("hidden");
+  $("#slotOv").classList.add("deu");
+  document.querySelectorAll(".strip").forEach(s => {
+    const vizinho = () => slotPool[(Math.random() * slotPool.length) | 0];
+    poeFita(s, [vizinho(), slotPick, vizinho()]);
+  });
   const r = $("#reveal");
   r.classList.remove("hidden");
-  r.innerHTML = `${tile(g)}<div class="body"><div class="sub">${S.opts.mode === "round" ? (emRodadas() ? TX.sorteio.daRodada : TX.sorteio.daFase) : TX.sorteio.oJogo}</div>${titulo(g)}
+  r.innerHTML = `<div class="body"><div class="sub">${S.opts.mode === "round" ? (emRodadas() ? TX.sorteio.daRodada : TX.sorteio.daFase) : TX.sorteio.oJogo}</div>${titulo(g)}
     <span class="tag ${g.emoji ? "phys" : ""}">${g.logo ? esc(g.nome) + " · " : ""}${esc(g.plat)}</span>
     <ul class="rules">${regrasDe(g, S.opts)
       .map(x => `<li>${esc(x)}</li>`)
@@ -215,8 +225,9 @@ function fanfare() {
 function champion() {
   const T = S.T;
   $("#champName").textContent = pname(T.camp);
+  $("#champName").style = letra(pname(T.camp), 96, 740);
   $("#champSub").textContent =
-    `${F.TIPOS[T.tipo].nome} · ${TX.comum.jogadores(S.players.length)} · ${TX.sorteio.disputados(T.ms.reduce((s, m) => s + m.games.length, 0))}`;
+    `${TX.torneio.vice(pname(F.vice(T)))} · ${F.TIPOS[T.tipo].nome} · ${TX.comum.jogadores(S.players.length)} · ${TX.sorteio.disputados(T.ms.reduce((s, m) => s + m.games.length, 0))}`;
   $("#champ").classList.remove("hidden");
   confetti();
   [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => beep(f, 0.4, "triangle", 0.08, i * 0.15));
@@ -224,8 +235,11 @@ function champion() {
 $("#bChampClose").onclick = () => {
   $("#champ").classList.add("hidden");
 };
-// Confete por 9 segundos.
+$("#bChampDeNovo").onclick = champion;
+// Confete por 9 segundos. Festejar de novo recomeça: a festa anterior para.
+let festa = 0;
 function confetti() {
+  const esta = ++festa;
   const c = $("#confetti");
   c.classList.remove("hidden");
   const x = c.getContext("2d");
@@ -244,6 +258,7 @@ function confetti() {
   }));
   const t0 = performance.now();
   (function f() {
+    if (esta !== festa) return;
     const el = performance.now() - t0;
     x.clearRect(0, 0, c.width, c.height);
     P.forEach(p => {

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' file: data:; style-src 'self' 'unsafe-inline'">
 <title>Mystery Game Tournament</title>
+<link rel="stylesheet" href="fontes/fontes.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -35,7 +36,7 @@
 </div>
 
 <div id="modal" class="modal hidden"><div class="box" id="modalBox"></div></div>
-<div id="champ" class="hidden"><div class="in"><div class="crown">👑</div><div class="phase" data-tx="sorteio.campeao"></div><h2 class="brand" id="champName"></h2><p class="muted" id="champSub"></p><button class="gold big" id="bChampClose" data-tx="comum.fechar"></button></div></div>
+<div id="champ" class="hidden"><div class="in fachada"><div class="bulbs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="phase" data-tx="sorteio.campeao"></div><div class="rolos"><div class="coroa"><svg viewBox="0 0 120 100" aria-hidden="true"><path d="M12 84L4 26L34 48L60 8L86 48L116 26L108 84z"/></svg></div><div class="coroa"><svg viewBox="0 0 120 100" aria-hidden="true"><path d="M12 84L4 26L34 48L60 8L86 48L116 26L108 84z"/></svg></div><div class="coroa"><svg viewBox="0 0 120 100" aria-hidden="true"><path d="M12 84L4 26L34 48L60 8L86 48L116 26L108 84z"/></svg></div><h2 class="brand" id="champName"></h2></div><p id="champSub"></p><div class="row"><button class="gold big" id="bChampClose" data-tx="comum.fechar"></button><button class="big" id="bChampDeNovo" data-tx="torneio.festejar"></button></div><div class="bulbs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
 <canvas id="confetti" class="hidden"></canvas>
 <div id="ask" class="modal hidden"><div class="box small"><p id="askT"></p><div class="row"><button class="ghost" id="askN" data-tx="comum.cancelar"></button><button class="gold" id="askY"></button></div></div></div>
 <div id="kb" class="modal hidden"><div class="box"><div id="kbL"></div><div id="kbT"></div><div id="kbKnown"></div><div id="kbK"></div></div></div>

@@ -142,7 +142,7 @@ function renderSide() {
     side = $("#side"),
     X = TX.torneio;
   if (T.camp != null) {
-    side.innerHTML = `<div class="phase">${X.encerrado}</div><div class="campeao">👑<b style="${letra(pname(T.camp), 38, 380)}">${esc(pname(T.camp))}</b></div><p class="muted">${X.vice(esc(pname(F.vice(T))))}</p><button class="gold big" id="bShowChamp">${X.festejar}</button><button id="bOutro">${TX.comum.novoTorneio}</button>`;
+    side.innerHTML = `<div class="phase">${X.encerrado}</div><div class="campeao">👑<div><b class="brand" style="${letra(pname(T.camp), 38, 360)}">${esc(pname(T.camp))}</b></div></div><p class="muted">${X.vice(esc(pname(F.vice(T))))}</p><button class="gold big" id="bShowChamp">${X.festejar}</button><button id="bOutro">${TX.comum.novoTorneio}</button>`;
     $("#bShowChamp").onclick = champion;
     $("#bOutro").onclick = novo;
     return;

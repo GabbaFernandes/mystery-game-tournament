@@ -3,29 +3,29 @@
    A máquina de sorteio é um desenho: as cores dela têm nome, mas as medidas ficam junto de cada peça. */
 :root {
   /* Fundos, do mais escuro ao mais claro */
-  --fundo: #0d0a1a;
-  --fundo-brilho: #2a1858;
-  --campo: #120e26;
-  --painel: #171230;
-  --cartao: #1f1840;
-  --botao-3: #2a2158;
-  --etiqueta: #2d2560;
-  --botao-2: #3d3175;
-  --linha: #3a2f6e;
-  --linha-2: #6a58b8;
+  --fundo: #150b1c;
+  --fundo-brilho: #3a1747;
+  --campo: #1c1024;
+  --painel: #24142b;
+  --cartao: #38203f;
+  --botao-3: #43284f;
+  --etiqueta: #43284f;
+  --botao-2: #573668;
+  --linha: #4c3058;
+  --linha-2: #8a5f9e;
   /* Texto */
-  --texto: #f3efff;
-  --apagado: #a69cc9;
-  --apagado-2: #9a90c2;
+  --texto: #fff4dc;
+  --apagado: #cdb8d2;
+  --apagado-2: #b9a2c0;
   --branco: #fff;
   --preto: #000;
-  /* Destaque: o ouro é o caminho principal, o que está ligado e quem vence */
+  /* Destaque: o ouro marca o que está ligado */
   --ouro: #ffc93c;
-  --ouro-escuro: #ff9f1c;
-  --ouro-base: #a35d00;
-  --ouro-brilho: #ffc93c55;
-  --sobre-ouro: #2b1600;
+  --sobre-ouro: #2a1200;
   --sobre-ouro-2: #5c3b00;
+  /* A marca do app: título, jogo sorteado, campeão, botão principal e contorno do que está em jogo */
+  --degrade: linear-gradient(90deg, var(--ouro), var(--rosa), var(--ciano));
+  --degrade-em-pe: linear-gradient(180deg, var(--ouro), var(--rosa), var(--ciano));
   /* Abrir o jogo e confirmar */
   --verde: #3ddc84;
   --verde-claro: #58f0a0;
@@ -42,8 +42,8 @@
   --lado-b-nome: #ff8cc6;
   /* Avisos */
   --fisico-texto: #ff9cc8;
-  --botoes-fundo: #221a4a;
-  --botoes-texto: #d9d0ff;
+  --botoes-fundo: #2f1a38;
+  --botoes-texto: #eadcf0;
   --dica-fundo: #3a2a0a;
   --dica-texto: #ffd98a;
   --nota-fundo: #1d3b2a;
@@ -52,27 +52,24 @@
   --perigo-texto: #ffc9d1;
   --erro-fundo: #b3202c;
   /* Transparências */
-  --veu-leve: #0d0a1a30;
-  --veu-medio: #0d0a1ac0;
-  --veu-forte: #0d0a1ae0;
-  --cortina-leve: #05030dcc;
-  --cortina: #05030dee;
-  --cortina-forte: #05030df2;
+  --veu-forte: #150b1ce0;
+  --cortina-leve: #0c0611cc;
+  --cortina: #0c0611f2;
+  --cortina-forte: #0c0611f2;
   --cortina-janela: #000b;
   --fundo-suave: #0003;
   --claro-suave: #fff1;
   --segura: #ffffffb0;
   --logo-brilho: #fff6;
   /* Máquina de sorteio */
-  --maq-lata: #d62839;
-  --maq-lata-2: #9b1424;
+  --maq-lata: #c91f3c;
+  --maq-lata-2: #a5152f;
   --maq-lata-3: #7a0f1b;
-  --maq-lata-brilho: #ff6b7a;
-  --maq-letreiro: #fff3c4;
+  --maq-letreiro: #fff4dc;
   --maq-letreiro-brilho: #ffd24d;
   --maq-lampada: #ffe9a8;
   --maq-lampada-off: #5a3a00;
-  --maq-janela: #1a0b10;
+  --maq-janela: #150b1c;
   --maq-sombra-fita: #000a;
   --maq-bola: #ff8a8a;
   --maq-bola-2: #c1121f;
@@ -86,10 +83,11 @@
   --maq-botao-linha: #ffb3bb;
 
   /* Letras. A menor é a nota: abaixo disso não se lê do sofá */
-  --fonte: "Inter", "Segoe UI", "Noto Sans", "DejaVu Sans", system-ui, sans-serif;
-  --letra-nota: 15px;
-  --letra-corpo: 17px;
-  --letra-botao: 20px;
+  --fonte: "Barlow", "Noto Sans", "Segoe UI", system-ui, sans-serif;
+  --fonte-titulo: "Bungee", "Barlow", system-ui, sans-serif;
+  --letra-nota: 16px;
+  --letra-corpo: 19px;
+  --letra-botao: 21px;
   --letra-grande: 22px;
   --letra-titulo: 26px;
   --letra-destaque: 34px;
@@ -97,7 +95,6 @@
   --letra-cartaz: 54px;
   --letra-campeao: 64px;
   --letra-enorme: 76px;
-  --letra-coroa: 110px;
 
   /* Espaços: de 4 em 4 */
   --espaco-1: 4px;
@@ -112,6 +109,9 @@
   --canto-m: 12px;
   --canto-g: 18px;
   --canto-redondo: 999px;
+
+  /* Altura de cada capa na fita da máquina: roleta.js lê daqui */
+  --maq-capa: 330px;
 
   /* Movimentos */
   --tempo-toque: 0.08s;
@@ -133,6 +133,7 @@ body {
   background: radial-gradient(1200px 700px at 70% -10%, var(--fundo-brilho) 0%, var(--fundo) 60%) fixed;
   color: var(--texto);
   font-family: var(--fonte);
+  font-synthesis-weight: none;
   -webkit-user-select: none;
   user-select: none;
 }
@@ -161,9 +162,8 @@ button:disabled {
   padding: var(--espaco-4) var(--espaco-6);
 }
 .gold {
-  background: linear-gradient(180deg, var(--ouro), var(--ouro-escuro));
+  background: var(--degrade);
   color: var(--sobre-ouro);
-  box-shadow: 0 3px 0 var(--ouro-base);
 }
 .ghost {
   background: transparent;
@@ -183,7 +183,7 @@ h3 {
 .brand {
   font-weight: 900;
   letter-spacing: 0.5px;
-  background: linear-gradient(90deg, var(--ouro), var(--rosa), var(--ciano));
+  background: var(--degrade);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -219,9 +219,18 @@ header {
   align-items: center;
   gap: var(--espaco-4);
   padding: 0 var(--espaco-6);
-  background: var(--fundo);
+  background: var(--maq-lata);
   position: relative;
   z-index: 5;
+}
+header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: var(--degrade);
 }
 header h1 {
   font-size: var(--letra-titulo);
@@ -249,6 +258,12 @@ body.pad #bVolta {
   align-items: center;
   gap: var(--espaco-3);
   flex: 1;
+}
+#passos:not(:empty) {
+  flex: none;
+  background: var(--fundo);
+  border-radius: var(--canto-redondo);
+  padding: 0 var(--espaco-4);
 }
 #passos:empty {
   display: none;
@@ -328,28 +343,53 @@ h3 {
   display: flex;
   align-items: center;
 }
+/* a fachada da máquina: no início, com as capas, e no campeão */
+.fachada {
+  display: grid;
+  gap: var(--espaco-4);
+  padding: var(--espaco-5) var(--espaco-6) var(--espaco-6);
+  border: 6px solid transparent;
+  border-radius: 34px;
+  background:
+    linear-gradient(var(--maq-lata), var(--maq-lata)) padding-box,
+    var(--degrade) border-box;
+  text-align: center;
+}
+.fachada .bulbs {
+  justify-content: space-between;
+}
+.rolos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  padding: var(--espaco-4);
+  border-radius: var(--canto-g);
+  background: var(--maq-janela);
+}
 .vitrine {
   position: absolute;
-  right: -60px;
-  top: -90px;
-  width: 760px;
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: var(--espaco-4);
-  transform: rotate(-7deg);
+  right: 40px;
+  width: 600px;
 }
-.vitrine img {
+.vitrine > b {
+  font-size: var(--letra-destaque);
+  line-height: 1;
+}
+.rolo {
+  height: 334px;
+  overflow: hidden;
+  border-radius: var(--canto-m);
+  display: grid;
+  align-content: center;
+  gap: var(--espaco-2);
+  -webkit-mask: linear-gradient(transparent, var(--preto) 14%, var(--preto) 86%, transparent);
+}
+.rolo img {
   width: 100%;
   aspect-ratio: 2/3;
   object-fit: cover;
-  border-radius: var(--canto-m);
+  display: block;
   background: var(--cartao);
-}
-.vitrine::after {
-  content: "";
-  position: absolute;
-  inset: -80px -80px -300px -80px;
-  background: linear-gradient(90deg, var(--fundo) 4%, var(--veu-medio) 38%, var(--veu-leve) 75%);
 }
 .menu {
   position: relative;
@@ -523,8 +563,10 @@ h3 {
   stroke-linecap: round;
 }
 .fcard.on {
-  border-color: var(--ouro);
-  background: var(--cartao);
+  border-color: transparent;
+  background:
+    linear-gradient(var(--cartao), var(--cartao)) padding-box,
+    var(--degrade) border-box;
 }
 .fcard.on svg {
   stroke: var(--ouro);
@@ -890,8 +932,10 @@ body.pad .lapis {
   border-color: var(--linha-2);
 }
 .match.live {
-  border-color: var(--ouro);
-  background: var(--cartao);
+  border-color: transparent;
+  background:
+    linear-gradient(var(--cartao), var(--cartao)) padding-box,
+    var(--degrade) border-box;
 }
 .slot {
   display: flex;
@@ -1007,20 +1051,21 @@ body.pad .lapis {
   padding: var(--espaco-1) var(--espaco-2);
   min-height: 30px;
 }
-.jgrupo .match {
+.jgrupo .match:not(.live) {
   background: var(--fundo);
 }
 
 #side {
-  width: 430px;
+  width: 435px;
   flex: none;
-  background: var(--painel);
+  background: var(--maq-lata);
+  border-left: 5px solid;
+  border-image: var(--degrade-em-pe) 1;
   overflow: auto;
   padding: var(--espaco-5);
   display: flex;
   flex-direction: column;
   gap: var(--espaco-4);
-  border-radius: var(--canto-g) 0 0 0;
 }
 #side > * {
   flex: none;
@@ -1064,11 +1109,15 @@ body.pad .lapis {
   font-size: var(--letra-campeao);
   text-align: center;
 }
+.campeao div {
+  margin-top: var(--espaco-2);
+  padding: var(--espaco-3);
+  border-radius: var(--canto-m);
+  background: var(--fundo);
+}
 .campeao b {
   display: block;
   font-size: var(--letra-nome);
-  font-weight: 900;
-  color: var(--ouro);
   overflow-wrap: anywhere;
 }
 .score {
@@ -1083,7 +1132,7 @@ body.pad .lapis {
 }
 .gcard .tile {
   aspect-ratio: auto;
-  height: 112px;
+  height: 100px;
 }
 .gcard .body {
   padding: var(--espaco-4);
@@ -1177,15 +1226,14 @@ a.open {
 }
 #machine {
   position: relative;
-  width: min(1000px, 96vw);
-  padding: 22px 90px 26px 26px;
-  border-radius: 30px;
-  background: linear-gradient(180deg, var(--maq-lata) 0%, var(--maq-lata-2) 100%);
-  box-shadow:
-    0 0 0 6px var(--ouro),
-    0 0 0 12px var(--maq-lata-3),
-    0 30px 80px var(--preto),
-    inset 0 2px 0 var(--maq-lata-brilho);
+  width: min(900px, 96vw);
+  padding: 20px 84px 22px 24px;
+  border: 6px solid transparent;
+  border-radius: 34px;
+  background:
+    linear-gradient(var(--maq-lata), var(--maq-lata-2)) padding-box,
+    var(--degrade) border-box;
+  box-shadow: 0 30px 80px var(--preto);
 }
 #marquee {
   display: flex;
@@ -1236,12 +1284,11 @@ a.open {
 }
 .reel {
   flex: 1;
-  height: 230px;
+  height: calc(var(--maq-capa) + 70px);
   overflow: hidden;
   border-radius: var(--canto-m);
-  background: var(--branco);
+  background: var(--campo);
   position: relative;
-  box-shadow: inset 0 0 0 3px var(--ouro);
 }
 .reel::before,
 .reel::after {
@@ -1249,7 +1296,7 @@ a.open {
   position: absolute;
   left: 0;
   right: 0;
-  height: 40px;
+  height: 60px;
   z-index: 2;
   pointer-events: none;
 }
@@ -1265,18 +1312,20 @@ a.open {
   position: absolute;
   left: 0;
   right: 0;
-  top: 0;
+  top: 35px; /* a capa da vez fica no meio, com um pedaço das vizinhas */
   will-change: transform;
 }
 .strip .cell {
-  height: 230px;
-  padding: 10px;
+  height: var(--maq-capa);
+  padding: 6px 10px;
   background: var(--campo);
   display: flex;
   flex-direction: column;
   justify-content: center;
 }
 .strip .cell .tile {
+  flex: 1;
+  aspect-ratio: auto;
   border-radius: var(--canto-p);
 }
 .strip .cell .cn {
@@ -1291,7 +1340,7 @@ a.open {
 #lever {
   position: absolute;
   right: 18px;
-  top: 60px;
+  top: 120px;
   width: 48px;
   height: 260px;
   cursor: pointer;
@@ -1371,35 +1420,55 @@ a.open {
     transform: scale(1);
   }
 }
+/* depois do sorteio: a máquina parada à esquerda, o jogo à direita */
+#slotOv.deu {
+  grid-template-columns: 560px 1fr;
+  gap: 44px;
+  padding: 0 48px 38px;
+}
+.deu #machine {
+  width: 560px;
+  padding: 20px;
+}
+.deu #lever,
+.deu #slotCtl,
+.deu #jackpot {
+  display: none;
+}
+.deu .reel .tile img {
+  object-fit: cover;
+}
 #reveal {
-  width: min(980px, 96vw);
-  max-height: 94vh;
+  width: 100%;
+  max-height: 88vh;
   overflow: auto;
-  display: grid;
-  grid-template-columns: 420px 1fr;
-  gap: 0;
-  background: var(--painel);
-  border: 3px solid var(--ouro);
-  border-radius: var(--canto-g);
-  box-shadow: 0 0 60px var(--ouro-brilho);
-}
-#reveal .tile {
-  height: 100%;
-  aspect-ratio: auto;
-  min-height: 315px;
-}
-#reveal .body {
-  padding: var(--espaco-6);
+  padding: 12px; /* espaço para o contorno do cursor */
 }
 #reveal h2 {
+  font-size: var(--letra-cartaz);
+  line-height: 1.02;
+  overflow-wrap: anywhere;
+  background: var(--degrade);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+#reveal h2.longo {
   font-size: var(--letra-destaque);
 }
+.strip .phys .pn {
+  display: none; /* o nome já vem embaixo da capa */
+}
 #reveal .sub {
-  color: var(--ouro);
   font-weight: 800;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  font-size: var(--letra-nota);
+  font-size: var(--letra-grande);
+  margin-bottom: var(--espaco-2);
+}
+#reveal .rules {
+  font-size: var(--letra-grande);
+}
+#reveal .row {
+  margin-top: var(--espaco-6);
 }
 
 /* ---------- modals ---------- */
@@ -1454,14 +1523,43 @@ ol li {
   pointer-events: none;
 }
 #champ .in {
-  text-align: center;
+  width: 840px;
   pointer-events: auto;
 }
-#champ .crown {
-  font-size: var(--letra-coroa);
+#champ .phase {
+  color: var(--texto);
+  font-size: var(--letra-grande);
+}
+#champ .coroa {
+  display: grid;
+  place-items: center;
+  height: 170px;
+  border-radius: var(--canto-m);
+  background: var(--texto);
+}
+#champ .coroa svg {
+  width: 150px;
+  fill: var(--ouro);
+  stroke: var(--sobre-ouro);
+  stroke-width: 5;
+  stroke-linejoin: round;
 }
 #champ h2 {
-  font-size: var(--letra-campeao);
+  grid-column: 1/-1;
+  line-height: 1.05;
+  padding: var(--espaco-3) 0;
+  overflow-wrap: anywhere;
+}
+#champSub {
+  margin: 0;
+  color: var(--texto);
+  font-weight: 700;
+}
+#champ .row {
+  justify-content: center;
+}
+#champ .row button {
+  flex: none;
 }
 .pads {
   display: grid;
@@ -1727,17 +1825,6 @@ body.pad {
 .pitem {
   font-size: var(--letra-corpo);
 }
-#champ .in {
-  background: none;
-}
-#champ h2 {
-  padding-bottom: var(--espaco-3);
-  margin-bottom: var(--espaco-2);
-}
-#champSub {
-  font-size: var(--letra-corpo);
-  margin-bottom: var(--espaco-6);
-}
 .passo:disabled {
   opacity: 0.4;
 }
@@ -1749,7 +1836,7 @@ body.pad {
   gap: var(--espaco-3);
   position: sticky;
   bottom: -20px;
-  background: var(--painel);
+  background: var(--maq-lata);
   padding: var(--espaco-3) 0 var(--espaco-5);
   margin-bottom: -20px;
   z-index: 2;
@@ -1785,6 +1872,17 @@ body.pad {
   font-variant-numeric: tabular-nums;
   background: var(--botao-2);
 }
+/* sobre o vermelho, só o creme se lê */
+#side .phase,
+#side > .muted,
+#side .pool,
+#side .vs .x,
+#side .ghost {
+  color: var(--texto);
+}
+#side .ghost {
+  border-color: var(--maq-botao-linha);
+}
 /* painel da partida: apertado de propósito, para regras, botões e dica caberem sem rolar */
 #side {
   gap: var(--espaco-2);
@@ -1793,10 +1891,15 @@ body.pad {
 #side .vs .p {
   padding: var(--espaco-2) var(--espaco-3);
 }
+#side .gcard h2 {
+  font-size: var(--letra-botao);
+  line-height: 1.1;
+}
 #side .gcard .body {
   padding: var(--espaco-2) var(--espaco-3);
 }
 #side .rules {
+  line-height: 1.3;
   margin-top: var(--espaco-2);
 }
 #side .rules li {
@@ -1857,4 +1960,29 @@ body.pad {
 .credito {
   font-size: var(--letra-nota);
   margin: var(--espaco-3) 0 0;
+}
+
+/* letra de letreiro: títulos, nomes na partida e botões que decidem */
+.brand,
+.gold,
+header h1,
+.mbtn b,
+.vitrine > b,
+.fcard b,
+.vs .p,
+.wbtn,
+a.open,
+.phase.q,
+.campeao b,
+.grupo h3,
+.gcard h2,
+.modal h2,
+#reveal h2,
+#marquee .t,
+#jackpot {
+  font-family: var(--fonte-titulo);
+  letter-spacing: 0;
+}
+.mbtn small {
+  font-family: var(--fonte);
 }

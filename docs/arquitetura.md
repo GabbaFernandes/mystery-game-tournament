@@ -50,6 +50,8 @@ Um arquivo por idioma; por enquanto, só `pt-BR.js`. Ele é o primeiro a carrega
 
 Cores, letras, espaços, cantos e movimentos têm nome, no primeiro bloco do `style.css`. Mudou ali, mudou no app inteiro; no código, `estilo("ouro")` lê o valor. O teste `estilo` acusa cor, letra ou tempo escrito fora dali e nome que não existe.
 
+O degradê (`--degrade`) é a marca do app: título, jogo sorteado, campeão, botão principal e contorno do que está em jogo. As letras vêm em `src/tela/fontes/`, com as licenças; `--fonte-titulo` é a de letreiro, só em maiúsculas.
+
 A máquina de sorteio é um desenho: as cores dela têm nome (`--maq-...`), mas as medidas ficam em cada peça.
 
 ## Estado

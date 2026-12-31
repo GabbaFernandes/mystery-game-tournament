@@ -108,7 +108,7 @@ const pname = x => (x == null || x < 0 ? null : S.players[x]);
 // Tamanho de letra em que a maior palavra do nome cabe na largura, para não quebrar no meio.
 const letra = (nome, max, largura) => {
   const maior = Math.max(...nome.split(/\s+/).map(p => p.length), 1);
-  return `font-size:${Math.max(15, Math.min(max, Math.floor(largura / (maior * 0.68))))}px`;
+  return `font-size:${Math.max(15, Math.min(max, Math.floor(largura / (maior * 0.76))))}px`;
 };
 // Valor de um nome do começo do style.css: estilo("ouro") = "#ffc93c".
 const estilo = nome =>
@@ -122,7 +122,7 @@ let infoMsg = ""; // andamento da busca na internet, mostrado no início e em Me
 const titulo = g =>
   g.logo
     ? `<h2><img class="logo" src="${esc(g.logo)}" alt="${esc(g.nome)}"></h2>`
-    : `<h2>${esc(g.nome)}</h2>`;
+    : `<h2 class="${g.nome.length > 24 ? "longo" : ""}">${esc(g.nome)}</h2>`;
 // Mistura a cor com o fundo, para o nome em branco ser legível sobre qualquer uma da paleta.
 function escura(cor) {
   const h = /^#[0-9a-f]{6}$/i.test(cor) ? cor : "#6c5ce7",

@@ -1,15 +1,15 @@
 /* Telas antes do torneio: início, jogadores e formato (com as regras). */
 
 /* ===================== início ===================== */
-// Capas sorteadas para o fundo do início; ficam as mesmas até reabrir o app.
+// Capas sorteadas para a máquina do início; ficam as mesmas até reabrir o app.
 let vitrine = null;
 function renderInicio() {
   const t = emJogo(),
     m = t && F.prox(S.T, foco),
     cap = GAMES.filter(g => g.cover);
-  if (!vitrine || vitrine.some(id => !TODOS[id]))
+  if (!vitrine?.length || vitrine.some(id => !TODOS[id]))
     vitrine = F.embaralha(cap)
-      .slice(0, 20)
+      .slice(0, 9)
       .map(g => g.id);
   const cont = t
     ? S.T.camp != null
@@ -18,8 +18,13 @@ function renderInicio() {
         ? TX.inicio.proxima(esc(pname(m.a)), esc(pname(m.b)))
         : ""
     : "";
+  // três fitas de três capas; com poucas, elas se repetem
+  const capa = i => (vitrine.length ? G[vitrine[i % vitrine.length]].cover : "icon.png"),
+    luzes = `<div class="bulbs">${"<i></i>".repeat(17)}</div>`,
+    rolo = r =>
+      `<div class="rolo">${[0, 1, 2].map(i => `<img src="${esc(capa(r + i * 3))}" alt="">`).join("")}</div>`;
   $("#inicio").innerHTML =
-    `<div class="vitrine">${vitrine.map(id => `<img src="${esc(G[id].cover)}" alt="">`).join("")}</div>
+    `<div class="vitrine fachada" aria-hidden="true">${luzes}<b>${TX.inicio.qualVaiSer}</b><div class="rolos">${[0, 1, 2].map(rolo).join("")}</div>${luzes}</div>
     <div class="menu"><h1 class="brand">Mystery Game<br>Tournament</h1>
     ${t ? `<button class="mbtn gold" id="bCont"><b>${S.T.camp != null ? TX.inicio.verResultado : TX.inicio.continuar}</b><small>${F.TIPOS[S.T.tipo].nome} · ${TX.comum.jogadores(S.players.length)}${cont ? " · " + cont : ""}</small></button>` : ""}
     ${NOVA ? `<button class="mbtn" id="bNova"><b>${TX.inicio.novaVersao(esc(NOVA.versao))}</b></button>` : ""}

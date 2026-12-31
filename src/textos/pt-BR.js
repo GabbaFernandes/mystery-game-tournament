@@ -124,6 +124,7 @@ const TX = (() => {
       verResultado: "Ver o resultado",
       continuar: "Continuar torneio",
       novaVersao: v => `⬆ Versão ${v} disponível`,
+      qualVaiSer: "Qual vai ser?",
       novoTxt: "Jogadores, formato e jogos",
       jogosLigados: n => `${jogos(n)} ligados`,
       sair: "Sair",

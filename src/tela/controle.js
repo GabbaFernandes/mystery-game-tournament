@@ -265,7 +265,7 @@ function back() {
   else if (l === "kb") kbDel();
   else if (l === "modal") q("#bMClose").click();
   else if (l === "champ") q("#bChampClose").click();
-  else if (l === "slotOv" && shown(q("#machine"))) q("#bSlotClose").click();
+  else if (l === "slotOv" && !shown(q("#reveal"))) q("#bSlotClose").click();
   else if (!l) voltar();
 }
 // Botão Start: a ação principal da tela.
