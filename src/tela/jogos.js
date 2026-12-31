@@ -1,25 +1,16 @@
 /* Tela "Meus jogos": filtros, ligar/desligar em grupo, editar, criar e listas salvas. */
-// Por que um jogo não entra na roleta.
-const NOTA = {
-  coop: "só coop",
-  nao: "sem versus local",
-  solo: "1 jogador",
-  link: "um aparelho para cada",
-  portatil: "portátil",
-  reveza: "um de cada vez",
-  duvida: "a confirmar",
-};
-const SIT = { on: "Ligados", off: "Desligados", sem: "Sem versus ou não sei", fora: "Tirados da lista" };
+// Por que um jogo não entra na roleta, e as situações em que ele pode estar.
+const { nota: NOTA, situacoes: SIT } = TX.jogos;
 // Filtros escolhidos; vazio = todos.
 const fil = { plat: [], gen: [], tipo: [], sit: [] };
 // Situação do jogo: on, off, sem (sem versus ou não sei) ou fora (tirado).
 const sitDe = g => (B.fora.includes(g.id) ? "fora" : existe(g.id) ? (B.enabled[g.id] ? "on" : "off") : "sem");
 // Cada filtro: nome, como tirar o valor do jogo e como escrever o valor.
 const CAMPOS = {
-  plat: { n: "Plataforma", de: g => g.plat, rot: x => x },
-  gen: { n: "Gênero", de: g => g.genero, rot: x => GENEROS[x] },
-  tipo: { n: "Tipo", de: g => (g.fisico ? "fis" : "dig"), rot: x => ({ fis: "Físico", dig: "Digital" })[x] },
-  sit: { n: "Situação", de: sitDe, rot: x => SIT[x] },
+  plat: { n: TX.jogos.filtros.plat, de: g => g.plat, rot: x => x },
+  gen: { n: TX.jogos.filtros.gen, de: g => g.genero, rot: x => GENEROS[x] },
+  tipo: { n: TX.jogos.filtros.tipo, de: g => (g.fisico ? "fis" : "dig"), rot: x => TX.jogos.tipos[x] },
+  sit: { n: TX.jogos.filtros.sit, de: sitDe, rot: x => SIT[x] },
 };
 const todosJogos = () => [...new Set(Object.values(TODOS))];
 // Jogos que passam nos filtros. menos = ignora um deles, para contar as opções dele.
@@ -34,7 +25,7 @@ function filtra(menos) {
   );
 }
 const ordena = l =>
-  l.sort((a, b) => a.sem - b.sem || a.nome.localeCompare(b.nome, "pt-BR", { numeric: true }));
+  l.sort((a, b) => a.sem - b.sem || a.nome.localeCompare(b.nome, TX.idioma, { numeric: true }));
 
 // Liga ou desliga jogos. A roleta do torneio acompanha sozinha: ver roleta() em app.js.
 function ligar(ids, on) {
@@ -54,35 +45,32 @@ function poeNaLista(id) {
 const visiveis = () => ordena(filtra());
 // Grade vazia: diz por quê. O que falta na Steam já aparece logo acima, no statusSteam().
 const semJogos = filtrando =>
-  filtrando
-    ? "Nenhum jogo com esses filtros."
-    : statusSteam()
-      ? "Nada aqui por enquanto. Dá para criar jogos em + Criar jogo."
-      : "Nenhum jogo com versus por enquanto. Em Situação, vejam os outros e liguem os que têm.";
+  filtrando ? TX.jogos.vazioFiltro : statusSteam() ? TX.jogos.vazioSteam : TX.jogos.vazioVersus;
 // Ao ligar ou desligar um jogo só o cartão dele muda: redesenhar milhares travaria a cada botão.
 let soEste = null;
 function renderJogos() {
   const l = visiveis(),
     cf = aConfirmar().length,
     tem = Object.values(fil).some(f => f.length),
-    tour = emJogo() && vindoDoTorneio;
+    tour = emJogo() && vindoDoTorneio,
+    X = TX.jogos;
   const resta = new Set(tour ? roleta() : []),
     sobra = new Set(tour ? naoSairam() : []);
   const chip = k => {
     const f = fil[k],
       c = CAMPOS[k];
-    return `<button class="filtro ${f.length ? "on" : ""}" data-fil="${k}"><span>${c.n}</span><b>${f.length === 0 ? (k === "sit" ? "Com versus" : "Todos") : f.length === 1 ? esc(c.rot(f[0])) : f.length + " escolhidos"}</b></button>`;
+    return `<button class="filtro ${f.length ? "on" : ""}" data-fil="${k}"><span>${c.n}</span><b>${f.length === 0 ? (k === "sit" ? X.comVersus : X.todos) : f.length === 1 ? esc(c.rot(f[0])) : X.escolhidos(f.length)}</b></button>`;
   };
   $("#barra").innerHTML =
-    `<div class="linha">${Object.keys(CAMPOS).map(chip).join("")}${tem ? `<button class="ghost" id="bLimpa">Limpar</button>` : ""}</div>
-    <div class="linha"><b class="conta">${pl(l.length, "jogo", "jogos")} · ${pl(l.filter(g => sitDe(g) === "on").length, "ligado", "ligados")}${tour ? ` · ${resta.size} na roleta` : ""}</b>
-    <button id="bLiga" ${l.length ? "" : "disabled"}>Ligar todos</button><button id="bDesliga" ${l.length ? "" : "disabled"}>Desligar todos</button>
-    <i class="sep"></i><button id="bListas">Listas</button><button id="bNovoJogo">+ Criar jogo</button>${cf ? `<button class="gold" id="bConf">Confirmar ${cf}</button>` : ""}</div>
+    `<div class="linha">${Object.keys(CAMPOS).map(chip).join("")}${tem ? `<button class="ghost" id="bLimpa">${X.limpar}</button>` : ""}</div>
+    <div class="linha"><b class="conta">${TX.comum.jogos(l.length)} · ${TX.comum.ligados(l.filter(g => sitDe(g) === "on").length)}${tour ? " · " + X.naRoleta(resta.size) : ""}</b>
+    <button id="bLiga" ${l.length ? "" : "disabled"}>${X.ligarTodos}</button><button id="bDesliga" ${l.length ? "" : "disabled"}>${X.desligarTodos}</button>
+    <i class="sep"></i><button id="bListas">${X.listas}</button><button id="bNovoJogo">${X.criarBotao}</button>${cf ? `<button class="gold" id="bConf">${X.confirmarN(cf)}</button>` : ""}</div>
     ${statusSteam() ? `<p class="muted" id="srcInfo">${esc(statusSteam())}</p>` : ""}`;
   const cartao = g => {
     const s = sitDe(g),
       saiu = tour && s === "on" && !resta.has(g.id);
-    return `<div class="gpick ${s === "on" ? "on" : ""}" data-g="${esc(g.id)}">${capa(g)}<div class="check">✓</div>${saiu ? `<div class="saiu">${sobra.has(g.id) ? "no limite" : "já saiu"}</div>` : ""}<button class="lapis" data-ed="${esc(g.id)}" tabindex="-1" aria-label="Editar">✎</button><div class="lbl">${esc(g.nome)}<small>${esc(g.plat)}${s === "sem" ? " · " + (B.nao.includes(g.id) ? "você disse que não tem" : NOTA[g.local] || "não conheço") : ""}</small></div></div>`;
+    return `<div class="gpick ${s === "on" ? "on" : ""}" data-g="${esc(g.id)}">${capa(g)}<div class="check">✓</div>${saiu ? `<div class="saiu">${sobra.has(g.id) ? X.noLimite : X.jaSaiu}</div>` : ""}<button class="lapis" data-ed="${esc(g.id)}" tabindex="-1" aria-label="${TX.comum.editar}">✎</button><div class="lbl">${esc(g.nome)}<small>${esc(g.plat)}${s === "sem" ? " · " + (B.nao.includes(g.id) ? X.disseQueNao : NOTA[g.local] || X.naoConheco) : ""}</small></div></div>`;
   };
   const grade = $("#gameGrid"),
     velho = soEste && !tour && !fil.sit.length && grade.childElementCount === l.length;
@@ -103,31 +91,24 @@ function renderJogos() {
   em("#bLiga", async () => {
     const v = l.filter(g => sitDe(g) !== "on"),
       sem = v.filter(g => ["sem", "fora"].includes(sitDe(g))).length;
-    if (!v.length) return flash("Já estão todos ligados");
-    if (
-      sem &&
-      !(await ask(
-        `${pl(sem, "destes jogos não tem", "destes jogos não têm")} versus confirmado ou foi tirado da lista. Ligar mesmo assim?`,
-        "Ligar",
-      ))
-    )
-      return;
+    if (!v.length) return flash(X.jaLigados);
+    if (sem && !(await ask(X.ligarPergunta(sem), X.ligar))) return;
     ligar(
       v.map(g => g.id),
       true,
     );
     render();
-    flash(`${pl(v.length, "jogo ligado", "jogos ligados")} ✔`);
+    flash(X.ligou(v.length));
   });
   em("#bDesliga", () => {
     const v = l.filter(g => sitDe(g) === "on");
-    if (!v.length) return flash("Já estão todos desligados");
+    if (!v.length) return flash(X.jaDesligados);
     ligar(
       v.map(g => g.id),
       false,
     );
     render();
-    flash(pl(v.length, "jogo desligado", "jogos desligados"));
+    flash(X.desligou(v.length));
   });
   em("#bListas", telaListas);
   em("#bNovoJogo", () => telaEditar(null));
@@ -166,10 +147,12 @@ function telaFiltro(k) {
   base.forEach(g => (n[c.de(g)] = (n[c.de(g)] || 0) + 1));
   fil[k].forEach(x => (n[x] = n[x] || 0));
   const ord =
-    k === "sit" ? Object.keys(SIT) : Object.keys(n).sort((a, b) => c.rot(a).localeCompare(c.rot(b), "pt-BR"));
+    k === "sit"
+      ? Object.keys(SIT)
+      : Object.keys(n).sort((a, b) => c.rot(a).localeCompare(c.rot(b), TX.idioma));
   modal(
-    `<h2>${c.n}</h2><p class="muted">Dá para escolher mais de um.</p><div class="escolhas">${ord.map(x => `<button class="esc ${fil[k].includes(x) ? "on" : ""}" data-fx="${esc(x)}">${esc(c.rot(x))}<small>${n[x] || 0}</small></button>`).join("")}</div>`,
-    "Pronto",
+    `<h2>${c.n}</h2><p class="muted">${TX.jogos.maisDeUm}</p><div class="escolhas">${ord.map(x => `<button class="esc ${fil[k].includes(x) ? "on" : ""}" data-fx="${esc(x)}">${esc(c.rot(x))}<small>${n[x] || 0}</small></button>`).join("")}</div>`,
+    TX.comum.pronto,
   );
   $("#modalBox")
     .querySelectorAll("[data-fx]")
@@ -199,6 +182,7 @@ const EMOJIS = [..."🎲🃏🎯🏓🎳🥊💪✋✊👀😐🤣🧠🧱🪀�
   ];
 // Edita um jogo, ou cria um quando id é null. Dos jogos da Steam só se guarda a diferença (B.edit).
 function telaEditar(id) {
+  const X = TX.jogos;
   const g = id ? TODOS[id] : null,
     man = !g || B.manual.some(x => x.id === id),
     orig = g && (man ? B.manual.find(x => x.id === id) : ORIG[g.id]);
@@ -218,17 +202,17 @@ function telaEditar(id) {
   const desenha = () => {
     const fora = g && B.fora.includes(g.id);
     modal(
-      `<h2>${g ? "Editar jogo" : "Criar jogo"}</h2><div class="edita"><div>${capa({ ...g, ...d })}${man || g?.emoji ? `<button data-e="icone">Trocar ícone e cor</button>` : ""}<p class="muted">${esc(g ? g.plat : "Jogo físico")}</p></div><div class="campos">
-      ${campo("Nome", d.nome, "nome", "Escreva o nome")}${campo("Gênero", GENEROS[d.genero], "genero", "")}
-      ${d.regras.map((r, i) => campo(`Regra ${i + 1}`, r, "r" + i, "")).join("")}${d.regras.length < 5 ? campo(d.regras.length ? "Outra regra" : "Regras", "", "r" + d.regras.length, "Escreva uma regra") : ""}
-      ${campo("Dica", d.dica, "dica", "Opcional")}${g?.steam ? campo("Botões", d.ctl, "ctl", "O que cada botão faz") : ""}
-      <div class="linha">${g && B.edit[g.id] && !man ? `<button data-e="original">Voltar ao original</button>` : ""}${g ? (fora ? `<button data-e="devolve">Devolver à lista</button>` : `<button data-e="tira">Tirar da lista</button>`) : ""}${g && man ? `<button class="perigo" data-e="apaga">Apagar de vez</button>` : ""}</div>
+      `<h2>${g ? X.editar : X.criar}</h2><div class="edita"><div>${capa({ ...g, ...d })}${man || g?.emoji ? `<button data-e="icone">${X.trocarIcone}</button>` : ""}<p class="muted">${esc(g ? g.plat : TX.comum.jogoFisico)}</p></div><div class="campos">
+      ${campo(X.nome, d.nome, "nome", X.nomeVazio)}${campo(X.genero, GENEROS[d.genero], "genero", "")}
+      ${d.regras.map((r, i) => campo(X.regra(i + 1), r, "r" + i, "")).join("")}${d.regras.length < 5 ? campo(d.regras.length ? X.outraRegra : X.regras, "", "r" + d.regras.length, X.regraVazia) : ""}
+      ${campo(X.dica, d.dica, "dica", X.dicaVazia)}${g?.steam ? campo(X.botoes, d.ctl, "ctl", X.botoesVazio) : ""}
+      <div class="linha">${g && B.edit[g.id] && !man ? `<button data-e="original">${X.original}</button>` : ""}${g ? (fora ? `<button data-e="devolve">${X.devolver}</button>` : `<button data-e="tira">${X.tirarDaLista}</button>`) : ""}${g && man ? `<button class="perigo" data-e="apaga">${X.apagarDeVez}</button>` : ""}</div>
       </div></div>`,
-      "Cancelar",
+      TX.comum.cancelar,
     );
     $("#modalBox .rodape").insertAdjacentHTML(
       "beforeend",
-      `<button class="gold" id="bSalva" ${d.nome.trim() ? "" : "disabled"}>Salvar</button>`,
+      `<button class="gold" id="bSalva" ${d.nome.trim() ? "" : "disabled"}>${X.salvar}</button>`,
     );
     $("#bSalva").onclick = salva;
     $("#modalBox")
@@ -254,23 +238,23 @@ function telaEditar(id) {
   };
   async function acao(k) {
     if (k === "nome")
-      texto("Nome do jogo", d.nome, 50, v => {
+      texto(X.nomeDoJogo, d.nome, 50, v => {
         if (v) d.nome = v;
       });
-    else if (k === "dica") texto("Dica", d.dica, 140, v => (d.dica = v));
-    else if (k === "ctl") texto("Botões do jogo", d.ctl, 140, v => (d.ctl = v));
+    else if (k === "dica") texto(X.dica, d.dica, 140, v => (d.dica = v));
+    else if (k === "ctl") texto(X.botoesDoJogo, d.ctl, 140, v => (d.ctl = v));
     else if (/^r\d/.test(k)) {
       const i = +k.slice(1);
-      texto(`Regra ${i + 1} (vazia apaga)`, d.regras[i] || "", 140, v => {
+      texto(X.regraTeclado(i + 1), d.regras[i] || "", 140, v => {
         if (v) d.regras[i] = v;
         else d.regras.splice(i, 1);
       });
     } else if (k === "genero") {
       modal(
-        `<h2>Gênero</h2><div class="escolhas">${Object.entries(GENEROS)
+        `<h2>${X.genero}</h2><div class="escolhas">${Object.entries(GENEROS)
           .map(([x, n]) => `<button class="esc ${d.genero === x ? "on" : ""}" data-fx="${x}">${n}</button>`)
           .join("")}</div>`,
-        "Voltar",
+        TX.comum.voltar,
       );
       $("#bMClose").onclick = desenha;
       $("#modalBox")
@@ -289,27 +273,27 @@ function telaEditar(id) {
     } else if (k === "icone") icones();
     else if (k === "original") {
       delete B.edit[g.id];
-      fecha("Voltou ao original ✔");
+      fecha(X.voltouOriginal);
     } else if (k === "tira") {
       B.fora.push(g.id);
-      fecha("Tirado da lista. Está em Situação › Tirados da lista.");
+      fecha(X.tirado);
     } else if (k === "devolve") {
       B.fora = B.fora.filter(x => x !== g.id);
-      fecha("De volta à lista ✔");
+      fecha(X.devolvido);
     } else if (k === "apaga") {
-      if (!(await ask(`Apagar "${g.nome}" de vez?`, "Apagar"))) return;
+      if (!(await ask(X.apagarPergunta(g.nome), TX.comum.apagar))) return;
       B.nomes[g.id] = g.nome;
       B.manual = B.manual.filter(x => x.id !== g.id);
       B.fora = B.fora.filter(x => x !== g.id);
       B.listas.forEach(l => (l.ids = l.ids.filter(x => x !== g.id)));
       delete B.enabled[g.id];
-      fecha("Jogo apagado");
+      fecha(X.apagado);
     }
   }
   function icones() {
     modal(
-      `<h2>Ícone e cor</h2><div class="icones">${EMOJIS.map(x => `<button data-fx="${x}" class="${d.emoji === x ? "on" : ""}">${x}</button>`).join("")}</div><div class="icones cores">${CORES.map(x => `<button data-cor="${x}" class="${d.cor === x ? "on" : ""}" style="background:${x}" aria-label="Cor ${x}"></button>`).join("")}</div>`,
-      "Pronto",
+      `<h2>${X.iconeECor}</h2><div class="icones">${EMOJIS.map(x => `<button data-fx="${x}" class="${d.emoji === x ? "on" : ""}">${x}</button>`).join("")}</div><div class="icones cores">${CORES.map(x => `<button data-cor="${x}" class="${d.cor === x ? "on" : ""}" style="background:${x}" aria-label="${X.cor(x)}"></button>`).join("")}</div>`,
+      TX.comum.pronto,
     );
     $("#bMClose").onclick = desenha;
     $("#modalBox")
@@ -335,12 +319,12 @@ function telaEditar(id) {
     const limpo = {
       nome: d.nome.trim(),
       genero: d.genero,
-      regras: d.regras.length ? d.regras : ["Combinem as regras antes de começar."],
+      regras: d.regras.length ? d.regras : [TX.comum.combinem],
       dica: d.dica,
       ctl: d.ctl,
     };
     if (man) {
-      const x = { ...limpo, emoji: d.emoji, cor: d.cor, plat: "Jogo físico" };
+      const x = { ...limpo, emoji: d.emoji, cor: d.cor, plat: TX.comum.jogoFisico };
       if (g) Object.assign(orig, x);
       else {
         const novoId = "m" + Date.now().toString(36);
@@ -364,7 +348,7 @@ function telaEditar(id) {
       if (Object.keys(e).length) B.edit[g.id] = e;
       else delete B.edit[g.id];
     }
-    fecha(g ? "Salvo ✔" : `${limpo.nome} criado e ligado ✔`);
+    fecha(g ? X.salvo : X.criado(limpo.nome));
   }
   desenha();
 }
@@ -372,12 +356,13 @@ function telaEditar(id) {
 /* ---------- listas salvas ---------- */
 // Guardar e usar seleções de jogos.
 function telaListas() {
-  modal(`<h2>Listas</h2><p class="muted">Guarde a seleção de agora com um nome e volte a ela quando quiser.</p>
-    <div class="pads">${B.listas.map((l, i) => `<div class="pasta"><div><b>${esc(l.nome)}</b><small>${pl(l.ids.filter(id => TODOS[id]).length, "jogo", "jogos")}</small></div><button class="green" data-ls="${i}">Usar</button><button data-la="${i}">Apagar</button></div>`).join("") || `<div class="pasta">Nenhuma lista ainda.</div>`}</div>
-    <div class="linha" style="margin-top:14px"><button class="gold" id="bSalvaLista">Salvar a seleção atual (${ligados().length})</button></div>`);
+  const X = TX.jogos;
+  modal(`<h2>${X.listas}</h2><p class="muted">${X.listasTxt}</p>
+    <div class="pads">${B.listas.map((l, i) => `<div class="pasta"><div><b>${esc(l.nome)}</b><small>${TX.comum.jogos(l.ids.filter(id => TODOS[id]).length)}</small></div><button class="green" data-ls="${i}">${X.usar}</button><button data-la="${i}">${TX.comum.apagar}</button></div>`).join("") || `<div class="pasta">${X.semListas}</div>`}</div>
+    <div class="linha" style="margin-top:14px"><button class="gold" id="bSalvaLista">${X.salvarSelecao(ligados().length)}</button></div>`);
   $("#bSalvaLista").onclick = () =>
     openKb({
-      rotulo: "Nome da lista",
+      rotulo: X.nomeDaLista,
       max: 24,
       ok: v => {
         v = v.trim();
@@ -388,7 +373,7 @@ function telaListas() {
         else B.listas.push({ nome: v, ids });
         save();
         telaListas();
-        flash(`Lista "${v}" salva ✔`);
+        flash(X.listaSalva(v));
       },
     });
   const b = $("#modalBox");
@@ -406,14 +391,14 @@ function telaListas() {
         indexa();
         save();
         fechaModal();
-        flash(`Lista "${l.nome}" ligada ✔`);
+        flash(X.listaLigada(l.nome));
       }),
   );
   b.querySelectorAll("[data-la]").forEach(
     e =>
       (e.onclick = async () => {
         const i = +e.dataset.la;
-        if (await ask(`Apagar a lista "${B.listas[i].nome}"? Os jogos continuam.`, "Apagar")) {
+        if (await ask(X.apagarLista(B.listas[i].nome), TX.comum.apagar)) {
           B.listas.splice(i, 1);
           save();
           telaListas();
@@ -431,9 +416,10 @@ function aConfirmar() {
 }
 // Pergunta um a um se tem versus.
 function telaConf(foco = 0) {
-  const list = aConfirmar();
-  modal(`<h2>Tem versus para 2?</h2><p class="muted">${list.length ? "Destes eu não tenho certeza. Se tiver, entra na roleta. A resposta fica guardada." : "Tudo confirmado ✔"}</p>
-    <div class="pads">${list.map(g => `<div class="pasta jogo"><img src="${esc(g.cover || "icon.png")}" loading="lazy" alt=""><div><b>${esc(g.nome)}</b><small>${esc(g.plat)} · ${esc(g.motivo || "Não conheço este jogo.")}</small></div><button class="green" data-sim="${g.id}">Tem</button><button data-nao="${g.id}">Não tem</button></div>`).join("")}</div>`);
+  const list = aConfirmar(),
+    X = TX.jogos;
+  modal(`<h2>${X.temVersus}</h2><p class="muted">${list.length ? X.temVersusTxt : X.tudoConfirmado}</p>
+    <div class="pads">${list.map(g => `<div class="pasta jogo"><img src="${esc(g.cover || "icon.png")}" loading="lazy" alt=""><div><b>${esc(g.nome)}</b><small>${esc(g.plat)} · ${esc(g.motivo || X.naoConhecoEste)}</small></div><button class="green" data-sim="${g.id}">${X.tem}</button><button data-nao="${g.id}">${X.naoTem}</button></div>`).join("")}</div>`);
   const b = $("#modalBox"),
     bs = [...b.querySelectorAll("[data-sim]")];
   const resp = (id, sim) => {
@@ -454,17 +440,16 @@ function telaConf(foco = 0) {
 mgt.onInfo(m => {
   // está acompanhando na janela de download? Se fechou, só avisa embaixo
   const vendo = m.oque !== "loja" && $("#prog") && shown($("#modal"));
-  if (m.fase === "baixando") infoMsg = `Buscando informações dos jogos… ${m.p}%`;
-  else if (m.fase === "lendo") infoMsg = "Organizando as informações dos jogos…";
+  if (m.fase === "baixando") infoMsg = TX.situacao.buscando(m.p);
+  else if (m.fase === "lendo") infoMsg = TX.situacao.organizando;
   else {
     const antes = new Set(GAMES.map(g => g.id));
     infoMsg = "";
     STEAM = mgt.scan();
     indexa();
     const n = GAMES.filter(g => !antes.has(g.id)).length;
-    if (m.erro)
-      infoMsg = STEAM.info.quando ? "" : "Falta baixar as informações dos jogos. " + porQueNaoBaixou(m.erro);
-    else if (n && !vendo) flash(`${pl(n, "jogo novo", "jogos novos")} na roleta ✔`);
+    if (m.erro) infoMsg = STEAM.info.quando ? "" : TX.situacao.naoBaixou(porQueNaoBaixou(m.erro));
+    else if (n && !vendo) flash(TX.situacao.novosNaRoleta(n));
     save();
     if (vendo) {
       render();

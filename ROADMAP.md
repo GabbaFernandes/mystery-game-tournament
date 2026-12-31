@@ -62,18 +62,18 @@ A partir daqui não entra função nova. Os itens visuais ficam nesta ordem porq
 - [ ] Ícone que se entenda pequeno, para o app, o Windows e a Steam
 - [ ] Artes do app na biblioteca da Steam: capa em pé, capa deitada, fundo e logo
 - [ ] Capa padrão melhor para jogos sem imagem e para os jogos físicos
-- [ ] Conferir se o nome já é usado por outro produto
+- [x] Conferir se o nome já é usado por outro produto. Livre como app e jogo; o nome também é usado, de forma genérica, para torneios de jogo surpresa
 - [ ] Guardar os arquivos originais e o direito de uso de cada arte e letra
 
 As capas dos jogos continuam vindo da Steam de cada pessoa.
 
 ### 0.8: tradução
-- [ ] Juntar os textos, hoje espalhados pelo código, em um arquivo por idioma
+- [x] Juntar os textos, antes espalhados pelo código, em um arquivo por idioma
 - [ ] Português, inglês e espanhol. O idioma segue o sistema e pode ser trocado em Ajustes
 - [ ] Traduzir também as regras montadas por gênero e a página do projeto
 - [ ] Revisão de cada idioma por alguém que o fale e jogue
 
-Vem depois da interface para não traduzir texto que ainda vai mudar. Na 0.6, os textos novos já nascem no arquivo separado.
+Vem depois da interface para não traduzir texto que ainda vai mudar. O arquivo de textos foi adiantado: na 0.6, os textos novos já nascem nele.
 
 **Para virar candidata:** nada visual ou de texto pendente, e todos os defeitos dos amigos respondidos.
 

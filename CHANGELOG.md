@@ -1,5 +1,9 @@
 # Mudanças
 
+## A seguir
+
+- Todos os textos do app em um arquivo só, `src/textos/pt-BR.js`, prontos para a tradução. Nada muda na tela.
+
 ## 0.5.0 (alpha)
 
 - O app se atualiza sozinho: ao abrir, procura versão nova e pergunta se quer instalar. Vale para o AppImage e para o instalador de Windows. Dá para desligar em Ajustes › Versão.

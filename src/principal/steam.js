@@ -7,6 +7,7 @@ const { pathToFileURL } = require("url"),
   { execFileSync } = require("child_process");
 const { decide, dados, norm, genero, GEN_STEAM } = require("./internet.js");
 const { vdf, bin } = require("./vdf.js");
+const TX = require("../textos/pt-BR.js");
 // Textos e correções por jogo não vêm com o app. Se a pessoa tiver um pacote.json na pasta de dados, o main.js passa aqui.
 let PACOTE = { jogos: [], correcoes: [] };
 const txt = f => {
@@ -373,7 +374,7 @@ function jogoDaLoja(id, nome, c, raizes) {
         .map(x => GEN_STEAM[x])
         .find(Boolean),
     steam: String(id),
-    nome: String(c?.name || nome || "Jogo " + id),
+    nome: String(c?.name || nome || TX.jogos.semNome(id)),
     capa: acha(),
     logo: acha([/^logo\.png$/]),
     sis: null,
@@ -414,7 +415,7 @@ function doPacote(jogos, usados) {
     const { id, nome, genero, regras, dica } = k;
     if (k.fisico) {
       const { emoji, cor } = k;
-      l.push({ id, nome, genero, regras, dica, emoji, cor, plat: "Jogo físico", pacote: true });
+      l.push({ id, nome, genero, regras, dica, emoji, cor, plat: TX.comum.jogoFisico, pacote: true });
       return;
     }
     const j = jogos

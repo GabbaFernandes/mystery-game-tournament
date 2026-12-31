@@ -377,8 +377,7 @@ function frame() {
   }
   if (holdA) {
     if (!down.A || cur !== holdA.e) {
-      if (cur === holdA.e && now - holdA.t < 350 && typeof flash === "function")
-        flash("Segure A para confirmar");
+      if (cur === holdA.e && now - holdA.t < 350 && typeof flash === "function") flash(TX.rodape.segureA);
       holdA.e.style.removeProperty("--h");
       holdA = null;
     } else {
@@ -452,23 +451,21 @@ function arrows(e) {
 // Rodapé com o que cada botão faz agora.
 function hints() {
   const l = layer().id,
-    h = [["✥", "Andar"]];
+    R = TX.rodape,
+    h = [["✥", R.andar]];
   if (l === "lock") h.length = 0;
-  else if (q("#padList") && l === "modal") h.splice(0, 1, ["B ○", "Segure para sair"]);
-  else if (l === "kb") h.push(["A ✕", "Digitar"], ["B ○", "Apagar"], ["Start", "Pronto"]);
+  else if (q("#padList") && l === "modal") h.splice(0, 1, ["B ○", R.segureSair]);
+  else if (l === "kb") h.push(["A ✕", R.digitar], ["B ○", R.apagar], ["Start", R.pronto]);
   else {
     h.push([
       "A ✕",
-      cur?.dataset?.hold !== undefined
-        ? "Segure: venceu"
-        : cur?.dataset?.g
-          ? "Ligar ou desligar"
-          : "Confirmar",
+      cur?.dataset?.hold !== undefined ? R.segureVenceu : cur?.dataset?.g ? R.ligarDesligar : R.confirmar,
     ]);
-    if (!l && cur?.dataset?.g) h.push(["X □", "Editar"]);
-    if (l ? !(l === "slotOv" && shown(q("#reveal"))) : tela !== "inicio") h.push(["B ○", "Voltar"]);
-    if (!l && temAbas()) h.push(["L1 R1", tela === "tour" ? "Trocar de aba" : "Trocar de etapa"]);
-    if (!l && q("[data-start]:not(:disabled)")) h.push(["Start", tela === "jogos" ? "Começar" : "Continuar"]);
+    if (!l && cur?.dataset?.g) h.push(["X □", TX.comum.editar]);
+    if (l ? !(l === "slotOv" && shown(q("#reveal"))) : tela !== "inicio") h.push(["B ○", TX.comum.voltar]);
+    if (!l && temAbas()) h.push(["L1 R1", tela === "tour" ? R.trocarAba : R.trocarEtapa]);
+    if (!l && q("[data-start]:not(:disabled)"))
+      h.push(["Start", tela === "jogos" ? R.comecar : TX.comum.continuar]);
   }
   const t = h.map(([k, v]) => `<span><b>${k}</b>${v}</span>`).join("");
   if (q("#hints").innerHTML !== t) q("#hints").innerHTML = t;
@@ -493,24 +490,6 @@ function ask(text, yes, safe) {
 }
 
 /* ---------- teclado na tela ---------- */
-const NICKS = [
-  "Tubarão",
-  "Pé de Pano",
-  "Turbo",
-  "Capivara",
-  "Ligeirinho",
-  "Trovão",
-  "Pastel",
-  "Furacão",
-  "Bigode",
-  "Ninja",
-  "Coxinha",
-  "Foguete",
-  "Jacaré",
-  "Lasanha",
-  "Pipoca",
-  "Cometa",
-];
 let kbSetas = false; // andou pelas teclas da tela com as setas: Enter aperta a tecla em vez de concluir
 let kbV = "",
   kbO = {}; // kbO: rotulo, valor, max, sugere(), ok(v), nomes (cada palavra com maiúscula, e continua aberto para o próximo)
@@ -520,11 +499,11 @@ function openKb(o) {
   kbV = o.valor || "";
   kbSetas = false;
   q("#nameIn").blur();
-  const keys = [..."1234567890QWERTYUIOPASDFGHJKLÇZXCVBNM,.!ÁÂÃÉÊÍÓÔÕÚ?-:"];
+  const keys = [...TX.teclado.teclas];
   q("#kbL").textContent = o.rotulo;
   q("#kbK").innerHTML =
     keys.map(k => `<button data-k="${k}">${k}</button>`).join("") +
-    `<button class="${o.nomes ? "w2" : "w4"}" data-k=" ">espaço</button><button data-k="del">⌫</button>${o.nomes ? `<button class="w2" data-k="nick">🎲 Apelido</button>` : ""}<button class="w2 gold" data-k="ok">Pronto</button>`;
+    `<button class="${o.nomes ? "w2" : "w4"}" data-k=" ">${TX.teclado.espaco}</button><button data-k="del">⌫</button>${o.nomes ? `<button class="w2" data-k="nick">${TX.teclado.apelido}</button>` : ""}<button class="w2 gold" data-k="ok">${TX.comum.pronto}</button>`;
   q("#kb").classList.remove("hidden");
   kbDraw();
   if (document.body.classList.contains("pad")) setCur(q('#kbK [data-k="Q"]'));
@@ -581,7 +560,7 @@ q("#kb").onclick = e => {
   else if (k === "ok") kbOk();
   else if (k === "nick") {
     const u = new Set(S.players);
-    const f = NICKS.filter(n => !u.has(n));
+    const f = TX.teclado.apelidos.filter(n => !u.has(n));
     kbV = f[(Math.random() * f.length) | 0] || "";
     kbDraw();
   } else kbAdd(k);
@@ -614,25 +593,23 @@ q("#lockB").onclick = () => {
 };
 mgt.onGame(st => {
   if (st === "demora") {
-    if (opening && shown(q("#lock")))
-      q("#lockS").textContent =
-        "A Steam está demorando, comum com internet ruim. Se ela perguntar algo, respondam lá. Para voltar, segure B.";
+    if (opening && shown(q("#lock"))) q("#lockS").textContent = TX.trava.demora;
   } else if (st === "aberto") {
-    lock("Jogo aberto", "O controle está travado aqui até vocês fecharem o jogo.");
+    lock(TX.trava.aberto, TX.trava.abertoTxt);
     if (emJogo()) comecaTempo(atual());
   } else {
     unlock();
     if (st === "fechou" && layer() === document.body && q("[data-w]")) setCur(q("[data-w]"));
-    flash(st === "fechou" ? "E aí, quem venceu?" : "A Steam não abriu o jogo. Tentem de novo.");
+    flash(st === "fechou" ? TX.trava.quemVenceu : TX.trava.naoAbriu);
   }
 });
 document.addEventListener("click", async e => {
   const a = e.target.closest?.('a[href^="steam://"]');
   if (!a) return;
   e.preventDefault();
-  lock("Abrindo na Steam…", "Pode demorar alguns segundos. Não abriu? Segure B para voltar.", true);
+  lock(TX.trava.abrindo, TX.trava.abrindoTxt, true);
   if (!(await mgt.launch(a.href.split("/").pop()))) {
     unlock();
-    flash("Não consegui chamar a Steam");
+    flash(TX.trava.naoChamou);
   }
 });

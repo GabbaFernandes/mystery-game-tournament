@@ -13,19 +13,19 @@ function renderInicio() {
       .map(g => g.id);
   const cont = t
     ? S.T.camp != null
-      ? `👑 ${esc(pname(S.T.camp))} venceu`
+      ? TX.inicio.venceu(esc(pname(S.T.camp)))
       : m
-        ? `Próxima: ${esc(pname(m.a))} × ${esc(pname(m.b))}`
+        ? TX.inicio.proxima(esc(pname(m.a)), esc(pname(m.b)))
         : ""
     : "";
   $("#inicio").innerHTML =
     `<div class="vitrine">${vitrine.map(id => `<img src="${esc(G[id].cover)}" alt="">`).join("")}</div>
     <div class="menu"><h1 class="brand">Mystery Game<br>Tournament</h1>
-    ${t ? `<button class="mbtn gold" id="bCont"><b>${S.T.camp != null ? "Ver o resultado" : "Continuar torneio"}</b><small>${F.TIPOS[S.T.tipo].nome} · ${pl(S.players.length, "jogador", "jogadores")}${cont ? " · " + cont : ""}</small></button>` : ""}
-    ${NOVA ? `<button class="mbtn" id="bNova"><b>⬆ Versão ${esc(NOVA.versao)} disponível</b></button>` : ""}
-    <button class="mbtn ${t ? "" : "gold"}" id="bNew"><b>Novo torneio</b><small>Jogadores, formato e jogos</small></button>
-    <button class="mbtn" id="bJogos"><b>Meus jogos</b><small>${pl(ligados().length, "jogo", "jogos")} ligados</small></button>
-    <div class="row"><button class="mbtn" id="bAjustes"><b>Ajustes</b></button><button class="mbtn" id="bQuit"><b>Sair</b></button></div>
+    ${t ? `<button class="mbtn gold" id="bCont"><b>${S.T.camp != null ? TX.inicio.verResultado : TX.inicio.continuar}</b><small>${F.TIPOS[S.T.tipo].nome} · ${TX.comum.jogadores(S.players.length)}${cont ? " · " + cont : ""}</small></button>` : ""}
+    ${NOVA ? `<button class="mbtn" id="bNova"><b>${TX.inicio.novaVersao(esc(NOVA.versao))}</b></button>` : ""}
+    <button class="mbtn ${t ? "" : "gold"}" id="bNew"><b>${TX.comum.novoTorneio}</b><small>${TX.inicio.novoTxt}</small></button>
+    <button class="mbtn" id="bJogos"><b>${TX.topo.meusJogos}</b><small>${TX.inicio.jogosLigados(ligados().length)}</small></button>
+    <div class="row"><button class="mbtn" id="bAjustes"><b>${TX.topo.ajustes}</b></button><button class="mbtn" id="bQuit"><b>${TX.inicio.sair}</b></button></div>
     <p class="muted" id="srcInfo">${esc(statusSteam())}</p></div>`;
   if (t) $("#bCont").onclick = () => irPara("tour");
   $("#bNew").onclick = novo;
@@ -36,30 +36,22 @@ function renderInicio() {
   };
   $("#bAjustes").onclick = () => irPara("ajustes");
   $("#bQuit").onclick = async () => {
-    if (await ask("Sair do Mystery Game Tournament? O torneio fica salvo.", "Sair")) mgt.quit();
+    if (await ask(TX.inicio.sairPergunta, TX.inicio.sair)) mgt.quit();
   };
 }
 // Problema ou andamento a mostrar sobre a Steam e a internet ("" = tudo certo).
 function statusSteam() {
   if (infoMsg) return infoMsg;
-  if (STEAM.erro) return "Não consegui ler a Steam: " + STEAM.erro;
-  if (!STEAM.pastas.some(p => p.tipo))
-    return "Não achei a Steam neste PC. Aponte a pasta dela em Ajustes › Biblioteca.";
-  if (!STEAM.ids.length)
-    return "A Steam está aqui, mas não achei jogos instalados nem atalhos. Instale um e leia de novo em Ajustes › Biblioteca.";
-  if (!STEAM.info?.quando) return "Falta baixar as informações dos jogos: Ajustes › Biblioteca.";
-  return STEAM.info.velha
-    ? "As informações dos jogos são antigas: baixe de novo em Ajustes › Biblioteca."
-    : "";
+  if (STEAM.erro) return TX.situacao.naoLeu(STEAM.erro);
+  if (!STEAM.pastas.some(p => p.tipo)) return TX.situacao.semSteam;
+  if (!STEAM.ids.length) return TX.situacao.semJogos;
+  if (!STEAM.info?.quando) return TX.situacao.semInfo;
+  return STEAM.info.velha ? TX.situacao.infoVelha : "";
 }
 // Começa a montar outro torneio. O anterior fica guardado em ANT até "Começar torneio".
 async function novo() {
   const aberto = emJogo() && S.T.camp == null;
-  if (
-    aberto &&
-    !(await ask("Montar outro torneio? O atual só é apagado quando o novo começar.", "Novo torneio"))
-  )
-    return;
+  if (aberto && !(await ask(TX.inicio.outroPergunta, TX.comum.novoTorneio))) return;
   if (emJogo()) ANT = { S: JSON.stringify(S), H };
   S = { ...fresh(), players: S.players.slice(), opts: { ...S.opts }, phase: "novo" };
   H = [];
@@ -73,11 +65,11 @@ function renderJogadores() {
   const n = S.players.length,
     inn = new Set(S.players.map(p => p.toLowerCase())),
     k = KNOWN.filter(x => !inn.has(x.toLowerCase()));
-  $("#pcount").textContent = n < 2 ? "Adicionem pelo menos 2 jogadores" : pl(n, "jogador", "jogadores");
+  $("#pcount").textContent = n < 2 ? TX.topo.faltaJogador : TX.comum.jogadores(n);
   $("#chips").innerHTML = S.players
     .map(
       (p, i) =>
-        `<div class="ficha"><i>${i + 1}</i><span>${esc(p)}</span><button data-rm="${i}" aria-label="Tirar ${esc(p)}">✕</button></div>`,
+        `<div class="ficha"><i>${i + 1}</i><span>${esc(p)}</span><button data-rm="${i}" aria-label="${TX.jogadores.tirar(esc(p))}">✕</button></div>`,
     )
     .join("");
   $("#knownT").classList.toggle("hidden", !k.length);
@@ -91,11 +83,11 @@ function poeJogador(v) {
   v = v.trim();
   if (!v) return false;
   if (S.players.some(p => p.toLowerCase() === v.toLowerCase())) {
-    flash("Esse nome já está na lista");
+    flash(TX.jogadores.repetido);
     return false;
   }
   if (S.players.length >= 32) {
-    flash("O máximo é 32 jogadores");
+    flash(TX.jogadores.maximo);
     return false;
   }
   S.players.push(v);
@@ -113,7 +105,7 @@ function addName() {
 // Teclado que continua aberto entre um nome e outro.
 function tecladoNomes() {
   openKb({
-    rotulo: "Nome do jogador",
+    rotulo: TX.jogadores.nome,
     max: 24,
     nomes: true,
     sugere: () => {
@@ -121,7 +113,7 @@ function tecladoNomes() {
       return KNOWN.filter(n => !inn.has(n.toLowerCase())).slice(0, 10);
     },
     ok: v => {
-      if (poeJogador(v)) flash(v.trim() + " entrou!");
+      if (poeJogador(v)) flash(TX.jogadores.entrou(v.trim()));
     },
   });
 }
@@ -152,7 +144,7 @@ function renderFormato() {
     su = o.formato === "suico",
     li = o.formato === "liga",
     fin = !su && !li,
-    nbo = x => (x === 1 ? "Uma partida" : "Melhor de " + x),
+    X = TX.formato,
     serie = o.bo > 1 || (fin && o.boFinal > 1),
     modo = serie || o.mode === "round" ? o.mode : "match", // as outras só existem em melhor de 3 ou 5
     rod = n >= 4 ? Math.min(F.rodadasMax(n), o.rodadas || F.rodadasPadrao(n)) : 0;
@@ -162,33 +154,31 @@ function renderFormato() {
         emSerie = o.bo > 1 || (k !== "suico" && k !== "liga" && o.boFinal > 1),
         [a, b] = ok ? F.conta(k, n, o) : [];
       const det = !ok
-        ? `A partir de ${t.min} jogadores`
-        : (a === b
-            ? pl(a, ...(emSerie ? ["confronto", "confrontos"] : ["partida", "partidas"]))
-            : `${a} ou ${b} ${emSerie ? "confrontos" : "partidas"}`) +
+        ? X.aPartirDe(t.min)
+        : X.quantas(a, b, emSerie) +
           (k === "copa"
-            ? ` · ${pl(F.numGrupos(n), "grupo", "grupos")}`
+            ? " · " + X.grupos(F.numGrupos(n))
             : k === "suico"
-              ? ` · ${rod} rodadas`
+              ? " · " + X.nRodadas(rod)
               : k === "liga"
-                ? ` · ${(n % 2 ? n : n - 1) * o.turnos} rodadas`
+                ? " · " + X.nRodadas((n % 2 ? n : n - 1) * o.turnos)
                 : "");
       return `<button class="fcard ${o.formato === k ? "on" : ""}" data-fm="${k}" ${ok ? "" : "disabled"}>${ICONE[k]}<b>${t.nome}</b><span>${t.txt}</span><em>${det}</em></button>`;
     })
     .join("")}</div>
-    <h3>Regras</h3><div class="opcoes">
-    <button class="opc" id="oBo"><span>${fin ? "Etapas normais" : "Confrontos"}</span><b>${nbo(o.bo)}</b></button>
-    ${fin ? `<button class="opc" id="oFinal"><span>Final</span><b>${nbo(o.boFinal)}</b></button>` : ""}
-    ${li ? `<button class="opc" id="oTurnos"><span>Turnos</span><b>${o.turnos === 2 ? "Turno e returno" : "Turno único"}</b></button>` : ""}
-    ${su && n >= 4 ? `<div class="opc"><span>Rodadas</span><div class="passador"><button id="oMenos" ${rod <= 2 ? "disabled" : ""}>−</button><b>${rod}</b><button id="oMais" ${rod >= F.rodadasMax(n) ? "disabled" : ""}>+</button></div></div>` : ""}
-    <button class="opc" id="oMode"><span>Sorteio</span><b>${{ round: fin ? "Um jogo por fase" : "Um jogo por rodada", conf: "O mesmo no confronto todo", perd: "Quem perdeu escolhe", match: "Um jogo por partida" }[modo]}</b></button>
-    <button class="opc" id="oRepete"><span>Jogos que já saíram</span><b>${o.repete ? "Podem repetir" : "Saem da roleta"}</b></button>
-    <button class="opc" id="oTempo"><span>Tempo por jogo</span><b>${o.tempo ? o.tempo + " minutos" : "Sem limite"}</b></button>
-    <button class="opc" id="oLim"><span>Limite por gênero</span><b>${esc(textoLimites())}</b></button>
-    <button class="opc" id="oCtl"><span>Botões do jogo</span><b>${o.ctl ? "Mostrar" : "Descubram jogando"}</b></button></div>
-    <p class="muted">${o.formato === "copa" ? "Empate no grupo: vale o confronto direto. Se três empatarem, o app marca partidas extras." : li ? "Empate em pontos: vale o saldo de jogos, depois o confronto direto. Se ainda empatar no topo, tem partida extra." : su ? "Empate no fim: conta a força dos adversários. Se ainda empatar no topo, tem partida extra." : o.formato === "dupla" ? "Se quem vem da chave dos perdedores ganhar a grande final, joga-se uma final decisiva." : "Os confrontos são sorteados. Se o número não fechar, alguns folgam na 1ª fase."}</p>
-    ${modo === "perd" ? `<p class="muted">Quem perdeu um jogo decide se repete ou sorteia outro. O jogo decisivo é sempre sorteado.</p>` : ""}
-    ${o.tempo ? `<p class="muted">O tempo conta desde que o jogo abre. O app toca um aviso faltando 1 minuto e outro no fim: quem estiver na frente vence${SOM ? "." : ". O som está desligado em Ajustes."}</p>` : ""}`;
+    <h3>${X.regras}</h3><div class="opcoes">
+    <button class="opc" id="oBo"><span>${fin ? X.etapas : X.confrontos}</span><b>${X.melhorDe(o.bo)}</b></button>
+    ${fin ? `<button class="opc" id="oFinal"><span>${X.final}</span><b>${X.melhorDe(o.boFinal)}</b></button>` : ""}
+    ${li ? `<button class="opc" id="oTurnos"><span>${X.turnos}</span><b>${o.turnos === 2 ? X.turnoReturno : X.turnoUnico}</b></button>` : ""}
+    ${su && n >= 4 ? `<div class="opc"><span>${X.rodadas}</span><div class="passador"><button id="oMenos" ${rod <= 2 ? "disabled" : ""}>−</button><b>${rod}</b><button id="oMais" ${rod >= F.rodadasMax(n) ? "disabled" : ""}>+</button></div></div>` : ""}
+    <button class="opc" id="oMode"><span>${X.sorteio}</span><b>${X.sorteios[modo !== "round" ? modo : fin ? "porFase" : "porRodada"]}</b></button>
+    <button class="opc" id="oRepete"><span>${X.jaSairam}</span><b>${o.repete ? X.repetem : X.naoRepetem}</b></button>
+    <button class="opc" id="oTempo"><span>${X.tempo}</span><b>${o.tempo ? X.minutos(o.tempo) : TX.comum.semLimite}</b></button>
+    <button class="opc" id="oLim"><span>${X.limite}</span><b>${esc(textoLimites())}</b></button>
+    <button class="opc" id="oCtl"><span>${X.botoes}</span><b>${o.ctl ? X.botoesSim : X.botoesNao}</b></button></div>
+    <p class="muted">${X.explica[o.formato]}</p>
+    ${modo === "perd" ? `<p class="muted">${X.explicaPerdeu}</p>` : ""}
+    ${o.tempo ? `<p class="muted">${X.explicaTempo(SOM)}</p>` : ""}`;
   // cada botão muda uma opção; os que não valem para o formato nem existem na tela
   const aperta = (id, muda) => {
     if ($(id))
@@ -217,22 +207,23 @@ function renderFormato() {
 // Resumo dos limites para o botão: "Puzzle 2, Luta 3" ou só a quantidade quando são muitos.
 function textoLimites() {
   const l = Object.entries(S.opts.lim);
-  if (!l.length) return "Sem limite";
-  return l.length > 2 ? l.length + " gêneros" : l.map(([k, n]) => `${GENEROS[k]} ${n}`).join(", ");
+  if (!l.length) return TX.comum.semLimite;
+  return l.length > 2 ? TX.formato.nGeneros(l.length) : l.map(([k, n]) => `${GENEROS[k]} ${n}`).join(", ");
 }
 // Janela dos limites: cada toque passa para o próximo valor.
 function telaLimites() {
   const lim = S.opts.lim,
+    X = TX.formato,
     V = [0, 1, 2, 3, 5];
   modal(
-    `<h2>Limite por gênero</h2><p class="muted">Quantas vezes cada gênero pode ser sorteado no torneio inteiro. Aperte para mudar.</p>
+    `<h2>${X.limite}</h2><p class="muted">${X.limiteTxt}</p>
     <div class="escolhas">${Object.entries(GENEROS)
       .map(([k, nome]) => {
         const tem = ligados().filter(g => g.genero === k).length;
-        return `<button class="esc ${lim[k] ? "on" : ""}" data-lg="${k}">${nome}<small>${lim[k] ? "até " + lim[k] : "sem limite"} · ${pl(tem, "ligado", "ligados")}</small></button>`;
+        return `<button class="esc ${lim[k] ? "on" : ""}" data-lg="${k}">${nome}<small>${lim[k] ? X.ate(lim[k]) : X.limiteNenhum} · ${TX.comum.ligados(tem)}</small></button>`;
       })
       .join("")}</div>`,
-    "Pronto",
+    TX.comum.pronto,
   );
   $("#modalBox")
     .querySelectorAll("[data-lg]")
@@ -270,5 +261,5 @@ function comecar() {
   abaFixa = false;
   save();
   irPara("tour");
-  flash("Sorteio feito! 🎲");
+  flash(TX.formato.sorteioFeito);
 }

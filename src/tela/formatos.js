@@ -2,6 +2,8 @@
    T={tipo,n,ops,ms:[partidas em ordem de jogo],camp}. Partida: a/b = jogador (numero), null a definir, -1 folga; w = "a"|"b";
    chave: W vencedores/unica, L perdedores, F final, G grupos, S suico, X desempate; pa/pb = de onde vem o jogador ([id,"w"|"l"]). */
 const F = (() => {
+  const X = typeof TX === "undefined" ? require("../textos/pt-BR.js") : TX, // nos testes, este arquivo roda sozinho
+    N = X.partidas;
   const embaralha = a => {
     a = a.slice();
     for (let i = a.length - 1; i > 0; i--) {
@@ -12,40 +14,16 @@ const F = (() => {
   };
   const faixa = n => [...Array(n).keys()];
   const TIPOS = {
-    elim: { nome: "Mata-mata", min: 2, txt: "Perdeu, saiu. O mais rápido." },
-    dupla: {
-      nome: "Double elimination",
-      min: 3,
-      txt: "Só sai quem perde duas vezes. Quem cai vai para a chave dos perdedores.",
-    },
-    suico: {
-      nome: "Suíço",
-      min: 4,
-      txt: "Ninguém é eliminado. A cada rodada você enfrenta alguém de campanha parecida.",
-    },
-    liga: {
-      nome: "Brasileirão",
-      min: 3,
-      txt: "Pontos corridos: todos contra todos. Cada vitória vale 3 pontos.",
-    },
-    copa: {
-      nome: "Copa do Mundo",
-      min: 6,
-      txt: "Grupos de 3 ou 4, todos contra todos. Os 2 melhores de cada vão ao mata-mata.",
-    },
+    elim: { min: 2, ...X.formatos.elim },
+    dupla: { min: 3, ...X.formatos.dupla },
+    suico: { min: 4, ...X.formatos.suico },
+    liga: { min: 3, ...X.formatos.liga },
+    copa: { min: 6, ...X.formatos.copa },
   };
   const mk = o => ({ a: null, b: null, w: null, games: [], cur: null, bo: 1, ...o });
   const pot = n => 2 ** Math.ceil(Math.log2(Math.max(2, n)));
-  const nomeFase = left =>
-    left === 1
-      ? "Final"
-      : left === 2
-        ? "Semifinal"
-        : left === 3
-          ? "Quartas de final"
-          : left === 4
-            ? "Oitavas de final"
-            : null;
+  // Nome da fase pelo que falta (1 = a última); antes das oitavas, pelo número dela.
+  const nomeFase = (faltam, n) => [N.final, N.semi, N.quartas, N.oitavas][faltam - 1] || N.fase(n);
   const get = (T, id) => T.ms.find(m => m.id === id);
   const jog = (m, l) => (l === "w" ? m[m.w] : m[m.w === "a" ? "b" : "a"]);
 
@@ -66,7 +44,7 @@ const F = (() => {
         m.chave = ch;
         m.fase = pre + (ri + 1);
         m.r = ri + 1;
-        m.nome = nomeFase(R.length - ri) || `${ri + 1}ª fase`;
+        m.nome = nomeFase(R.length - ri, ri + 1);
         m.bo = final && ri === R.length - 1 ? ops.boFinal : ops.bo;
       }),
     );
@@ -87,7 +65,7 @@ const F = (() => {
       k = W.length,
       L = [];
     W.forEach((r, i) =>
-      r.forEach(m => (m.nome = i === k - 1 && k > 1 ? "Final dos vencedores" : `Vencedores · fase ${i + 1}`)),
+      r.forEach(m => (m.nome = i === k - 1 && k > 1 ? N.finalVencedores : N.vencedores(i + 1))),
     );
     if (k > 1) {
       L.push(
@@ -111,7 +89,7 @@ const F = (() => {
             chave: "L",
             fase: "L" + (i + 1),
             r: i + 1,
-            nome: i === L.length - 1 ? "Final dos perdedores" : `Perdedores · fase ${i + 1}`,
+            nome: i === L.length - 1 ? N.finalPerdedores : N.perdedores(i + 1),
           }),
         ),
       );
@@ -126,7 +104,7 @@ const F = (() => {
       chave: "F",
       fase: "F1",
       r: 1,
-      nome: "Grande final",
+      nome: N.grandeFinal,
       bo: ops.boFinal,
       pa: [W[k - 1][0].id, "w"],
       pb: k > 1 ? [L.at(-1)[0].id, "w"] : [W[0][0].id, "l"],
@@ -178,7 +156,7 @@ const F = (() => {
           fase: "S" + (i + 1),
           r: i + 1,
           bo: ops.bo,
-          nome: `Rodada ${i + 1} de ${T.length}`,
+          nome: N.rodada(i + 1, T.length),
         }),
       ),
     );
@@ -240,7 +218,7 @@ const F = (() => {
               fase: "G" + (r + 1),
               r: r + 1,
               bo: ops.bo,
-              nome: `Grupo ${"ABCDEFGHIJKL"[gi]} · rodada ${r + 1}`,
+              nome: N.grupoRodada("ABCDEFGHIJKL"[gi], r + 1),
             }),
           ),
         ),
@@ -298,7 +276,7 @@ const F = (() => {
           g: gi,
           fase: "X1",
           r: 4,
-          nome: `Desempate do grupo ${L}`,
+          nome: N.desempateGrupo(L),
         }),
         mk({
           id: id + "-1",
@@ -309,7 +287,7 @@ const F = (() => {
           g: gi,
           fase: "X2",
           r: 5,
-          nome: `Desempate do grupo ${L}`,
+          nome: N.desempateGrupo(L),
         }),
       );
       T.extra[gi] = { vagas, ms: [id + "-0", id + "-1"], ordem: null };
@@ -423,7 +401,7 @@ const F = (() => {
           chave: "S",
           fase: "S" + r,
           r,
-          nome: `Rodada ${r} de ${T.ops.rodadas}`,
+          nome: N.rodada(r, T.ops.rodadas),
         }),
       ),
     );
@@ -463,7 +441,7 @@ const F = (() => {
         else if (f.w === "a") T.camp = f.a;
         else {
           T.ms.push(
-            mk({ id: "F2", chave: "F", fase: "F2", r: 2, nome: "Final decisiva", a: f.a, b: f.b, bo: f.bo }),
+            mk({ id: "F2", chave: "F", fase: "F2", r: 2, nome: N.finalDecisiva, a: f.a, b: f.b, bo: f.bo }),
           );
         }
       } else if (T.tipo === "copa") {
@@ -482,7 +460,7 @@ const F = (() => {
         if (e.length === 1) T.camp = t[0].p;
         else {
           const R = chave(sorteio(e.map(x => x.p)), "X", "X", T.ops, false);
-          R.flat().forEach(m => (m.nome = e.length === 2 ? "Desempate do título" : "Desempate · " + m.nome));
+          R.flat().forEach(m => (m.nome = e.length === 2 ? N.desempateTitulo : N.desempate(m.nome)));
           T.ms.push(...R.flat());
           mudou = true;
         }
@@ -553,7 +531,7 @@ const F = (() => {
           chave: "W",
           fase: "W" + (ri + 1),
           r: ri + 1,
-          nome: nomeFase(rounds.length - ri) || `${ri + 1}ª fase`,
+          nome: nomeFase(rounds.length - ri, ri + 1),
           ...(ri ? { pa: [`W${ri}-${2 * i}`, "w"], pb: [`W${ri}-${2 * i + 1}`, "w"] } : {}),
         }),
       ),

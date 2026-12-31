@@ -41,6 +41,7 @@ Para ver a primeira execução sem perder nada: `MGT_DADOS=/tmp/mgt-novo npm sta
 
 - Código, comentários e textos em português. Comentário explica o porquê.
 - `npm run formatar` antes de cada commit.
+- Texto que a pessoa lê vai em `src/textos/`, nunca no meio do código. O teste `textos` verifica.
 - Texto que veio de fora passa por `esc()` antes de virar HTML.
 - Tudo precisa ser alcançável pelo direcional. O teste `telas` verifica.
 - Uma conexão nova à internet precisa de um botão e de dizer o que envia. A única automática é a procura de versão nova.

@@ -19,9 +19,9 @@ const comoAbriu = mgt.situacao();
 if (comoAbriu === "copia" || comoAbriu === "perdido") {
   modal(
     comoAbriu === "copia"
-      ? `<h2>⚠ Recuperei o torneio</h2><p>O arquivo estava estragado, então abri a cópia anterior. Confiram se falta o último resultado.</p>`
-      : `<h2>⚠ Não consegui abrir o torneio</h2><p>O arquivo e a cópia estão estragados. Guardei o arquivo na pasta de dados do app, com "estragado" no nome.</p>`,
-    "Entendi",
+      ? `<h2>${TX.recupera.copia}</h2><p>${TX.recupera.copiaTxt}</p>`
+      : `<h2>${TX.recupera.perdido}</h2><p>${TX.recupera.perdidoTxt}</p>`,
+    TX.comum.entendi,
   );
   setCur($("#bMClose"));
 }

@@ -94,8 +94,15 @@ const $ = s => document.querySelector(s);
 // Todo texto digitado por alguém passa por aqui antes de virar HTML.
 const esc = s =>
   String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-// Plural: pl(2, "jogo", "jogos") = "2 jogos".
-const pl = (n, a, b) => `${n} ${n === 1 ? a : b}`;
+// Textos fixos do index.html: data-tx="area.nome" enche o elemento; data-tx-title="area.nome", o atributo title.
+document.documentElement.lang = TX.idioma;
+for (const e of document.querySelectorAll("*"))
+  for (const a of [...e.attributes]) {
+    if (!a.name.startsWith("data-tx")) continue;
+    const texto = a.value.split(".").reduce((o, k) => o[k], TX);
+    if (a.name === "data-tx") e.textContent = texto;
+    else e.setAttribute(a.name.slice(8), texto);
+  }
 // Nome do jogador, ou null para folga e "a definir".
 const pname = x => (x == null || x < 0 ? null : S.players[x]);
 // Tamanho de letra em que a maior palavra do nome cabe na largura, para não quebrar no meio.
@@ -192,10 +199,7 @@ function trocaAba(d) {
   if (montando()) {
     const t = PASSOS[PASSOS.indexOf(tela) + d];
     if (t && podeIr(t)) irPara(t);
-    else if (t)
-      flash(
-        t === "formato" ? "Adicionem pelo menos 2 jogadores" : "Escolham um formato que sirva para vocês",
-      );
+    else if (t) flash(t === "formato" ? TX.topo.faltaJogador : TX.topo.faltaFormato);
     return;
   }
   if (tela === "tour") {
@@ -216,14 +220,14 @@ function render() {
   $("#topo").classList.toggle("hidden", tela === "inicio");
   $("#titulo").textContent =
     {
-      jogadores: montando() ? "" : "Jogadores",
+      jogadores: montando() ? "" : TX.topo.jogadores,
       formato: "",
-      jogos: montando() ? "" : emJogo() && vindoDoTorneio ? "Roleta do torneio" : "Meus jogos",
+      jogos: montando() ? "" : emJogo() && vindoDoTorneio ? TX.topo.roletaDoTorneio : TX.topo.meusJogos,
       tour: emJogo() ? F.TIPOS[S.T.tipo].nome : "",
-      ajustes: "Ajustes",
+      ajustes: TX.topo.ajustes,
     }[tela] || "";
   $("#passos").innerHTML = montando()
-    ? `<kbd>L1</kbd>${PASSOS.map((p, i) => `<button class="passo ${p === tela ? "on" : ""}" data-go="${p}" ${podeIr(p) ? "" : "disabled"}><i>${i + 1}</i>${{ jogadores: "Jogadores", formato: "Formato", jogos: "Jogos" }[p]}</button>`).join("")}<kbd>R1</kbd>`
+    ? `<kbd>L1</kbd>${PASSOS.map((p, i) => `<button class="passo ${p === tela ? "on" : ""}" data-go="${p}" ${podeIr(p) ? "" : "disabled"}><i>${i + 1}</i>${TX.topo[p]}</button>`).join("")}<kbd>R1</kbd>`
     : "";
   $("#passos")
     .querySelectorAll("[data-go]")
@@ -231,10 +235,10 @@ function render() {
   const A = $("#acoes");
   A.innerHTML = montando()
     ? tela === "jogos"
-      ? `<button id="bStart" class="gold" data-start="ir" ${ligados().length ? "" : "disabled"}>Começar torneio</button>`
-      : `<button id="bProx" class="gold" data-start="ir" ${podeIr(PASSOS[PASSOS.indexOf(tela) + 1]) ? "" : "disabled"}>Continuar</button>`
+      ? `<button id="bStart" class="gold" data-start="ir" ${ligados().length ? "" : "disabled"}>${TX.topo.comecar}</button>`
+      : `<button id="bProx" class="gold" data-start="ir" ${podeIr(PASSOS[PASSOS.indexOf(tela) + 1]) ? "" : "disabled"}>${TX.comum.continuar}</button>`
     : tela === "tour"
-      ? `<button class="hbtn" id="bPool">🎰 Roleta (${roleta().length})</button><button class="hbtn" id="bUndo" ${H.length ? "" : "disabled"}>↩ Desfazer</button>`
+      ? `<button class="hbtn" id="bPool">${TX.topo.roleta(roleta().length)}</button><button class="hbtn" id="bUndo" ${H.length ? "" : "disabled"}>${TX.topo.desfazer}</button>`
       : "";
   if ($("#bStart")) $("#bStart").onclick = comecar;
   if ($("#bProx")) $("#bProx").onclick = () => irPara(PASSOS[PASSOS.indexOf(tela) + 1]);
@@ -257,7 +261,7 @@ function render() {
 
 /* ===================== janelas ===================== */
 // Janela por cima da tela.
-function modal(html, fechar = "Fechar") {
+function modal(html, fechar = TX.comum.fechar) {
   $("#modalBox").innerHTML = html + `<div class="rodape"><button id="bMClose">${fechar}</button></div>`;
   $("#modal").classList.remove("hidden");
   $("#bMClose").onclick = fechaModal;

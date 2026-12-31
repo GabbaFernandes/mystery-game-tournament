@@ -79,12 +79,12 @@ function showReveal() {
   $("#machine").classList.add("hidden");
   const r = $("#reveal");
   r.classList.remove("hidden");
-  r.innerHTML = `${tile(g)}<div class="body"><div class="sub">${S.opts.mode === "round" ? (emRodadas() ? "O jogo da rodada é…" : "O jogo da fase é…") : "O jogo é…"}</div>${titulo(g)}
+  r.innerHTML = `${tile(g)}<div class="body"><div class="sub">${S.opts.mode === "round" ? (emRodadas() ? TX.sorteio.daRodada : TX.sorteio.daFase) : TX.sorteio.oJogo}</div>${titulo(g)}
     <span class="tag ${g.emoji ? "phys" : ""}">${g.logo ? esc(g.nome) + " · " : ""}${esc(g.plat)}</span>
     <ul class="rules">${regrasDe(g, S.opts)
       .map(x => `<li>${esc(x)}</li>`)
       .join("")}</ul>${avisos(g)}
-    <div class="row" style="margin-top:18px">${link(g) ? `<a class="open" href="${link(g)}">▶ Abrir na Steam</a>` : ""}<button class="gold big" id="bGo">Bora! ✔</button></div></div>`;
+    <div class="row" style="margin-top:18px">${link(g) ? `<a class="open" href="${link(g)}">${TX.comum.abrirNaSteam}</a>` : ""}<button class="gold big" id="bGo">${TX.sorteio.bora}</button></div></div>`;
   const done = () => {
     $("#slotOv").classList.add("hidden");
     const cb = onDone;
@@ -216,11 +216,7 @@ function champion() {
   const T = S.T;
   $("#champName").textContent = pname(T.camp);
   $("#champSub").textContent =
-    `${F.TIPOS[T.tipo].nome} · ${pl(S.players.length, "jogador", "jogadores")} · ${pl(
-      T.ms.reduce((s, m) => s + m.games.length, 0),
-      "jogo disputado",
-      "jogos disputados",
-    )}`;
+    `${F.TIPOS[T.tipo].nome} · ${TX.comum.jogadores(S.players.length)} · ${TX.sorteio.disputados(T.ms.reduce((s, m) => s + m.games.length, 0))}`;
   $("#champ").classList.remove("hidden");
   confetti();
   [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => beep(f, 0.4, "triangle", 0.08, i * 0.15));

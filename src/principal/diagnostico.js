@@ -3,6 +3,7 @@
 const fs = require("fs"),
   os = require("os"),
   path = require("path");
+const { diagnostico: D } = require("../textos/pt-BR.js");
 const MAX = 40,
   inicio = Date.now(),
   notas = []; // o que aconteceu desde que o app abriu, do mais velho ao mais novo
@@ -63,21 +64,21 @@ const instalado = () =>
 // linhas = o que a tela sabe, [título, valor]; nomes = o que não pode aparecer.
 function relatorio({ linhas = [], nomes = [] } = {}) {
   const tudo = [
-    ["Versão", require("../../package.json").version],
-    ["Instalado por", instalado()],
-    ["Sistema", sistema()],
-    ["Processador e memória", `${os.cpus()[0]?.model.trim()}, ${Math.round(os.totalmem() / 2 ** 30)} GB`],
+    [D.versao, require("../../package.json").version],
+    [D.instaladoPor, instalado()],
+    [D.sistema, sistema()],
+    [D.processador, `${os.cpus()[0]?.model.trim()}, ${Math.round(os.totalmem() / 2 ** 30)} GB`],
     ["Electron", process.versions.electron],
     ...linhas,
   ];
   return [
-    "Mystery Game Tournament: diagnóstico",
-    "Sem nomes de jogadores, de jogos nem de pastas. Leia antes de mandar para alguém.",
+    D.cabecalho,
+    D.aviso,
     "",
     ...tudo.map(([k, v]) => `${k}: ${v}`),
     "",
-    "O que aconteceu desde que o app abriu:",
-    ...(notas.length ? notas.map(x => "  " + limpa(x, nomes)) : ["  nada fora do normal"]),
+    D.aconteceu,
+    ...(notas.length ? notas.map(x => "  " + limpa(x, nomes)) : ["  " + D.nadaAconteceu]),
     "",
   ].join("\n");
 }

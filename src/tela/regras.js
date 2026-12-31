@@ -6,41 +6,15 @@ addEventListener("error", e =>
 );
 addEventListener("unhandledrejection", e => mgt.anota("erro na tela: " + (e.reason?.stack || e.reason)));
 
-const MODELOS = {
-  luta: [
-    "Modo versus de 2 jogadores, na configuração padrão.",
-    "Uma luta no padrão do jogo: quem ganhar leva.",
-  ],
-  corrida: ["Corrida de 2 jogadores, mesma pista para os dois.", "Quem chegar na frente vence."],
-  esporte: [
-    "Uma partida de 2 jogadores, um contra o outro, no tempo mais curto.",
-    "Empatou? Prorrogação ou mais uma partida.",
-  ],
-  tiro: ["Mata-mata de 2 jogadores, um contra o outro.", "Vence quem fizer 5 abates primeiro."],
-  puzzle: ["Modo versus de 2 jogadores, mesma dificuldade.", "Vence quem ganhar 2 rodadas."],
-  festa: [
-    "Escolham o modo para 2 jogadores e sorteiem 3 minigames ou partidas curtas.",
-    "Vence quem ganhar 2.",
-  ],
-  acao: [
-    "Procurem o modo versus (batalha, duelo ou competição), não o de história.",
-    "Quem vencer a disputa leva.",
-  ],
-  rpg: ["Batalha de 2 jogadores, com times prontos ou do mesmo nível.", "Quem derrotar o outro vence."],
-  outro: [
-    "Entrem no modo versus de 2 jogadores.",
-    "Combinem antes de começar: uma partida, ou melhor de 3 se for rápida.",
-  ],
-};
+const MODELOS = TX.modelos;
 // Texto próprio (da pessoa ou de um pacote), se houver; senão, o modelo. opts = regras do torneio, só para mostrar.
 function regrasDe(g, opts = {}) {
   if (g.regras?.length) return g.regras;
-  if (g.fisico) return ["Combinem as regras antes de começar."];
+  if (g.fisico) return [TX.comum.combinem];
   const r = [...(MODELOS[g.genero] || MODELOS.outro)];
-  if (g.genero === "corrida" && g.tela2)
-    r[0] = "Corrida de 2 jogadores em tela dividida, mesma pista para os dois.";
-  if (g.max > 2 && ["tiro", "festa", "acao"].includes(g.genero)) r[0] += " Só vocês dois, sem o computador.";
-  if (opts.tempo) r.push("Acabou o tempo? Vence quem estiver na frente.");
+  if (g.genero === "corrida" && g.tela2) r[0] = TX.pacotes.telaDividida;
+  if (g.max > 2 && ["tiro", "festa", "acao"].includes(g.genero)) r[0] += TX.pacotes.soVoces;
+  if (opts.tempo) r.push(TX.pacotes.acabouTempo);
   return r;
 }
 
@@ -108,7 +82,7 @@ const fisicosDosPacotes = () => {
   const m = new Map();
   for (const p of B.pacotes)
     for (const j of p.jogos)
-      if (j.fisico) m.set("x" + j.nome, { ...j, id: "x" + j.nome, plat: "Jogo físico" });
+      if (j.fisico) m.set("x" + j.nome, { ...j, id: "x" + j.nome, plat: TX.comum.jogoFisico });
   return [...m.values()];
 };
 // O que a pessoa escreveu, pronto para virar arquivo. Só o que ela mudou: o resto fica por conta de quem importar.
@@ -135,16 +109,16 @@ function jogosQueTenho(p) {
   const tenho = j => j.chaves.some(k => meus.get(k)?.some(g => mesmoJogo(j.chaves, chavesTodas(g))));
   return p.jogos.filter(j => j.fisico || tenho(j)).length;
 }
-const resumo = p => `${pl(p.jogos.length, "jogo", "jogos")}, ${jogosQueTenho(p)} na sua lista`;
+const resumo = p => TX.pacotes.resumo(p.jogos.length, jogosQueTenho(p));
 function telaPacotes() {
   const minhas = minhasRegras().length;
-  modal(`<h2>📜 Regras dos jogos</h2>
-    <p class="muted">Todo jogo tem uma regra montada pelo gênero. Os pacotes trazem textos melhores, e o que você escrever em Meus jogos (X) vale mais que tudo.</p>
+  modal(`<h2>📜 ${TX.pacotes.titulo}</h2>
+    <p class="muted">${TX.pacotes.explica}</p>
     <div class="pads">
-      ${STEAM.pacote ? `<div class="pasta"><div><b>Pacote deste PC</b><small>${pl(STEAM.pacote, "jogo", "jogos")} com texto próprio. Só existe aqui, não vem com o app</small></div><button data-pk="padrao">${B.semPadrao ? "Desligado" : "Ligado"}</button></div>` : ""}
-      ${B.pacotes.map((p, i) => `<div class="pasta"><div><b>${esc(p.nome)}</b><small>${resumo(p)}</small></div><button data-pk="${i}">Tirar</button></div>`).join("")}
+      ${STEAM.pacote ? `<div class="pasta"><div><b>${TX.pacotes.destePC}</b><small>${TX.pacotes.destePCTxt(STEAM.pacote)}</small></div><button data-pk="padrao">${B.semPadrao ? TX.comum.desligado : TX.comum.ligado}</button></div>` : ""}
+      ${B.pacotes.map((p, i) => `<div class="pasta"><div><b>${esc(p.nome)}</b><small>${resumo(p)}</small></div><button data-pk="${i}">${TX.comum.tirar}</button></div>`).join("")}
     </div>
-    <div class="row" style="margin-top:14px"><button class="gold" id="bImporta">Importar pacote</button><button id="bExporta" ${minhas ? "" : "disabled"}>${minhas ? `Exportar as minhas (${minhas})` : "Você ainda não escreveu regras"}</button></div>`);
+    <div class="row" style="margin-top:14px"><button class="gold" id="bImporta">${TX.pacotes.importar}</button><button id="bExporta" ${minhas ? "" : "disabled"}>${minhas ? TX.pacotes.exportar(minhas) : TX.pacotes.nadaAExportar}</button></div>`);
   $("#modalBox")
     .querySelectorAll("[data-pk]")
     .forEach(b => (b.onclick = () => mexePacote(b.dataset.pk)));
@@ -154,10 +128,7 @@ function telaPacotes() {
 async function mexePacote(k) {
   if (k === "padrao") B.semPadrao = !B.semPadrao;
   else {
-    if (
-      !(await ask(`Tirar o pacote "${B.pacotes[k].nome}"? As regras que você escreveu continuam.`, "Tirar"))
-    )
-      return;
+    if (!(await ask(TX.pacotes.tirarPergunta(B.pacotes[k].nome), TX.comum.tirar))) return;
     B.pacotes.splice(+k, 1);
   }
   indexa();
@@ -167,9 +138,9 @@ async function mexePacote(k) {
 async function telaImportar() {
   const { lista, pastas } = await mgt.pacotes();
   modal(
-    `<h2>📥 Importar pacote</h2><p class="muted">Procurei arquivos de regras em: ${esc(pastas.join(", "))}.</p>
-    <div class="pads">${lista.map((p, i) => `<div class="pasta"><div><b>${esc(p.nome)}</b><small>${resumo(p)} · ${esc(p.arquivo)}</small></div><button class="green" data-pi="${i}">Importar</button></div>`).join("") || `<div class="pasta">Nenhum arquivo de regras encontrado. Ponha o arquivo numa dessas pastas e abra esta tela de novo.</div>`}</div>`,
-    "Voltar",
+    `<h2>📥 ${TX.pacotes.importar}</h2><p class="muted">${TX.pacotes.procurei(esc(pastas.join(", ")))}</p>
+    <div class="pads">${lista.map((p, i) => `<div class="pasta"><div><b>${esc(p.nome)}</b><small>${resumo(p)} · ${esc(p.arquivo)}</small></div><button class="green" data-pi="${i}">${TX.pacotes.importarEste}</button></div>`).join("") || `<div class="pasta">${TX.pacotes.nenhum}</div>`}</div>`,
+    TX.comum.voltar,
   );
   $("#bMClose").onclick = telaPacotes;
   $("#modalBox")
@@ -184,14 +155,14 @@ async function telaImportar() {
           indexa();
           save();
           telaPacotes();
-          flash(`"${nome}" importado ✔`);
+          flash(TX.pacotes.importado(nome));
         }),
     );
 }
 function exporta() {
   openKb({
-    rotulo: "Nome do pacote",
-    valor: "Minhas regras",
+    rotulo: TX.pacotes.nome,
+    valor: TX.pacotes.nomePadrao,
     max: 30,
     ok: async v => {
       if (!v.trim()) return;
@@ -202,13 +173,11 @@ function exporta() {
         nome: v.trim(),
         jogos: minhasRegras(),
       });
-      if (!f) return flash("Não consegui gravar o arquivo");
-      const falta = fora
-        ? `<p class="muted">${pl(fora, "regra não pôde ir", "regras não puderam ir")}.</p>`
-        : "";
+      if (!f) return flash(TX.comum.naoGravou);
+      const falta = fora ? `<p class="muted">${TX.pacotes.naoForam(fora)}</p>` : "";
       modal(
-        `<h2>📤 Pacote pronto</h2><p>Mande este arquivo para quem quiser usar as suas regras. A pessoa põe em Downloads e abre Ajustes › Regras dos jogos › Importar.</p><p class="caminho">${esc(f)}</p>${falta}`,
-        "Voltar",
+        `<h2>📤 ${TX.pacotes.feito}</h2><p>${TX.pacotes.feitoTxt}</p><p class="caminho">${esc(f)}</p>${falta}`,
+        TX.comum.voltar,
       );
       $("#bMClose").onclick = telaPacotes;
     },

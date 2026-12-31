@@ -17,17 +17,7 @@ for (const [k, v] of Object.entries({
   pacotes: [], // regras importadas: [{nome, jogos}]
 }))
   B[k] = B[k] || v;
-const GENEROS = {
-  luta: "Luta",
-  corrida: "Corrida",
-  esporte: "Esporte",
-  tiro: "Tiro",
-  puzzle: "Puzzle",
-  festa: "Festa",
-  acao: "Ação e aventura",
-  rpg: "RPG e estratégia",
-  outro: "Outros",
-};
+const GENEROS = TX.generos;
 let STEAM = mgt.scan(),
   TODOS = {},
   ORIG = {}, // cada jogo antes do que a pessoa mudou
@@ -44,7 +34,7 @@ function indexa() {
     o.fisico = !o.steam;
     const botoes = [
       o.ctl || o.botoesPacote || (!B.semPadrao && o.botoes),
-      o.ficha && !o.ctl && "Select põe ficha, Start entra.",
+      o.ficha && !o.ctl && TX.jogos.fichas,
     ];
     o.ctl = botoes.filter(Boolean).join(" ");
     ORIG[g.id] = o;
@@ -105,10 +95,10 @@ const G = new Proxy(
       (typeof k === "string"
         ? {
             id: k,
-            nome: B.nomes[k] || "Jogo removido",
+            nome: B.nomes[k] || TX.jogos.removido,
             plat: "—",
             genero: "outro",
-            regras: ["Este jogo não está mais na lista. Sorteiem outro."],
+            regras: [TX.jogos.removidoTxt],
             emoji: "❔",
             cor: "#444",
           }

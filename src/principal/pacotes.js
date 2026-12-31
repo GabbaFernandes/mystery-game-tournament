@@ -1,6 +1,7 @@
 // Arquivos de regras: ler, conferir e gravar. O arquivo vem de outra pessoa, então nada entra sem passar por confere().
 const fs = require("fs"),
   path = require("path");
+const TX = require("../textos/pt-BR.js");
 const GENEROS = ["luta", "corrida", "esporte", "tiro", "puzzle", "festa", "acao", "rpg", "outro"];
 const LOCAL = ["versus", "coop", "solo", "link", "reveza", "duvida"]; // como dois jogam no mesmo PC
 const MAX_JOGOS = 5000,
@@ -64,7 +65,7 @@ function confere(p) {
     jogos.push(o);
   }
   if (!jogos.length) return null;
-  const r = { nome: texto(p.nome, 30) || "Sem nome", jogos };
+  const r = { nome: texto(p.nome, 30) || TX.pacotes.semNome, jogos };
   if (/^[\w-]{8,40}$/.test(p.id)) r.id = p.id; // de quem é: dois amigos podem usar o mesmo nome de pacote
   return r;
 }

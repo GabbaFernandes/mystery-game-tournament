@@ -36,6 +36,16 @@ Os arquivos dividem as mesmas variáveis globais. A ordem de carga está no `ind
 | `ajustes.js` | Controles, biblioteca, som, ajuda, apagar o torneio e primeira execução |
 | `versao.js` | Aviso de versão nova e as janelas da atualização |
 
+## `src/textos/`: o que se lê
+
+Um arquivo por idioma; por enquanto, só `pt-BR.js`. Ele é o primeiro a carregar na tela, e `src/principal/` usa o mesmo com `require`.
+
+- Os textos ficam agrupados por tela: `TX.jogos.salvar`. Frase com número ou nome é uma função, `TX.jogos.ligou(3)`, para cada idioma cuidar do plural e da ordem.
+- No `index.html`, `data-tx="comum.fechar"` enche o elemento e `data-tx-title="..."` enche o atributo.
+- O teste `textos` acusa texto escrito fora daqui, chave que não existe, chave sem uso e, quando houver outro idioma, chave faltando.
+- **Ficam no torneio salvo:** o nome das partidas ("Semifinal") e a etiqueta dos jogos físicos. Um torneio começado em um idioma continua com os nomes dele.
+- **Ainda fora:** o desinstalador (`desinstalar.nsh`), o `LEIA-ME.txt` do zip e o nome dos erros técnicos do diagnóstico.
+
 ## Estado
 
 | Nome | O que guarda |
