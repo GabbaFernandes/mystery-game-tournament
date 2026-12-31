@@ -14,6 +14,7 @@ Leia antes de mexer: `docs/arquitetura.md` (código e estado), `docs/desenvolvim
 - **Tudo alcançável pelo controle**, sem mouse nem teclado. Quem cuida dos controles e dos jogos é a Steam.
 - **Capas e logos** vêm dos arquivos da Steam.
 - **Textos do app** só em `src/textos/`, para a tradução. Veja `docs/arquitetura.md`.
+- **Cores, letras e espaços** só pelos nomes do começo do `style.css`.
 - **Só versus** por enquanto; coop fica para depois.
 - **Regras de jogo** são montadas pelo gênero. Não gerar textos com IA: custa, exige internet e pode inventar modos.
 - **O torneio nunca se perde.** Gravação só por `disco.js`; save antigo passa por `migra()`.

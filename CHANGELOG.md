@@ -3,6 +3,7 @@
 ## A seguir
 
 - Todos os textos do app em um arquivo só, `src/textos/pt-BR.js`, prontos para a tradução. Nada muda na tela.
+- Cores, letras, espaços e movimentos em um lugar só, no começo do `style.css`. Tamanhos parecidos viraram um só: a diferença é de 1 ou 2 pixels.
 
 ## 0.5.0 (alpha)
 

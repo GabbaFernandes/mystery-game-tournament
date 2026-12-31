@@ -46,6 +46,12 @@ Um arquivo por idioma; por enquanto, só `pt-BR.js`. Ele é o primeiro a carrega
 - **Ficam no torneio salvo:** o nome das partidas ("Semifinal") e a etiqueta dos jogos físicos. Um torneio começado em um idioma continua com os nomes dele.
 - **Ainda fora:** o desinstalador (`desinstalar.nsh`), o `LEIA-ME.txt` do zip e o nome dos erros técnicos do diagnóstico.
 
+## A cara do app
+
+Cores, letras, espaços, cantos e movimentos têm nome, no primeiro bloco do `style.css`. Mudou ali, mudou no app inteiro; no código, `estilo("ouro")` lê o valor. O teste `estilo` acusa cor, letra ou tempo escrito fora dali e nome que não existe.
+
+A máquina de sorteio é um desenho: as cores dela têm nome (`--maq-...`), mas as medidas ficam em cada peça.
+
 ## Estado
 
 | Nome | O que guarda |

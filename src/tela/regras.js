@@ -118,7 +118,7 @@ function telaPacotes() {
       ${STEAM.pacote ? `<div class="pasta"><div><b>${TX.pacotes.destePC}</b><small>${TX.pacotes.destePCTxt(STEAM.pacote)}</small></div><button data-pk="padrao">${B.semPadrao ? TX.comum.desligado : TX.comum.ligado}</button></div>` : ""}
       ${B.pacotes.map((p, i) => `<div class="pasta"><div><b>${esc(p.nome)}</b><small>${resumo(p)}</small></div><button data-pk="${i}">${TX.comum.tirar}</button></div>`).join("")}
     </div>
-    <div class="row" style="margin-top:14px"><button class="gold" id="bImporta">${TX.pacotes.importar}</button><button id="bExporta" ${minhas ? "" : "disabled"}>${minhas ? TX.pacotes.exportar(minhas) : TX.pacotes.nadaAExportar}</button></div>`);
+    <div class="row solto"><button class="gold" id="bImporta">${TX.pacotes.importar}</button><button id="bExporta" ${minhas ? "" : "disabled"}>${minhas ? TX.pacotes.exportar(minhas) : TX.pacotes.nadaAExportar}</button></div>`);
   $("#modalBox")
     .querySelectorAll("[data-pk]")
     .forEach(b => (b.onclick = () => mexePacote(b.dataset.pk)));

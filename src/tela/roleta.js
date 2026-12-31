@@ -84,7 +84,7 @@ function showReveal() {
     <ul class="rules">${regrasDe(g, S.opts)
       .map(x => `<li>${esc(x)}</li>`)
       .join("")}</ul>${avisos(g)}
-    <div class="row" style="margin-top:18px">${link(g) ? `<a class="open" href="${link(g)}">${TX.comum.abrirNaSteam}</a>` : ""}<button class="gold big" id="bGo">${TX.sorteio.bora}</button></div></div>`;
+    <div class="row solto">${link(g) ? `<a class="open" href="${link(g)}">${TX.comum.abrirNaSteam}</a>` : ""}<button class="gold big" id="bGo">${TX.sorteio.bora}</button></div></div>`;
   const done = () => {
     $("#slotOv").classList.add("hidden");
     const cb = onDone;
@@ -231,7 +231,7 @@ function confetti() {
   const x = c.getContext("2d");
   c.width = innerWidth;
   c.height = innerHeight;
-  const cols = ["#ffc93c", "#ff4fa3", "#3ce0ff", "#3ddc84", "#ffffff", "#e63946"];
+  const cols = ["ouro", "rosa", "ciano", "verde", "branco", "maq-lata"].map(estilo);
   const P = Array.from({ length: 220 }, () => ({
     x: Math.random() * c.width,
     y: -20 - Math.random() * c.height,

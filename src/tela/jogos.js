@@ -117,7 +117,7 @@ function renderJogos() {
 // Capa em pé, ou ícone colorido nos jogos físicos.
 function capa(g) {
   return g.emoji || !g.cover
-    ? `<div class="capa phys" style="background:linear-gradient(150deg,${esc(g.cor || "#2a2158")},#120e26)"><div class="emo">${esc(g.emoji || "🎮")}</div></div>`
+    ? `<div class="capa phys" style="background:linear-gradient(150deg,${esc(g.cor || "var(--botao-3)")},var(--campo))"><div class="emo">${esc(g.emoji || "🎮")}</div></div>`
     : `<div class="capa"><img src="${esc(g.cover)}" alt="" loading="lazy"></div>`;
 }
 $("#gameGrid").onclick = e => {
@@ -359,7 +359,7 @@ function telaListas() {
   const X = TX.jogos;
   modal(`<h2>${X.listas}</h2><p class="muted">${X.listasTxt}</p>
     <div class="pads">${B.listas.map((l, i) => `<div class="pasta"><div><b>${esc(l.nome)}</b><small>${TX.comum.jogos(l.ids.filter(id => TODOS[id]).length)}</small></div><button class="green" data-ls="${i}">${X.usar}</button><button data-la="${i}">${TX.comum.apagar}</button></div>`).join("") || `<div class="pasta">${X.semListas}</div>`}</div>
-    <div class="linha" style="margin-top:14px"><button class="gold" id="bSalvaLista">${X.salvarSelecao(ligados().length)}</button></div>`);
+    <div class="linha solto"><button class="gold" id="bSalvaLista">${X.salvarSelecao(ligados().length)}</button></div>`);
   $("#bSalvaLista").onclick = () =>
     openKb({
       rotulo: X.nomeDaLista,

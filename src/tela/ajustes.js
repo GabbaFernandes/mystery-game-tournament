@@ -141,7 +141,7 @@ function telaPads() {
   modal(`<h2>🎮 ${TX.ajustes.controles}</h2>
    <p class="muted">${X.explica}</p>
    <div class="pads" id="padList"></div>
-   <p class="muted">${X.sair}</p><p class="muted" style="margin-top:10px">${X.falta}</p>`);
+   <p class="muted">${X.sair}</p><p class="muted solto">${X.falta}</p>`);
   const names = [
     "A",
     "B",
@@ -203,8 +203,8 @@ function telaPastas() {
   const X = TX.biblioteca;
   modal(`<h2>📚 ${TX.ajustes.biblioteca}</h2><p class="muted">${X.explica}</p>
     <div class="pads">${STEAM.pastas.map(p => `<div class="pasta"><div><b>${esc(p.pasta)}</b><small>${p.tipo ? X.pastaTxt(TIPO[p.tipo], p.n) : X.pastaSumiu}${p.extra ? "" : " · " + X.automatica}</small></div>${p.extra ? `<button data-rp="${esc(p.pasta)}">${TX.comum.tirar}</button>` : ""}</div>`).join("") || `<div class="pasta">${X.semPasta}</div>`}</div>
-    <div class="row" style="margin-top:14px"><button class="gold" id="bReler">${X.reler}</button><button id="bAddPasta">${X.adicionar}</button></div>
-    <div class="pads" style="margin-top:14px"><div class="pasta"><div><b>${X.info}</b><small>${STEAM.info.quando ? X.infoTxt(new Date(STEAM.info.quando).toLocaleDateString(TX.idioma)) : X.infoSem}</small></div><button id="bInfo">${STEAM.info.quando ? X.baixarDeNovo : X.baixar}</button></div>
+    <div class="row solto"><button class="gold" id="bReler">${X.reler}</button><button id="bAddPasta">${X.adicionar}</button></div>
+    <div class="pads solto"><div class="pasta"><div><b>${X.info}</b><small>${STEAM.info.quando ? X.infoTxt(new Date(STEAM.info.quando).toLocaleDateString(TX.idioma)) : X.infoSem}</small></div><button id="bInfo">${STEAM.info.quando ? X.baixarDeNovo : X.baixar}</button></div>
     ${linhaLoja()}</div>${CREDITO}`);
   $("#bAddPasta").onclick = () => telaEscolher(null);
   $("#bInfo").onclick = baixaInfo;
@@ -259,7 +259,7 @@ function telaPrimeira() {
     `<h2>${X.titulo}</h2>
     <p>${X.achei(STEAM.ids.length)}</p>
     <p class="muted">${X.explica}</p><div class="pads">${STEAM.pc.length ? linhaLoja() : ""}</div>${CREDITO}
-    <div class="row" style="margin-top:14px"><button class="gold" id="bGo1">${X.baixar}</button></div>`,
+    <div class="row solto"><button class="gold" id="bGo1">${X.baixar}</button></div>`,
     TX.comum.agoraNao,
   );
   $("#bGo1").onclick = baixaInfo;
@@ -278,7 +278,7 @@ function telaSemSteam(falta) {
     { titulo, oque, fazer } = X.semSteam[falta];
   modal(
     `<h2>🔍 ${titulo}</h2><p>${oque(esc(STEAM.erro))}</p><p class="muted">${fazer}</p>
-    <div class="row" style="margin-top:14px"><button class="gold" id="bGo1">${X.procurarDeNovo}</button><button id="bApontar">${X.apontar}</button></div>
+    <div class="row solto"><button class="gold" id="bGo1">${X.procurarDeNovo}</button><button id="bApontar">${X.apontar}</button></div>
     <p class="muted">${X.semSteamDica}</p>`,
     TX.comum.agoraNao,
   );

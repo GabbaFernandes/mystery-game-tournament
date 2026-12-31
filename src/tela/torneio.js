@@ -160,7 +160,7 @@ function renderSide() {
   if (S.notice) h += `<div class="notice">${esc(S.notice)}</div>`;
   const perdeu = escolhe(m);
   if (!m.cur && perdeu)
-    h += `<div class="phase q">${X.perdeuEscolhe(esc(pname(m[perdeu])))}</div><button class="gold big" id="bDraw">${X.sortearOutroJogo}</button><button class="big" id="bMesmo" style="font-size:18px">${X.repetir(esc(G[m.games.at(-1).g].nome))}</button><div class="pool">${X.naRoleta(roleta().length)}</div>`;
+    h += `<div class="phase q">${X.perdeuEscolhe(esc(pname(m[perdeu])))}</div><button class="gold big" id="bDraw">${X.sortearOutroJogo}</button><button class="big" id="bMesmo">${X.repetir(esc(G[m.games.at(-1).g].nome))}</button><div class="pool">${X.naRoleta(roleta().length)}</div>`;
   else if (!m.cur)
     h += `<button class="gold big" id="bDraw">${jaDefinido(m) ? (S.opts.mode === "round" ? (emRodadas() ? X.verDaRodada : X.verDaFase) : X.jogarOMesmo) : X.sortear}</button><div class="pool">${S.opts.mode === "perd" && m.games.length ? X.decisivo : ""}${X.naRoleta(roleta().length)}${falta > 1 ? X.faltaAlguem : ""}</div>`;
   else

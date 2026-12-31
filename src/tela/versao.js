@@ -24,7 +24,7 @@ function telaVersao() {
       (c.pode
         ? `<p>${TX.versao.explica}</p>
     <div class="row"><button class="gold" id="bProcura">${TX.versao.procurar}</button></div>
-    <div class="pads" style="margin-top:14px"><div class="pasta"><div><b>${TX.versao.aoAbrir}</b><small>${TX.versao.aoAbrirTxt}</small></div><button id="bAuto">${c.liga ? TX.comum.ligado : TX.comum.desligado}</button></div></div>`
+    <div class="pads solto"><div class="pasta"><div><b>${TX.versao.aoAbrir}</b><small>${TX.versao.aoAbrirTxt}</small></div><button id="bAuto">${c.liga ? TX.comum.ligado : TX.comum.desligado}</button></div></div>`
         : `<p>${TX.versao.copiaTxt}</p>`),
   );
   if (!c.pode) return setCur($("#bMClose"));
