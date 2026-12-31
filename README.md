@@ -26,7 +26,7 @@ Precisa da Steam instalada e aberta pelo menos uma vez. Baixe na [página de ver
 
 Para abrir no Modo Jogo ou na TV, use **Adicionar um jogo não Steam**, na Steam, e escolha o programa.
 
-**Atualizar:** o app avisa quando há versão nova e, se você aceitar, baixa, troca e abre de novo. Também dá para fazer à mão: no Windows, abra o instalador novo; no Linux, troque o arquivo pelo novo, com o mesmo nome. O torneio, as escolhas e o atalho da Steam continuam.
+**Atualizar:** o app avisa quando há versão nova e, se você aceitar, baixa, troca e abre de novo. Também dá para fazer à mão: no Windows, abra o instalador novo; no Linux, troque o arquivo pelo novo, com o mesmo nome, e **marque de novo que ele pode ser executado**. Sem isso, ele não abre no Modo Jogo. O torneio, as escolhas e o atalho da Steam continuam.
 
 **Remover:** no Windows, pela lista de programas; ele pergunta se apaga também os torneios. No Linux, apague o arquivo e, se quiser apagar os torneios, a pasta `~/.config/Mystery Game Tournament`.
 
