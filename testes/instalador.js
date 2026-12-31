@@ -152,11 +152,14 @@ const instala = f => {
   fs.chmodSync(PROG + ".novo", 0o755);
   fs.renameSync(PROG + ".novo", PROG);
 };
-// O desinstalador do Windows se copia para outra pasta e segue sozinho: esperar a pasta sumir.
+// O desinstalador do Windows se copia para outra pasta e segue sozinho: esperar. A pasta some primeiro, depois
+// os atalhos e, por último, o registro. Se algo ficar para trás, o teste acusa no fim da espera.
 async function desinstala() {
   if (!WIN) return fs.rmSync(PASTA, { recursive: true });
   execFileSync(path.join(PASTA, `Uninstall ${NOME}.exe`), ["/S"], { stdio: "ignore" });
-  for (let i = 0; i < 120 && fs.existsSync(PASTA); i++) await sl(250);
+  const falta = () =>
+    fs.existsSync(PASTA) || ATALHOS.some(a => fs.existsSync(a)) || temReg(PROGRAMAS, "/s").includes(NOME);
+  for (let i = 0; i < 120 && falta(); i++) await sl(250);
   await sl(1500);
 }
 const processos = () =>
