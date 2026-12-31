@@ -52,9 +52,9 @@ A partir daqui não entra função nova. Os itens visuais ficam nesta ordem porq
 
 ### 0.6: remodelar a interface
 - [ ] Listar o que atrapalhou os amigos na 0.5: isso decide o que muda
-- [ ] Desenhar as telas principais e aprovar **antes** de programar: início, formato, partida, sorteio, campeão
+- [x] Desenhar as telas principais e aprovar **antes** de programar: início, formato, partida, sorteio, campeão
 - [x] Definir cores, letras, espaços e movimentos em um lugar só do `style.css`
-- [ ] Trocar tela por tela, com os testes passando em cada uma
+- [x] Trocar tela por tela, com os testes passando em cada uma
 - [ ] Legível do sofá: conferir no Deck e em uma TV
 
 ### 0.7: identidade
