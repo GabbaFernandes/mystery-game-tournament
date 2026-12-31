@@ -1,11 +1,12 @@
 # Mudanças
 
-## A seguir
+## 0.6.0 (alpha)
 
 - Todos os textos do app em um arquivo só, `src/textos/pt-BR.js`, prontos para a tradução. Nada muda na tela.
 - Cores, letras, espaços e movimentos em um lugar só, no começo do `style.css`. Tamanhos parecidos viraram um só: a diferença é de 1 ou 2 pixels.
 - **Visual novo, Fliperama.** A máquina de sorteio aparece no início, no sorteio e no campeão; o degradê do título marca o botão principal, o jogo sorteado e a partida da vez. A tela do campeão mostra o vice e tem "Festejar de novo".
-- Letras próprias (Bungee e Barlow, de licença livre) dentro do app, iguais no Linux e no Windows.
+- Letras próprias (Bungee e Barlow, de licença livre) dentro do app, iguais no Linux e no Windows. A menor letra agora tem 16 pixels.
+- Os testes comparam cada tela com uma foto aprovada.
 
 ## 0.5.0 (alpha)
 
