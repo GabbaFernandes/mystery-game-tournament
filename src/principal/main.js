@@ -23,6 +23,7 @@ if (!app.requestSingleInstanceLock()) {
 }
 
 const FILE = () => path.join(app.getPath("userData"), "torneio.json");
+const idioma = require("./idioma.js");
 const diag = require("./diagnostico.js"); // primeiro: ele passa a anotar os erros
 const disco = require("./disco.js");
 const steam = require("./steam.js");
@@ -83,6 +84,7 @@ const cfg = () => {
     pastas: Array.isArray(c.pastas) ? c.pastas.filter(p => typeof p === "string") : [],
     loja: c.loja === true, // procurar atalhos de PC na loja da Steam: só se a pessoa ligou
     versao: c.versao !== false, // procurar versão nova ao abrir: até a pessoa desligar
+    idioma: typeof c.idioma === "string" ? c.idioma : null, // "auto" segue o sistema; null = nunca abriu com idiomas
   });
 };
 // Vale na hora mesmo se o disco recusar; nesse caso só não fica para a próxima vez.
@@ -179,6 +181,21 @@ ipcMain.handle("versaoBaixa", () =>
 );
 ipcMain.on("versaoCancela", () => atual.cancela());
 ipcMain.handle("versaoInstala", () => atual.instala());
+// Quem já usava o app antes dos idiomas usava em português: continua assim, mesmo com o sistema em outra língua.
+function iniciaIdioma() {
+  if (!cfg().idioma) setCfg({ ...cfg(), idioma: fs.existsSync(FILE()) ? "pt-BR" : "auto" });
+  idioma.usa(cfg().idioma, app.getPreferredSystemLanguages());
+}
+ipcMain.on(
+  "idioma",
+  e => (e.returnValue = { atual: idioma.atual(), auto: cfg().idioma === "auto", lista: idioma.lista() }),
+);
+// Depois de trocar, a tela recarrega: tudo é lido de novo, já no idioma novo.
+ipcMain.on("idiomaTroca", (_, id) => {
+  setCfg({ ...cfg(), idioma: idioma.IDIOMAS.includes(id) ? id : "auto" });
+  idioma.usa(cfg().idioma, app.getPreferredSystemLanguages());
+  win.webContents.reload();
+});
 ipcMain.on("reload", () => win.webContents.reload());
 ipcMain.on("gamescope", e => {
   e.returnValue = GAMESCOPE;
@@ -300,6 +317,7 @@ ipcMain.handle("launch", async (_, id) => {
 });
 
 app.whenReady().then(() => {
+  iniciaIdioma();
   atual.limpa();
   // antes da janela: o corretor ortográfico baixa um dicionário do Google assim que ela nasce
   session.defaultSession.setSpellCheckerEnabled(false);

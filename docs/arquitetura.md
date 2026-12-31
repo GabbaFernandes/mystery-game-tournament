@@ -38,13 +38,17 @@ Os arquivos dividem as mesmas variáveis globais. A ordem de carga está no `ind
 
 ## `src/textos/`: o que se lê
 
-Um arquivo por idioma; por enquanto, só `pt-BR.js`. Ele é o primeiro a carregar na tela, e `src/principal/` usa o mesmo com `require`.
+Um arquivo por idioma: `pt-BR`, `en`, `es`, `ja` e `fr`. O português é o modelo: os outros têm as mesmas chaves.
+
+- **Qual vale:** `src/principal/idioma.js` decide e `config.json` guarda. `"auto"` segue o sistema (sem o idioma dele, inglês). Quem já tinha um `torneio.json` antes dos idiomas fica em português. A pessoa troca em Ajustes › Idioma, e a tela recarrega.
+- **Na tela**, `src/tela/idioma.js` carrega o arquivo antes de todos os outros. `src/principal/` usa `const { TX } = require("./idioma.js")`, que sempre responde no idioma do momento: não guarde um texto em uma constante.
+- **Teclado da tela:** cada idioma tem o seu, em `TX.teclado`: páginas de letras e, em japonês, a tecla que troca か por が.
 
 - Os textos ficam agrupados por tela: `TX.jogos.salvar`. Frase com número ou nome é uma função, `TX.jogos.ligou(3)`, para cada idioma cuidar do plural e da ordem.
 - No `index.html`, `data-tx="comum.fechar"` enche o elemento e `data-tx-title="..."` enche o atributo.
-- O teste `textos` acusa texto escrito fora daqui, chave que não existe, chave sem uso e, quando houver outro idioma, chave faltando.
-- **Ficam no torneio salvo:** o nome das partidas ("Semifinal") e a etiqueta dos jogos físicos. Um torneio começado em um idioma continua com os nomes dele.
-- **Ainda fora:** o desinstalador (`desinstalar.nsh`), o `LEIA-ME.txt` do zip e o nome dos erros técnicos do diagnóstico.
+- O teste `textos` acusa texto escrito fora daqui, chave que não existe, sem uso ou faltando em um idioma, e texto que ficou em português. Os `telas-*` acusam texto cortado, e o `painel`, regra que não cabe.
+- **No torneio salvo,** cada partida guarda o nome e a receita dele (`tx`: chave e números). Ao abrir, `F.renomeia` refaz os nomes no idioma atual. Partida de antes dos idiomas não tem receita e fica com o nome em português. As regras que a pessoa escreveu nunca mudam.
+- **Ainda fora:** as listas de `opcionais/`, o `README.md`, o `LEIA-ME.txt` do zip e o nome dos erros técnicos do diagnóstico.
 
 ## A cara do app
 

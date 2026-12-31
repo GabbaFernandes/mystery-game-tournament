@@ -403,6 +403,7 @@ addEventListener("mousemove", e => {
   if (e.movementX || e.movementY) usePad(false);
 });
 addEventListener("keydown", e => {
+  if (e.isComposing) return; // escrevendo em japonês, o Enter escolhe a palavra
   if (shown(q("#lock"))) return;
   const l = layer().id;
   if (l === "kb") {
@@ -492,6 +493,7 @@ function ask(text, yes, safe) {
 /* ---------- teclado na tela ---------- */
 let kbSetas = false; // andou pelas teclas da tela com as setas: Enter aperta a tecla em vez de concluir
 let kbV = "",
+  kbPag = 0, // página de letras: o japonês tem três
   kbO = {}; // kbO: rotulo, valor, max, sugere(), ok(v), nomes (cada palavra com maiúscula, e continua aberto para o próximo)
 // Abre o teclado na tela. Ver kbO.
 function openKb(o) {
@@ -499,14 +501,27 @@ function openKb(o) {
   kbV = o.valor || "";
   kbSetas = false;
   q("#nameIn").blur();
-  const keys = [...TX.teclado.teclas];
+  kbPag = 0;
   q("#kbL").textContent = o.rotulo;
-  q("#kbK").innerHTML =
-    keys.map(k => `<button data-k="${k}">${k}</button>`).join("") +
-    `<button class="${o.nomes ? "w2" : "w4"}" data-k=" ">${TX.teclado.espaco}</button><button data-k="del">⌫</button>${o.nomes ? `<button class="w2" data-k="nick">${TX.teclado.apelido}</button>` : ""}<button class="w2 gold" data-k="ok">${TX.comum.pronto}</button>`;
+  kbTeclas();
   q("#kb").classList.remove("hidden");
   kbDraw();
-  if (document.body.classList.contains("pad")) setCur(q('#kbK [data-k="Q"]'));
+  kbInicio();
+}
+const kbInicio = () => {
+  if (document.body.classList.contains("pad")) setCur(q(`#kbK [data-k="${TX.teclado.inicio}"]`));
+};
+// As teclas da página de agora. Com mais de uma, há o botão da próxima e o que muda a última letra (か → が).
+function kbTeclas() {
+  const o = kbO,
+    P = TX.teclado.paginas,
+    muda = P.length > 1;
+  q("#kbK").innerHTML =
+    [...P[kbPag].teclas].map(k => `<button data-k="${esc(k)}">${esc(k)}</button>`).join("") +
+    (muda
+      ? `<button data-k="troca">${TX.teclado.troca}</button><button data-k="pagina">${P[(kbPag + 1) % P.length].nome}</button>`
+      : "") +
+    `<button class="${o.nomes || muda ? "w2" : "w4"}" data-k=" ">${TX.teclado.espaco}</button><button data-k="del">⌫</button>${o.nomes ? `<button class="w2" data-k="nick">${TX.teclado.apelido}</button>` : ""}<button class="w2 gold" data-k="ok">${TX.comum.pronto}</button>`;
 }
 function kbDraw() {
   q("#kbT").innerHTML = kbV ? esc(kbV) + "<i>|</i>" : "<i>|</i>";
@@ -519,9 +534,18 @@ function kbAdd(c, exato) {
   if ([...kbV].length < (kbO.max || 24))
     kbV += exato
       ? c
-      : !kbV || (kbO.nomes && kbV.endsWith(" ")) || (!kbO.nomes && /[.!?] $/.test(kbV))
+      : !kbV || (kbO.nomes && kbV.endsWith(" ")) || (!kbO.nomes && /(^|[.!?] )[¿¡]$|[.!?] $/.test(kbV))
         ? c.toUpperCase()
         : c.toLowerCase();
+  kbDraw();
+}
+// Passa a última letra para a próxima forma dela: は → ば → ぱ → は.
+function kbTroca() {
+  const l = [...kbV],
+    c = TX.teclado.trocas.find(t => t.includes(l.at(-1)));
+  if (!c || !l.length) return;
+  l.push(c[(c.indexOf(l.pop()) + 1) % c.length]);
+  kbV = l.join("");
   kbDraw();
 }
 function kbDel() {
@@ -541,7 +565,11 @@ function kbOk() {
     if (S.players.length > n) {
       kbV = "";
       kbDraw();
-      if (document.body.classList.contains("pad")) setCur(q('#kbK [data-k="Q"]'));
+      if (kbPag) {
+        kbPag = 0;
+        kbTeclas();
+      }
+      kbInicio();
     }
     return;
   }
@@ -558,7 +586,12 @@ q("#kb").onclick = e => {
   const k = b.dataset.k;
   if (k === "del") kbDel();
   else if (k === "ok") kbOk();
-  else if (k === "nick") {
+  else if (k === "troca") kbTroca();
+  else if (k === "pagina") {
+    kbPag = (kbPag + 1) % TX.teclado.paginas.length;
+    kbTeclas();
+    if (document.body.classList.contains("pad")) setCur(q('#kbK [data-k="pagina"]'));
+  } else if (k === "nick") {
     const u = new Set(S.players);
     const f = TX.teclado.apelidos.filter(n => !u.has(n));
     kbV = f[(Math.random() * f.length) | 0] || "";

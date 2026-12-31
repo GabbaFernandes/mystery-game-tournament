@@ -28,7 +28,7 @@ Em `~/.config/Mystery Game Tournament/` (no Windows, `%APPDATA%`):
 | Arquivo | Conteúdo |
 |---|---|
 | `torneio.json`, `.bak` | Torneio, nomes dos jogadores e escolhas da biblioteca, e a cópia anterior |
-| `config.json` | Pastas extras da Steam e se as procuras na loja e de versão nova estão ligadas |
+| `config.json` | Idioma, pastas extras da Steam e se as procuras na loja e de versão nova estão ligadas |
 | `info/` | Resumo da base pública |
 | `pacote.json` | Opcional. Textos e correções só daquele PC |
 

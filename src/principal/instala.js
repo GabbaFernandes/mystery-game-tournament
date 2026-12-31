@@ -4,7 +4,8 @@ const { app, utilityProcess } = require("electron");
 const fs = require("fs"),
   path = require("path"),
   { spawn } = require("child_process");
-const diag = require("./diagnostico.js");
+const diag = require("./diagnostico.js"),
+  { TX } = require("./idioma.js");
 const TESTE = !!process.env.MGT_ATUALIZA && !app.isPackaged;
 const VERSAO = require("../../package.json").version;
 
@@ -62,12 +63,14 @@ let procurando = null;
 // {nova} (null = já é a última) ou {erro}. Dois pedidos ao mesmo tempo viram um.
 function procura() {
   if (!pode) return Promise.resolve({ erro: "copia" });
-  return (procurando ??= processo({ atual: VERSAO, arquivo: ARQUIVO }).fim.then(r => {
-    procurando = null;
-    if (r.erro) diag.anota("versão nova: não deu para procurar, " + r.erro);
-    else nova = r.nova;
-    return r.erro ? { erro: r.erro } : { nova: r.nova };
-  }));
+  return (procurando ??= processo({ atual: VERSAO, arquivo: ARQUIVO, titulo: TX.versao.novidades }).fim.then(
+    r => {
+      procurando = null;
+      if (r.erro) diag.anota("versão nova: não deu para procurar, " + r.erro);
+      else nova = r.nova;
+      return r.erro ? { erro: r.erro } : { nova: r.nova };
+    },
+  ));
 }
 async function baixa(diz) {
   if (!nova || baixando) return { erro: "cancelado" };

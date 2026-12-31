@@ -1,5 +1,12 @@
 # Mudanças
 
+## A seguir
+
+- **Inglês, espanhol, japonês e francês.** O app segue o idioma do sistema, e dá para trocar em Ajustes › Idioma, até no meio de um torneio. Quem já usava continua em português.
+- Teclado da tela em cada idioma. Em japonês, com hiragana, katakana e letras latinas.
+- O instalador e o desinstalador de Windows falam o idioma do Windows.
+- Os testes acusam texto sem tradução, texto cortado e regra que não cabe, em todos os idiomas.
+
 ## 0.6.0 (alpha)
 
 - Todos os textos do app em um arquivo só, `src/textos/pt-BR.js`, prontos para a tradução. Nada muda na tela.

@@ -31,4 +31,6 @@ contextBridge.exposeInMainWorld("mgt", {
   quit: () => ipc.send("quit"),
   gamescope: ipc.sendSync("gamescope"),
   versao: ipc.sendSync("versao"),
+  idioma: ipc.sendSync("idioma"),
+  trocaIdioma: id => ipc.send("idiomaTroca", id),
 });

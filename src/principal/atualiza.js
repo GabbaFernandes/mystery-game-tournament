@@ -21,15 +21,22 @@ function maisNova(a, b) {
   const i = x.findIndex((n, k) => n !== y[k]);
   return i >= 0 && x[i] > y[i];
 }
-// Os itens de "Novidades" do texto do lançamento.
-const novidades = t =>
-  (/\*\*Novidades\*\*\s*\n([\s\S]*?)(?:\n\s*\n|$)/.exec(String(t || "").replace(/\r/g, ""))?.[1] || "")
+// Os itens de "Novidades" do texto do lançamento. Cada idioma tem o título dele; sem o dele, vale o inglês e, por fim, o
+// português, que as versões até a 0.6.0 procuram.
+const lista = (t, titulo) =>
+  new RegExp(`\\*\\*${titulo}\\*\\*\\s*\\n([\\s\\S]*?)(?:\\n\\s*\\n|$)`).exec(
+    String(t || "")
+      .replace(/\r/g, "")
+      .replace(/’/g, "'"),
+  )?.[1];
+const novidades = (t, titulo = "Novidades") =>
+  (lista(t, titulo) || lista(t, "What's new") || lista(t, "Novidades") || "")
     .split("\n")
     .filter(l => /^[-*] /.test(l))
     .map(l => l.slice(2).trim().slice(0, 200))
     .slice(0, 6);
 // A versão mais nova que serve para este PC, ou null. Versões de teste só valem para quem está antes da 1.0.
-function escolhe(lista, atual, arquivo, origem = ORIGEM) {
+function escolhe(lista, atual, arquivo, origem = ORIGEM, titulo) {
   let melhor = null;
   for (const l of Array.isArray(lista) ? lista : []) {
     if (l?.draft || (l?.prerelease && partes(atual)[0] > 0)) continue;
@@ -43,18 +50,18 @@ function escolhe(lista, atual, arquivo, origem = ORIGEM) {
       url: a.browser_download_url,
       tamanho: a.size,
       sha,
-      novidades: novidades(l.body),
+      novidades: novidades(l.body, titulo),
     };
   }
   return melhor;
 }
-async function procura(atual, arquivo) {
+async function procura(atual, arquivo, titulo) {
   const r = await fetch(LISTA, {
     headers: { accept: "application/vnd.github+json", "user-agent": "mystery-game-tournament" },
     signal: AbortSignal.timeout(15000),
   });
   if (!r.ok) throw Error("HTTP " + r.status);
-  return escolhe(await r.json(), atual, arquivo);
+  return escolhe(await r.json(), atual, arquivo, ORIGEM, titulo);
 }
 // Baixa em destino e confere. Se algo der errado, não sobra arquivo.
 async function baixa({ url, tamanho, sha }, destino, diz) {
@@ -104,7 +111,7 @@ if (process.parentPort)
       if (d.baixar) {
         await baixa(d.baixar, d.destino, diz);
         diz({ fase: "fim" });
-      } else diz({ fase: "fim", nova: await procura(d.atual, d.arquivo) });
+      } else diz({ fase: "fim", nova: await procura(d.atual, d.arquivo, d.titulo) });
     } catch (e) {
       diz({ fase: "fim", erro: [e.message, e.cause?.code].filter(Boolean).join(" ") });
     }

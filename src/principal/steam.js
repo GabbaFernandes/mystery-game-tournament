@@ -7,7 +7,7 @@ const { pathToFileURL } = require("url"),
   { execFileSync } = require("child_process");
 const { decide, dados, norm, genero, GEN_STEAM } = require("./internet.js");
 const { vdf, bin } = require("./vdf.js");
-const TX = require("../textos/pt-BR.js");
+const { TX } = require("./idioma.js");
 // Textos e correções por jogo não vêm com o app. Se a pessoa tiver um pacote.json na pasta de dados, o main.js passa aqui.
 let PACOTE = { jogos: [], correcoes: [] };
 const txt = f => {
@@ -195,7 +195,6 @@ const PLAT = {
   megadrive: "Mega Drive",
   mastersystem: "Master System",
   snes: "Super Nintendo",
-  nes: "Nintendinho",
   n64: "Nintendo 64",
   gc: "GameCube",
   wii: "Wii",
@@ -383,7 +382,8 @@ function jogoDaLoja(id, nome, c, raizes) {
     local: !c ? null : cat(37) || (cat(24) && !cat(39)) ? "versus" : cat(39) || cat(24) ? "coop" : "nao",
   };
 }
-const plataforma = j => (j.loja ? "Steam" : PLAT[j.sis] || (j.sis ? j.sis.toUpperCase() : "PC"));
+const plataforma = j =>
+  j.loja ? "Steam" : j.sis === "nes" ? TX.comum.nes : PLAT[j.sis] || (j.sis ? j.sis.toUpperCase() : "PC");
 // Como reconhecer o mesmo jogo em outro PC (ver regras.js). k = entrada do pacote deste PC, se houver.
 function chavesDe(j, k) {
   const c = n => (j.sis || "pc") + ":" + (norm(n) || n.toLowerCase().trim()); // nome sem letra latina fica como está

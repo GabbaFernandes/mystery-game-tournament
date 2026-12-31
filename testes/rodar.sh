@@ -8,6 +8,7 @@ RAIZ=$PWD; ELECTRON=${ELECTRON:-$RAIZ/node_modules/electron/dist/electron}
 if [ ! -x "$ELECTRON" ] && [ -f node_modules/electron/install.js ]; then echo "Baixando o Electron..."; node node_modules/electron/install.js; fi
 [ -x "$ELECTRON" ] || ELECTRON=~/MysteryGameTournament/electron/electron
 [ -x "$ELECTRON" ] || { echo "Electron não encontrado: rode npm install ou defina ELECTRON"; exit 1; }
+export MGT_IDIOMA=${MGT_IDIOMA:-pt-BR} # como se o sistema fosse em português
 SAIDA=$(mktemp -d "${TMPDIR:-/tmp}/mgt-testes.XXXXXX"); echo "Fotos e registros: $SAIDA"
 pad() { for j in /sys/class/input/js*; do case "$(cat "$j/device/name" 2>/dev/null)" in "Microsoft X-Box 360 pad"*) for e in "$j"/device/event*; do echo "/dev/input/${e##*/}"; return; done;; esac; done; }
 um() {

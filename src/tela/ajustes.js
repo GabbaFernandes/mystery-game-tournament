@@ -12,9 +12,11 @@ function renderAjustes() {
     <button class="mbtn" id="bAviso"><b>${X.aviso}</b><small>${SOM ? X.avisoTxt : X.avisoSemSom}</small></button>
     <button class="mbtn" id="bHelp"><b>${X.ajuda}</b><small>${X.ajudaTxt}</small></button>
     <button class="mbtn" id="bDiag"><b>${X.problema}</b><small>${X.problemaTxt}</small></button>
+    <button class="mbtn" id="bIdioma"><b>🌐 ${X.idioma}</b><small>${esc(TX.nomeDoIdioma)}</small></button>
     <button class="mbtn" id="bVersao"><b>${X.versao(esc(mgt.versao))}</b><small>${esc(resumoVersao())}</small></button>
     ${emJogo() ? `<button class="mbtn" id="bApaga"><b>${X.apagaTorneio}</b><small>${X.apagaTorneioTxt(F.TIPOS[S.T.tipo].nome, S.players.length)}</small></button>` : ""}`;
   $("#bVersao").onclick = telaVersao;
+  $("#bIdioma").onclick = telaIdioma;
   if (emJogo()) $("#bApaga").onclick = apagaTorneio;
   $("#bDiag").onclick = telaDiagnostico;
   $("#bPads").onclick = telaPads;
@@ -44,6 +46,26 @@ async function apagaTorneio() {
   save();
   irPara("inicio");
   flash(TX.ajustes.apagado);
+}
+
+/* ===================== idioma ===================== */
+// Cada idioma aparece com o nome dele, para quem não entende o de agora achar o seu.
+function telaIdioma() {
+  const { atual, auto, lista } = mgt.idioma,
+    X = TX.ajustes;
+  modal(
+    `<h2>🌐 ${X.idioma}</h2><p class="muted">${X.idiomaTxt}</p>
+    <div class="escolhas"><button class="esc ${auto ? "on" : ""}" data-id="auto">${X.idiomaDoSistema}</button>${lista.map(x => `<button class="esc ${!auto && x.id === atual ? "on" : ""}" data-id="${x.id}" lang="${x.id}">${esc(x.nome)}</button>`).join("")}</div>`,
+  );
+  for (const b of document.querySelectorAll("#modalBox [data-id]"))
+    b.onclick = () => {
+      save();
+      try {
+        sessionStorage.tela = "ajustes";
+      } catch {}
+      mgt.trocaIdioma(b.dataset.id);
+    };
+  setCur($("#modalBox .on"));
 }
 
 /* ===================== diagnóstico ===================== */

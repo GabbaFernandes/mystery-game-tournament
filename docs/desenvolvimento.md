@@ -29,6 +29,7 @@ Corrigiu um defeito? Acrescente a verificação em `testes/app/regressao.js` ou 
 | Variável | Para que serve |
 |---|---|
 | `MGT_DADOS` | Outra pasta de dados |
+| `MGT_IDIOMA` | Idiomas do sistema, na ordem: `MGT_IDIOMA=ja npm start`. Só vale se o app estiver em "seguir o sistema" |
 | `MGT_JANELA=1` | Abre em janela, não em tela cheia |
 | `MGT_STEAM` | Outro comando no lugar da Steam |
 | `MGT_BASE`, `MGT_LOJA` | Outro endereço para a base e para a loja |
@@ -47,6 +48,18 @@ Para ver a primeira execução sem perder nada: `MGT_DADOS=/tmp/mgt-novo npm sta
 - Tudo precisa ser alcançável pelo direcional. O teste `telas` verifica.
 - Uma conexão nova à internet precisa de um botão e de dizer o que envia. A única automática é a procura de versão nova.
 
+## Idiomas
+
+Para acrescentar um:
+
+1. Copie `src/textos/pt-BR.js` com o código do idioma no nome e traduza. As funções cuidam de plural e ordem.
+2. Ponha o código em `IDIOMAS`, em `src/principal/idioma.js`.
+3. Crie `testes/app/telas-<código>.js`, igual aos outros, e a linha dele em `IGUAIS`, no teste `textos`, com as palavras que são mesmo iguais às do português.
+4. Acrescente o idioma ao instalador: `config.js` e `desinstalar.nsh`.
+5. Rode `testes/rodar.sh textos idioma painel telas-<código>` e olhe as fotos.
+
+As letras japonesas (`MGT Noto Sans JP` e `MGT Dela Gothic One`) foram reduzidas aos kanji mais comuns (JIS nível 1), com o `pyftsubset`, para pesar 1,3 MB. Um kanji raro no nome de alguém vem da letra do sistema. Nos textos do app, o teste `textos` não deixa usar um de fora.
+
 ## Versões
 
 1. Trabalhe em um ramo por assunto e junte em `main` com os testes passando.
@@ -55,6 +68,7 @@ Para ver a primeira execução sem perder nada: `MGT_DADOS=/tmp/mgt-novo npm sta
 4. Rode `ferramentas/guardar-saves.sh v0.2.0`: ele joga torneios naquela versão e guarda os saves em `testes/saves/`. O teste `saves` prova que as próximas abrem todos. Save guardado não se refaz nem se apaga.
 
 5. Publique com `gh release create`, com os dois instaladores e **estes nomes**: `Mystery-Game-Tournament.AppImage` e `Mystery-Game-Tournament-Instalador.exe`. É assim que o app instalado acha a versão nova:
+   - as novidades que o app mostra são a lista depois de um título em negrito, um por idioma: `**Novidades**`, `**What's new**`, `**Novedades**`, `**新機能**` e `**Nouveautés**`. Sem o do idioma, vale o inglês e depois o português. O `**Novidades**` é obrigatório: é o que as versões até a 0.6 procuram;
    - a marcação precisa ser só `v` e o número, como `v0.5.0`;
    - os itens embaixo de `**Novidades**`, no texto do lançamento, aparecem no aviso;
    - o que está marcado como teste (`--prerelease`) só chega a quem usa uma versão antes da 1.0.

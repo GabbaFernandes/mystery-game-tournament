@@ -38,6 +38,7 @@ function migra(s) {
     o.T = F.antigo(s.rounds, o.players.length, o.opts.boFinal === 3);
     o.roundGame = Object.fromEntries(Object.entries(s.roundGame || {}).map(([k, v]) => ["W" + (+k + 1), v]));
   }
+  if (o.T) F.renomeia(o.T);
   if ((o.phase === "tour" && !o.T) || o.phase === "novo") o.phase = "setup";
   const jogados = () => [
     ...new Set((o.T?.ms || []).flatMap(m => [...m.games, ...(m.cur ? [m.cur] : [])]).map(x => G[x.g].id)),
@@ -107,7 +108,9 @@ for (const e of document.querySelectorAll("*"))
 const pname = x => (x == null || x < 0 ? null : S.players[x]);
 // Tamanho de letra em que a maior palavra do nome cabe na largura, para não quebrar no meio.
 const letra = (nome, max, largura) => {
-  const maior = Math.max(...nome.split(/\s+/).map(p => p.length), 1);
+  // letra japonesa é mais larga, mas quebra em qualquer lugar: bastam quatro por linha
+  const conta = p => ([...p].some(c => c > "\u2e80") ? Math.min([...p].length, 4) * 1.35 : p.length),
+    maior = Math.max(...nome.split(/\s+/).map(conta), 1);
   return `font-size:${Math.max(16, Math.min(max, Math.floor(largura / (maior * 0.76))))}px`;
 };
 // Valor de um nome do começo do style.css: estilo("ouro") = "#ffc93c".

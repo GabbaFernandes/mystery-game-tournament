@@ -32,6 +32,7 @@ function indexa() {
   const poe = (g, sem) => {
     const o = { ...g, ...dosPacotes(g) };
     o.fisico = !o.steam;
+    if (o.fisico) o.plat = TX.comum.jogoFisico; // o que está salvo pode ser de outro idioma
     const botoes = [
       o.ctl || o.botoesPacote || (!B.semPadrao && o.botoes),
       o.ficha && !o.ctl && TX.jogos.fichas,

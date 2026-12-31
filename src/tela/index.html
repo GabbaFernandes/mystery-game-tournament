@@ -1,60 +1,160 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' file: data:; style-src 'self' 'unsafe-inline'">
-<title>Mystery Game Tournament</title>
-<link rel="stylesheet" href="fontes/fontes.css">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<header id="topo"><button id="bVolta" class="hbtn" data-tx-aria-label="comum.voltar">‹</button><h1 id="titulo"></h1><nav id="passos"></nav><div id="acoes"></div></header>
-<main>
-  <section id="inicio" class="tela"></section>
-  <section id="jogadores" class="tela">
-    <div class="col">
-      <div id="nameRow"><input id="nameIn" data-tx-placeholder="jogadores.nome" maxlength="24" autocomplete="off"><button id="bAdd" class="gold" data-tx="jogadores.adicionar"></button></div>
-      <h3 id="knownT" data-tx="jogadores.jaJogaram"></h3><div id="known" class="fichas"></div>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' file: data:; style-src 'self' 'unsafe-inline'"
+    />
+    <title>Mystery Game Tournament</title>
+    <link rel="stylesheet" href="fontes/fontes.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header id="topo">
+      <button id="bVolta" class="hbtn" data-tx-aria-label="comum.voltar">‹</button>
+      <h1 id="titulo"></h1>
+      <nav id="passos"></nav>
+      <div id="acoes"></div>
+    </header>
+    <main>
+      <section id="inicio" class="tela"></section>
+      <section id="jogadores" class="tela">
+        <div class="col">
+          <div id="nameRow">
+            <input
+              id="nameIn"
+              data-tx-placeholder="jogadores.nome"
+              maxlength="24"
+              autocomplete="off"
+            /><button id="bAdd" class="gold" data-tx="jogadores.adicionar"></button>
+          </div>
+          <h3 id="knownT" data-tx="jogadores.jaJogaram"></h3>
+          <div id="known" class="fichas"></div>
+        </div>
+        <div class="col">
+          <h3 id="pcount"></h3>
+          <div id="chips"></div>
+        </div>
+      </section>
+      <section id="formato" class="tela"></section>
+      <section id="jogos" class="tela">
+        <div id="barra"></div>
+        <div id="gameGrid"></div>
+      </section>
+      <section id="tour" class="tela">
+        <div id="quadro">
+          <div id="abas"></div>
+          <div id="bracketWrap"></div>
+        </div>
+        <aside id="side"></aside>
+      </section>
+      <section id="ajustes" class="tela"></section>
+    </main>
+
+    <div id="slotOv" class="hidden">
+      <div id="machine">
+        <div id="marquee">
+          <div class="bulbs"><i></i><i></i><i></i><i></i></div>
+          <div class="t">MYSTERY GAME</div>
+          <div class="bulbs"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div id="reels">
+          <div class="reel"><div class="strip"></div></div>
+          <div class="reel"><div class="strip"></div></div>
+          <div class="reel"><div class="strip"></div></div>
+        </div>
+        <div id="lever" data-tx-title="sorteio.puxar">
+          <div class="rod"></div>
+          <div class="ball"></div>
+          <div class="base"></div>
+        </div>
+        <div id="jackpot" data-tx="sorteio.jackpot"></div>
+        <div id="slotCtl">
+          <button id="bPull" class="gold big" data-tx="sorteio.alavanca"></button
+          ><button id="bSlotClose" class="ghost" data-tx="comum.cancelar"></button>
+        </div>
+      </div>
+      <div id="reveal" class="hidden"></div>
     </div>
-    <div class="col"><h3 id="pcount"></h3><div id="chips"></div></div>
-  </section>
-  <section id="formato" class="tela"></section>
-  <section id="jogos" class="tela"><div id="barra"></div><div id="gameGrid"></div></section>
-  <section id="tour" class="tela"><div id="quadro"><div id="abas"></div><div id="bracketWrap"></div></div><aside id="side"></aside></section>
-  <section id="ajustes" class="tela"></section>
-</main>
 
-<div id="slotOv" class="hidden">
-  <div id="machine">
-    <div id="marquee"><div class="bulbs"><i></i><i></i><i></i><i></i></div><div class="t">MYSTERY GAME</div><div class="bulbs"><i></i><i></i><i></i><i></i></div></div>
-    <div id="reels"><div class="reel"><div class="strip"></div></div><div class="reel"><div class="strip"></div></div><div class="reel"><div class="strip"></div></div></div>
-    <div id="lever" data-tx-title="sorteio.puxar"><div class="rod"></div><div class="ball"></div><div class="base"></div></div>
-    <div id="jackpot" data-tx="sorteio.jackpot"></div>
-    <div id="slotCtl"><button id="bPull" class="gold big" data-tx="sorteio.alavanca"></button><button id="bSlotClose" class="ghost" data-tx="comum.cancelar"></button></div>
-  </div>
-  <div id="reveal" class="hidden"></div>
-</div>
-
-<div id="modal" class="modal hidden"><div class="box" id="modalBox"></div></div>
-<div id="champ" class="hidden"><div class="in fachada"><div class="bulbs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="phase" data-tx="sorteio.campeao"></div><div class="rolos"><div class="coroa"><svg viewBox="0 0 120 100" aria-hidden="true"><path d="M12 84L4 26L34 48L60 8L86 48L116 26L108 84z"/></svg></div><div class="coroa"><svg viewBox="0 0 120 100" aria-hidden="true"><path d="M12 84L4 26L34 48L60 8L86 48L116 26L108 84z"/></svg></div><div class="coroa"><svg viewBox="0 0 120 100" aria-hidden="true"><path d="M12 84L4 26L34 48L60 8L86 48L116 26L108 84z"/></svg></div><h2 class="brand" id="champName"></h2></div><p id="champSub"></p><div class="row"><button class="gold big" id="bChampClose" data-tx="comum.fechar"></button><button class="big" id="bChampDeNovo" data-tx="torneio.festejar"></button></div><div class="bulbs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
-<canvas id="confetti" class="hidden"></canvas>
-<div id="ask" class="modal hidden"><div class="box small"><p id="askT"></p><div class="row"><button class="ghost" id="askN" data-tx="comum.cancelar"></button><button class="gold" id="askY"></button></div></div></div>
-<div id="kb" class="modal hidden"><div class="box"><div id="kbL"></div><div id="kbT"></div><div id="kbKnown"></div><div id="kbK"></div></div></div>
-<div id="lock" class="modal hidden"><div class="box small"><div class="lk">🎮</div><h2 id="lockT"></h2><p class="muted" id="lockS"></p><button class="ghost" id="lockB" data-tx="trava.destravar"></button></div></div>
-<div id="naoSalvou" class="hidden" data-tx="topo.naoSalvou"></div>
-<footer id="hints"></footer>
-<script src="../textos/pt-BR.js"></script>
-<script src="regras.js"></script>
-<script src="games.js"></script>
-<script src="formatos.js"></script>
-<script src="controle.js"></script>
-<script src="app.js"></script>
-<script src="montagem.js"></script>
-<script src="torneio.js"></script>
-<script src="roleta.js"></script>
-<script src="ajustes.js"></script>
-<script src="versao.js"></script>
-<script src="jogos.js"></script>
-<script src="fim.js"></script>
-</body>
+    <div id="modal" class="modal hidden"><div class="box" id="modalBox"></div></div>
+    <div id="champ" class="hidden">
+      <div class="in fachada">
+        <div class="bulbs">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
+          ><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="phase" data-tx="sorteio.campeao"></div>
+        <div class="rolos">
+          <div class="coroa">
+            <svg viewBox="0 0 120 100" aria-hidden="true">
+              <path d="M12 84L4 26L34 48L60 8L86 48L116 26L108 84z" />
+            </svg>
+          </div>
+          <div class="coroa">
+            <svg viewBox="0 0 120 100" aria-hidden="true">
+              <path d="M12 84L4 26L34 48L60 8L86 48L116 26L108 84z" />
+            </svg>
+          </div>
+          <div class="coroa">
+            <svg viewBox="0 0 120 100" aria-hidden="true">
+              <path d="M12 84L4 26L34 48L60 8L86 48L116 26L108 84z" />
+            </svg>
+          </div>
+          <h2 class="brand" id="champName"></h2>
+        </div>
+        <p id="champSub"></p>
+        <div class="row">
+          <button class="gold big" id="bChampClose" data-tx="comum.fechar"></button
+          ><button class="big" id="bChampDeNovo" data-tx="torneio.festejar"></button>
+        </div>
+        <div class="bulbs">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
+          ><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+    </div>
+    <canvas id="confetti" class="hidden"></canvas>
+    <div id="ask" class="modal hidden">
+      <div class="box small">
+        <p id="askT"></p>
+        <div class="row">
+          <button class="ghost" id="askN" data-tx="comum.cancelar"></button
+          ><button class="gold" id="askY"></button>
+        </div>
+      </div>
+    </div>
+    <div id="kb" class="modal hidden">
+      <div class="box">
+        <div id="kbL"></div>
+        <div id="kbT"></div>
+        <div id="kbKnown"></div>
+        <div id="kbK"></div>
+      </div>
+    </div>
+    <div id="lock" class="modal hidden">
+      <div class="box small">
+        <div class="lk">🎮</div>
+        <h2 id="lockT"></h2>
+        <p class="muted" id="lockS"></p>
+        <button class="ghost" id="lockB" data-tx="trava.destravar"></button>
+      </div>
+    </div>
+    <div id="naoSalvou" class="hidden" data-tx="topo.naoSalvou"></div>
+    <footer id="hints"></footer>
+    <script src="idioma.js"></script>
+    <script src="regras.js"></script>
+    <script src="games.js"></script>
+    <script src="formatos.js"></script>
+    <script src="controle.js"></script>
+    <script src="app.js"></script>
+    <script src="montagem.js"></script>
+    <script src="torneio.js"></script>
+    <script src="roleta.js"></script>
+    <script src="ajustes.js"></script>
+    <script src="versao.js"></script>
+    <script src="jogos.js"></script>
+    <script src="fim.js"></script>
+  </body>
 </html>

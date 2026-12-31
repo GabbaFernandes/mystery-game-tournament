@@ -43,7 +43,13 @@ function um(n) {
     t0 = Date.now();
   fs.mkdirSync(path.join(d, "pacotes"), { recursive: true });
   monta(path.join(CASA, "casa-" + n), dados, n.includes("primeira"));
-  const env = { ...process.env, MGT_DADOS: dados, MGT_PACOTES: path.join(d, "pacotes"), MGT_SAIDA: d };
+  const env = {
+    ...process.env,
+    MGT_DADOS: dados,
+    MGT_PACOTES: path.join(d, "pacotes"),
+    MGT_SAIDA: d,
+    MGT_IDIOMA: "pt-BR",
+  };
   return new Promise(ok => {
     const p = spawn(ELECTRON, [path.join(__dirname, "app", n + ".js")], { cwd: RAIZ, env });
     let s = "";

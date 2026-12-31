@@ -37,7 +37,8 @@ module.exports = {
     oneClick: true, // só para o usuário, sem pedir senha de administrador
     perMachine: false,
     artifactName: "Mystery-Game-Tournament-Instalador.exe",
-    installerLanguages: ["pt_BR"],
+    // o do Windows da pessoa; sem ele, o primeiro
+    installerLanguages: ["en_US", "pt_BR", "es_ES", "ja_JP", "fr_FR"],
     language: "1046",
     include: "ferramentas/instaladores/desinstalar.nsh",
     differentialPackage: false,

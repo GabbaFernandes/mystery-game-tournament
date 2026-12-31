@@ -31,6 +31,13 @@ const fs = require("fs"),
   ok(muda("state", "starter") === undefined, "envio pela metade não");
   ok(e({ message: "Not Found" }) === undefined && e(null) === undefined, "resposta estranha");
   ok(A.novidades(v("1.0.0").body).join("|") === "Primeira <b>coisa</b>.|Segunda.", "novidades do texto");
+  const linguas = "Texto\n\n**Novidades**\n- Um\n\n**What’s new**\n- One\n\n**新機能**\n- 一\n";
+  ok(
+    A.novidades(linguas, "新機能")[0] === "一" && A.novidades(linguas)[0] === "Um",
+    "novidades no idioma do app",
+  );
+  ok(A.novidades(linguas, "Novedades")[0] === "One", "sem as do idioma, em inglês");
+  ok(A.novidades("**Novidades**\n- Um", "Nouveautés")[0] === "Um", "só em português, em português");
   ok(!A.novidades(null).length && !A.novidades("nada").length, "sem novidades");
 
   const d = pasta(),

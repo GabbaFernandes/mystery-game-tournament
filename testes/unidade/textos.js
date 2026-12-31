@@ -8,7 +8,7 @@ const SRC = path.join(__dirname, "../../src"),
 const TX = require(path.join(TEXTOS, "pt-BR.js"));
 const acha = (o, caminho) => caminho.reduce((x, k) => x?.[k], o);
 const ehGrupo = v => v && typeof v === "object" && !Array.isArray(v);
-const usados = new Set();
+const usados = new Set(["nomeDoIdioma"]); // principal/idioma.js lê o de todos
 
 // Tira comentários. "//" só conta no começo ou depois de espaço, para não cortar endereços da internet.
 const semComentario = s =>
@@ -37,6 +37,9 @@ for (const pasta of ["tela", "principal"])
           ok(acha(TX, c) !== undefined, `${onde}: não existe o texto ${c.join(".")}`);
           usados.add(c.join("."));
         }
+        // formatos.js guarda de que texto veio o nome de cada partida: nome("rodada", 1, 3)
+        if (f === "formatos.js")
+          for (const [, k] of l.matchAll(/"(\w+)"/g)) if (k in TX.partidas) usados.add("partidas." + k);
         for (const [, nome] of l.matchAll(/\bdata-tx(?:-[\w-]+)?="([\w.]+)"/g)) {
           ok(typeof acha(TX, nome.split(".")) === "string", `${onde}: não existe o texto ${nome}`);
           usados.add(nome);
@@ -79,4 +82,42 @@ for (const f of fs.readdirSync(TEXTOS)) {
   for (const x of a) ok(b.has(x), `${f}: falta ${x}`);
   for (const x of b) ok(a.has(x), `${f}: sobra ${x}`);
 }
+
+// O que ficou igual ao português precisa estar aqui: são palavras que as duas línguas dividem. O resto, ninguém traduziu.
+const IGUAIS = {
+  en: "generos.puzzle formatos.dupla.nome formato.final partidas.final partidas.semi torneio.abas.final sorteio.jackpot jogos.tipos.dig diagnostico.telaTxt",
+  ja: "sorteio.jackpot",
+  fr: "generos.puzzle",
+  es: `comum.cancelar comum.editar comum.continuar topo.formato topo.ajustes rodape.confirmar formato.final formato.botoesSim
+    formato.grupos formato.minutos partidas.perdedores partidas.final partidas.semi partidas.finalDecisiva partidas.desempate torneio.abas.perdedores torneio.abas.final
+    torneio.abas.grupos torneio.grupo torneio.repetir torneio.confirmar jogos.nota.portatil jogos.tipos.fis jogos.tipos.dig
+    jogos.filtros.plat jogos.filtros.tipo jogos.todos jogos.listas jogos.dicaVazia jogos.usar jogos.confirmarN pacotes.importarEste
+    pacotes.importado ajustes.biblioteca ajustes.idioma biblioteca.automatica primeira.conectando versao.conectando
+    diagnostico.titulo diagnostico.cabecalho diagnostico.instaladoPor diagnostico.sistema diagnostico.controles diagnostico.lista
+    diagnostico.biblioteca diagnostico.telaTxt`,
+};
+for (const [lingua, iguais] of Object.entries(IGUAIS)) {
+  const T = require(path.join(TEXTOS, lingua + ".js")),
+    pode = iguais.split(/\s+/);
+  for (const [c, v] of folhas(TX)) {
+    if (Array.isArray(v)) continue;
+    // na função, só interessa o que está escrito, sem os nomes das variáveis
+    const escrito = typeof v === "string" ? v : String(v).replace(/^.*?=>|\$\{[^{}]*\}/g, ""),
+      nome = c.join(".");
+    ok(
+      String(v) !== String(acha(T, c)) ||
+        !/["'`][^"'`]*\p{L}{3}/u.test(typeof v === "string" ? `"${v}"` : escrito) ||
+        pode.includes(nome),
+      `${lingua}.js: ${nome} está em português: ${escrito}`,
+    );
+  }
+}
+
+// A letra japonesa que vem no app tem o nível 1 da lista JIS: uma de fora sairia com outra cara, ou como quadradinho.
+const jis = new Set(),
+  euc = new TextDecoder("euc-jp");
+for (let a = 0xa1; a < 0xd0; a++)
+  for (let b = 0xa1; b < 0xff; b++) jis.add(euc.decode(new Uint8Array([a, b])));
+for (const c of new Set(fs.readFileSync(path.join(TEXTOS, "ja.js"), "utf8")))
+  if (/[\u3000-\u9fff\uff00-\uffef]/.test(c)) ok(jis.has(c) || c === "ゔ", `ja.js: "${c}" não está na fonte`);
 fim();

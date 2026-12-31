@@ -12,6 +12,7 @@ const TX = (() => {
 
   return {
     idioma: "pt-BR", // para datas e ordem alfabética
+    nomeDoIdioma: "Português (Brasil)",
 
     /* ---------- usados em várias telas ---------- */
     comum: {
@@ -31,6 +32,7 @@ const TX = (() => {
       novoTorneio: "Novo torneio",
       semLimite: "Sem limite",
       jogoFisico: "Jogo físico",
+      nes: "Nintendinho", // o console: cada país chama de um jeito
       abrirNaSteam: "▶ Abrir na Steam",
       combinem: "Combinem as regras antes de começar.",
       naoGravou: "Não consegui gravar o arquivo",
@@ -82,7 +84,11 @@ const TX = (() => {
       segureA: "Segure A para confirmar",
     },
     teclado: {
-      teclas: "1234567890QWERTYUIOPASDFGHJKLÇZXCVBNM,.!ÁÂÃÉÊÍÓÔÕÚ?-:", // dez por linha; precisa ter o Q
+      // dez por linha. Com 53, a última linha fecha certinho; mais de uma página, só para quem não cabe em uma
+      paginas: [{ nome: "ABC", teclas: "1234567890QWERTYUIOPASDFGHJKLÇZXCVBNM,.!ÁÂÃÉÊÍÓÔÕÚ?-:" }],
+      inicio: "Q", // onde o cursor começa
+      troca: "", // o botão que muda a última letra, e o que vira o quê
+      trocas: [],
       espaco: "espaço",
       apelido: "🎲 Apelido",
       apelidos: [
@@ -231,7 +237,7 @@ const TX = (() => {
     },
 
     /* ---------- nomes das partidas ---------- */
-    // Ficam gravados no torneio: um torneio começado em um idioma continua com os nomes dele.
+    // Ficam gravados no torneio, junto com o nome da chave daqui, para acompanhar a troca de idioma. Não mude as chaves.
     partidas: {
       final: "Final",
       semi: "Semifinal",
@@ -521,6 +527,9 @@ const TX = (() => {
         "O torneio fica salvo neste PC. Errou o vencedor? Use Desfazer. Mouse e teclado também funcionam.",
       problema: "Algo deu errado?",
       problemaTxt: "Grava um arquivo de diagnóstico, sem nomes",
+      idioma: "Idioma",
+      idiomaTxt: "Nomes de jogadores, regras que você escreveu e pacotes continuam como estão.",
+      idiomaDoSistema: "O do sistema",
       versao: v => `Versão ${v}`,
       apagaTorneio: "Apagar torneio",
       apagaTorneioTxt: (formato, n) => `${formato} · ${jogadores(n)}. A biblioteca e os nomes ficam`,
@@ -625,6 +634,7 @@ const TX = (() => {
 
     /* ---------- versão nova ---------- */
     versao: {
+      novidades: "Novidades", // o título da lista no texto do lançamento, no GitHub
       disponivel: v => `⬆ A ${v} está disponível`,
       naoAtualiza: "Esta cópia não se atualiza sozinha",
       resumo: liga => `Procurar versão nova. Ao abrir: ${liga ? "ligado" : "desligado"}`,

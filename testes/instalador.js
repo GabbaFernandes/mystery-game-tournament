@@ -67,7 +67,7 @@ let porta = 9400 + (process.pid % 500);
 async function abre(usa, fica) {
   const p = fica ? 0 : ++porta, // 0 = uma livre: a que acabou de fechar ainda fica presa por um minuto
     args = [`--remote-debugging-port=${p}`, "--remote-allow-origins=*"],
-    env = { ...process.env, MGT_ATUALIZA: s.url + "/lista" };
+    env = { ...process.env, MGT_ATUALIZA: s.url + "/lista", MGT_IDIOMA: "pt-BR" };
   delete env.LD_PRELOAD;
   if (!WIN)
     Object.assign(env, {

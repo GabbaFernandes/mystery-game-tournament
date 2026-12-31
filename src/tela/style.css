@@ -83,8 +83,9 @@
   --maq-botao-linha: #ffb3bb;
 
   /* Letras. A menor é a nota: abaixo disso não se lê do sofá */
-  --fonte: "Barlow", "Noto Sans", "Segoe UI", system-ui, sans-serif;
-  --fonte-titulo: "Bungee", "Barlow", system-ui, sans-serif;
+  --fonte: "Barlow", "MGT Noto Sans JP", "Noto Sans", "Segoe UI", system-ui, sans-serif;
+  --fonte-cartaz: "Bungee", "MGT Dela Gothic One", "Barlow", system-ui, sans-serif;
+  --fonte-titulo: "Bungee", "MGT Noto Sans JP", "Barlow", system-ui, sans-serif;
   --letra-nota: 16px;
   --letra-corpo: 19px;
   --letra-botao: 21px;
@@ -1986,4 +1987,16 @@ a.open,
 }
 .mbtn small {
   font-family: var(--fonte);
+}
+/* a japonesa de letreiro é pesada demais para letra pequena: só nos textos de cartaz */
+.vitrine > b,
+#champ .brand,
+#reveal h2,
+#jackpot {
+  font-family: var(--fonte-cartaz);
+}
+/* em japonês não há espaços: quebra entre expressões, e no meio de uma só se não couber */
+:lang(ja) {
+  word-break: auto-phrase;
+  overflow-wrap: break-word;
 }

@@ -7,7 +7,7 @@ const fs = require("fs"),
   path = require("path"),
   zlib = require("zlib");
 const disco = require("./disco.js");
-const { duvidas: D } = require("../textos/pt-BR.js");
+const { TX } = require("./idioma.js");
 const { pipeline } = require("stream/promises"),
   { Readable, Transform } = require("stream");
 const URL_LB = process.env.MGT_BASE || "https://gamesdb.launchbox-app.com/Metadata.zip";
@@ -289,9 +289,9 @@ function decide(base, lj, j) {
       if (/^Fighter \/ Versus/.test(g) || (/^Sports/.test(g) && /sim|alt/.test(m)))
         return { local: "versus" };
       if (/alt/.test(m)) return { local: "reveza" };
-      if (!/sim/.test(m)) return { local: "duvida", motivo: D.quantos };
+      if (!/sim/.test(m)) return { local: "duvida", motivo: TX.duvidas.quantos };
       if (/^(Puzzle|Fighter \/ 3D)/.test(g)) return { local: "versus" };
-      if (/Driving|Racing/i.test(g)) return { local: "duvida", motivo: D.duasMaquinas };
+      if (/Driving|Racing/i.test(g)) return { local: "duvida", motivo: TX.duvidas.duasMaquinas };
       // dois ao mesmo tempo: a lista de arcades não diz se é junto ou contra; a base geral às vezes diz
       const b = base.jogos["arcade:" + norm(j.nome)];
       if (
@@ -302,24 +302,24 @@ function decide(base, lj, j) {
         !/Beat/.test(b[2])
       )
         return { local: "versus" };
-      if (/^Maze/.test(g)) return { local: "duvida", motivo: D.juntos };
+      if (/^Maze/.test(g)) return { local: "duvida", motivo: TX.duvidas.juntos };
       return { local: "coop" };
     }
   }
   const { a, parecido } = acha(base, j);
   if (!a) return null;
-  if (parecido) return { local: "duvida", motivo: D.parecido(parecido) };
+  if (parecido) return { local: "duvida", motivo: TX.duvidas.parecido(parecido) };
   const [max, coop, g, h] = a;
   if (max === 1) return { local: "solo" };
   if (max >= 2 && (DISPUTA.test(g) || (h && !coop))) return { local: "versus" };
   if (max >= 2 && coop)
-    return h & 1 || max >= 3 ? { local: "duvida", motivo: D.coopEVersus } : { local: "coop" };
+    return h & 1 || max >= 3 ? { local: "duvida", motivo: TX.duvidas.coopEVersus } : { local: "coop" };
   if (max >= 2)
     return {
       local: "duvida",
-      motivo: D.contra(max),
+      motivo: TX.duvidas.contra(max),
     };
-  return { local: "duvida", motivo: D.quantos };
+  return { local: "duvida", motivo: TX.duvidas.quantos };
 }
 // O que a base diz e ajuda a escrever a regra: máximo de jogadores e se tem tela dividida.
 function dados(base, j) {

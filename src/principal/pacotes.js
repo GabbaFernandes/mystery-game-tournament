@@ -1,7 +1,7 @@
 // Arquivos de regras: ler, conferir e gravar. O arquivo vem de outra pessoa, então nada entra sem passar por confere().
 const fs = require("fs"),
   path = require("path");
-const TX = require("../textos/pt-BR.js");
+const { TX } = require("./idioma.js");
 const GENEROS = ["luta", "corrida", "esporte", "tiro", "puzzle", "festa", "acao", "rpg", "outro"];
 const LOCAL = ["versus", "coop", "solo", "link", "reveza", "duvida"]; // como dois jogam no mesmo PC
 const MAX_JOGOS = 5000,

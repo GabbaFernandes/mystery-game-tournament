@@ -3,7 +3,7 @@
 const fs = require("fs"),
   os = require("os"),
   path = require("path");
-const { diagnostico: D } = require("../textos/pt-BR.js");
+const { TX } = require("./idioma.js");
 const MAX = 40,
   inicio = Date.now(),
   notas = []; // o que aconteceu desde que o app abriu, do mais velho ao mais novo
@@ -63,6 +63,7 @@ const instalado = () =>
         : "pasta sem instalar";
 // linhas = o que a tela sabe, [título, valor]; nomes = o que não pode aparecer.
 function relatorio({ linhas = [], nomes = [] } = {}) {
+  const D = TX.diagnostico;
   const tudo = [
     [D.versao, require("../../package.json").version],
     [D.instaladoPor, instalado()],

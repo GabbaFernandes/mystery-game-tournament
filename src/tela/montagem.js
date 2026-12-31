@@ -124,7 +124,7 @@ function tecladoNomes() {
 }
 $("#bAdd").onclick = addName;
 $("#nameIn").addEventListener("keydown", e => {
-  if (e.key !== "Enter") return;
+  if (e.key !== "Enter" || e.isComposing) return;
   e.stopPropagation(); // senão o mesmo Enter chega ao teclado que acabou de abrir e o fecha
   addName();
 });
